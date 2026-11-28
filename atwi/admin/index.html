@@ -438,6 +438,33 @@ function liveCards() {
     g.append(el('p', 'muted', 'العمود الأخضر = اليوم (يتحدث مباشر). الأعمدة البرتقالية تنحفظ كل ليلة الساعة 11:55، والرمادي = يوم قبل ما نبدأ نسجل.'));
   }
   wrap.append(g);
+  // 🔁 who comes back (sign-in accounts only)
+  {
+    const R = adm.ret;
+    const rc = el('div', 'card'); const rh = el('h3', null, '🔁 كم لاعب يرجع؟'); rh.append(el('small', null, 'من اللي سجّلوا دخول')); rc.append(rh);
+    if (!R) rc.append(el('p', 'muted', 'قاعد نجيب الأرقام…'));
+    else {
+      const pc = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
+      const mini = el('div', 'mini');
+      const box = (v, t, col) => { const b = el('div'); const bb = el('b', null, String(v)); if (col) bb.style.color = col; b.append(bb, el('span', null, t)); return b; };
+      const col = (a, b, g, y) => { if (!b) return null; const p = a / b; return p >= g ? 'var(--green)' : p >= y ? 'var(--gold2)' : 'var(--red)'; };
+      mini.append(box(pc(R.r1, R.b1), 'رجعوا بعد يوم', col(R.r1, R.b1, 0.35, 0.2)), box(pc(R.r7, R.b7), 'رجعوا بعد ٧ أيام', col(R.r7, R.b7, 0.15, 0.08)), box(R.act7, 'لعبوا هالأسبوع'));
+      rc.append(mini);
+      const tb = el('div'); tb.style.cssText = 'margin-top:14px';
+      const days = Object.keys(R.coh || {}).sort().reverse().filter((d) => d !== today).slice(0, 10);
+      if (days.length) {
+        tb.append(el('div', 'muted', 'كل يوم: كم واحد جديد سجّل، وكم واحد منهم رجع بعدها'));
+        days.forEach((d) => {
+          const [n, r] = R.coh[d]; const row = el('div', 'hrow');
+          const k = el('div', 'k', d.slice(8) + '/' + d.slice(5, 7)); const t = el('div', 't'); const i = el('i'); i.style.width = (n ? r / n * 100 : 0) + '%'; t.append(i);
+          row.append(k, t, el('div', 'v', r + '/' + n)); tb.append(row);
+        });
+      }
+      rc.append(tb);
+      rc.append(el('p', 'muted', 'أخضر = ممتاز · أصفر = عادي · أحمر = يبيله شغل.\nألعاب الألغاز الناجحة عادة يرجع لها ٣٠–٤٠٪ بعد يوم، و١٠–٢٠٪ بعد أسبوع.\nاللي يلعبون بدون تسجيل دخول ما ينحسبون هني.'));
+    }
+    wrap.append(rc);
+  }
   const rf = el('button', 'big', '🔄 حدّث'); rf.onclick = () => { adm = null; render(); }; rf.style.marginBottom = '12px'; wrap.append(rf);
   return wrap;
 }
