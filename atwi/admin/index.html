@@ -284,15 +284,22 @@ function nums(m) {
   const lastP = list.reduce((a, p) => (p.updated && (!a || p.updated > a.updated) ? p : a), null);
 
   const hero = el('div', 'hero');
-  const ios = Number(stats?.ios || 0), and = Number(stats?.android || 0), tot = ios + and;
-  hero.append(el('div', 'l', '📲 حمّلوا اللعبة'), el('div', 'v', stats ? tot.toLocaleString('en') : '—'));
+  const dl = adm?.dl || {}, hasI = dl.ios != null, hasA = dl.android != null && !dl.aErr;
+  const ios = Number(hasI ? dl.ios : stats?.ios || 0), and = Number(hasA ? dl.android : stats?.android || 0), tot = ios + and;
+  hero.append(el('div', 'l', '📲 حمّلوا اللعبة'), el('div', 'v', stats || hasI || hasA ? tot.toLocaleString('en') : '—'));
   const sp = el('div', 'split'); const i1 = el('div', 'i'), a1 = el('div', 'a');
   i1.style.width = (tot ? ios / tot * 100 : 0) + '%'; a1.style.width = (tot ? and / tot * 100 : 0) + '%';
   sp.append(i1, a1); hero.append(sp);
   const lg = el('div', 'legend');
   const li = el('span'); li.append(Object.assign(el('b'), { style: 'background:var(--blue)' }), document.createTextNode('آيفون ' + ios));
   const la = el('span'); la.append(Object.assign(el('b'), { style: 'background:var(--green)' }), document.createTextNode('أندرويد ' + and));
-  lg.append(li, la); if (stats?.asOf) lg.append(el('span', 'asof', 'لين ' + stats.asOf)); hero.append(lg);
+  lg.append(li, la);
+  const dd = (x) => { const m = String(x || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + '/' + +m[2] : ''; };
+  if (hasI || hasA) lg.append(el('span', 'asof', '🍎 لين ' + (hasI ? dd(dl.iAsOf) : (stats?.asOf || '—')) + ' · 🤖 لين ' + (hasA ? dd(dl.aAsOf) : (stats?.asOf || '—'))));
+  else if (stats?.asOf) lg.append(el('span', 'asof', 'لين ' + stats.asOf));
+  hero.append(lg);
+  if (hasA && dl.aAct) hero.append(el('div', 'asof', '🤖 منزلة الحين على ' + dl.aAct + ' جهاز أندرويد'));
+  if (dl.aErr || dl.iErr) hero.append(el('div', 'asof', '⏳ الأرقام تتحدث بروحها كل يوم' + (dl.aErr ? ' — قوقل للحين ما سمح' : '') + (dl.iErr ? ' — أبل للحين ما سمح' : '')));
 
   const tiles = el('div', 'tiles');
   const tile = (c, ic, l, v, s) => { const t = el('div', 'tile'); t.style.setProperty('--c', c); const vv = el('div', 'v', String(v)); if (String(v).length > 6) vv.style.fontSize = '19px'; t.append(el('div', 'ic', ic), vv, el('div', 'l', l)); if (s) t.append(el('div', 's', s)); return t; };
