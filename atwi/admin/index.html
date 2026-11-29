@@ -680,6 +680,34 @@ function gameTab(m) {
   e.append(el('p', 'muted', 'الشات والتحدي والباقات تتغير عند اللاعبين أول ما يفتحون اللعبة. الأسعار نفسها تتغير من أبل وقوقل بس.'));
   m.append(e);
 
+  // ✏️ 2.1.5: change any words in the game (config/game strList) — works on 2.1.5+
+  {
+    const w = el('div', 'card'); w.append(el('h3', null, '✏️ غيّر كلام اللعبة'));
+    w.append(el('p', 'muted', 'اكتب الكلام مثل ما يطلع باللعبة بالضبط، وتحته الكلام الجديد. يتغير عند اللاعبين (2.1.5 وطالع) أول ما يفتحون اللعبة.'));
+    let list = Array.isArray(cf.strList) ? cf.strList.map((p) => ({ a: p.a, b: p.b })) : [];
+    const box = el('div'); w.append(box);
+    const draw = () => {
+      box.replaceChildren();
+      if (!list.length) box.append(el('div', 'muted', 'ما غيّرت شي للحين'));
+      list.forEach((p, i) => {
+        const r = el('div', 'sw'); r.style.cssText = 'align-items:flex-start;gap:8px';
+        const t = el('div'); t.style.cssText = 'flex:1;min-width:0;font-size:14px;line-height:1.6';
+        t.append(el('div', 'muted', '«' + p.a + '»'), el('b', null, '← «' + p.b + '»'));
+        const d = el('button', null, '🗑️'); d.onclick = () => { list.splice(i, 1); draw(); };
+        r.append(t, d); box.append(r);
+      });
+    };
+    draw();
+    const ia = el('input', 'q2'); ia.placeholder = 'الكلام القديم (مثل ما يطلع باللعبة)';
+    const ib = el('input', 'q2'); ib.placeholder = 'الكلام الجديد';
+    const add = el('button', null, '➕ أضف'); add.style.cssText = 'margin:6px 0';
+    add.onclick = () => { const a = ia.value.trim(), b = ib.value.trim(); if (!a || !b) return toast('اكتب القديم والجديد'); list = list.filter((p) => p.a !== a); list.push({ a, b }); ia.value = ''; ib.value = ''; draw(); };
+    const sv2 = el('button', 'big', '💾 احفظ الكلام');
+    sv2.onclick = async () => { sv2.disabled = true; const ok = await act.saveCfg({ strList: list }); sv2.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
+    w.append(ia, ib, add, sv2);
+    m.append(w);
+  }
+
   // 📣 a notification to everyone now
   const p = el('div', 'card'); p.append(el('h3', null, '📣 أرسل تنبيه لكل اللاعبين'));
   const pt = el('input', 'q2'); pt.maxLength = 40; pt.placeholder = 'العنوان (مثلاً: عتوي)';
