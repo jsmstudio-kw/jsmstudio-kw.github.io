@@ -371,6 +371,15 @@ function sheet(p) {
   const acts = el('div', 'acts');
   const btn = (t, cls, fn) => { const b = el('button', cls, t); b.onclick = async () => { b.disabled = true; await fn(); bg.remove(); render(); }; acts.append(b); };
   if (emails[p.id]) btn('📋 انسخ الإيميل', '', async () => { try { await navigator.clipboard.writeText(emails[p.id]); toast('انسخ ✅'); } catch { toast(emails[p.id]); } });
+  btn('🎁 أهدِه سمچ أو مساعدات', 'gold', async () => {
+    const f = prompt('كم سمچة 🐟 تبي تعطي «' + p.name + '»؟ (0 إذا ما تبي)', '10'); if (f === null) return;
+    const h = prompt('وكم مساعدة 💡؟ (0 إذا ما تبي)', '0'); if (h === null) return;
+    const fish = Math.max(0, Math.min(1000, parseInt(f, 10) || 0)), hint = Math.max(0, Math.min(1000, parseInt(h, 10) || 0));
+    if (!fish && !hint) return toast('ما حطيت شي');
+    const msg = prompt('رسالة تطلع له مع الهدية (اختياري)', 'هدية خاصة لك من عتوي 😻');
+    if (msg === null) return;
+    try { await act.admin({ op: 'gift', uid: p.id, fish, hint, msg: msg.trim() }); toast('انرسلت ✅ — توصله أول ما يفتح اللعبة'); } catch (e) { toast('ما انرسلت 😿'); }
+  });
   btn('✏️ رجّع اسمه «لاعب»', 'gold', async () => { if (confirm('تغيّر اسم «' + p.name + '» إلى «لاعب»؟')) { await act.rename(p.id); toast('تغيّر ✅'); } });
   if (p.av === 'u') btn('🗑️ امسح صورته', 'red', async () => { if (confirm('تمسح صورته الخاصة؟')) { await act.del('photos/' + p.id); toast('انمسحت ✅'); } });
   if (banned.some((b) => b.id === p.id)) btn('فك حظر الشات', '', async () => { await act.unban(p.id); toast('انفك ✅'); });
@@ -594,6 +603,7 @@ function gameTab(m) {
   const info = (t, v) => { const r = el('div', 'sw'); r.append(el('span', null, t), el('span', 's nt', v)); c.append(r); };
   sw('💬 الشات', cf.chat); sw('⚔️ التحدي', cf.duel); sw('🔔 التذكير اليومي', cf.reminder); sw('🏆 الترتيب', cf.leaderboard); sw('🔐 تسجيل الدخول', cf.signIn); sw('📺 الدعايات', cf.ads);
   sw('🛒 المتجر', cf.shop); sw('🎁 مرحلة اليوم', cf.daily); sw('📊 الترتيب بعد كل مرحلة', cf.winRank);
+  sw('🎁 زر كود الهدية', cf.giftCode, false); sw('🤝 زر ادعُ ربعك', cf.invite, false);
   info('⬆️ نافذة التحديث', cf.update?.build ? 'للي أقدم من ' + cf.update.build : 'طافية');
   info('💡 باقة العتوي', (cf.packHint ?? 4) + ' 💡'); info('🐟 باقة السمچ', (cf.packFish ?? 6) + ' 🐟'); info('🎁 هدية الأسبوع', (cf.weekGift ?? 1) ? (cf.weekGift ?? 1) + ' 💡' : 'طافية');
   info('🐟 السمچ', String(cf.lives ?? 3));
@@ -618,10 +628,11 @@ function gameTab(m) {
 
   // ⚙️ settings you can change from here (saved in Firestore config/game — the game reads them when it opens)
   const e = el('div', 'card'); e.append(el('h3', null, '⚙️ غيّر من هني'));
-  const val = { chat: cf.chat ?? true, duel: cf.duel ?? true, reminder: cf.reminder ?? true, packHint: cf.packHint ?? 4, packFish: cf.packFish ?? 6, weekGift: cf.weekGift ?? 1, adEvery: cf.adEvery ?? 5, reminderText: cf.reminderText || '' };
+  const val = { chat: cf.chat ?? true, duel: cf.duel ?? true, reminder: cf.reminder ?? true, giftCode: cf.giftCode ?? false, invite: cf.invite ?? false, packHint: cf.packHint ?? 4, packFish: cf.packFish ?? 6, weekGift: cf.weekGift ?? 1, adEvery: cf.adEvery ?? 5, reminderText: cf.reminderText || '' };
   const tg = (t, k) => { const r = el('div', 'sw'); const b = el('button', 'tg' + (val[k] ? ' on' : '')); b.onclick = () => { val[k] = !val[k]; b.classList.toggle('on', val[k]); }; r.append(el('span', null, t), b); e.append(r); };
   const nb = (t, k, max) => { const r = el('div', 'sw'); const i = el('input', 'n'); i.type = 'number'; i.min = 0; i.max = max; i.value = val[k]; i.oninput = () => { val[k] = Math.max(0, Math.min(max, parseInt(i.value || '0', 10))); }; r.append(el('span', null, t), i); e.append(r); };
   tg('💬 الشات', 'chat'); tg('⚔️ التحدي', 'duel'); tg('🔔 التذكير اليومي الساعة 6', 'reminder');
+  tg('🎁 زر «عندك كود هدية؟» بالإعدادات', 'giftCode'); tg('🤝 زر «ادعُ ربعك» بالإعدادات', 'invite');
   nb('💡 كم مساعدة بباقة العتوي', 'packHint', 100); nb('🐟 كم سمچة بباقة السمچ', 'packFish', 100); nb('🎁 هدية الأسبوع (💡) — 0 يطفيها', 'weekGift', 20); nb('📺 دعاية بين المراحل كل كم مرحلة — 0 يطفيها', 'adEvery', 50);
   e.append(el('div', 'muted', 'نص التذكير اليومي (فاضي = الكلام العادي)'));
   const rt = el('input', 'q2'); rt.maxLength = 90; rt.placeholder = 'تحدي اليوم جاهز 🎁 تقدر تحلها؟'; rt.value = val.reminderText; rt.oninput = () => { val.reminderText = rt.value.trim(); }; e.append(rt);
