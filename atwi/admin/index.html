@@ -232,6 +232,7 @@ let tab = localStorage.getItem('tab') || 'nums';
 let board = localStorage.getItem('board') || 'players2';
 let sortBy = localStorage.getItem('sort') || 'recent';
 let data = { players: [], players2: [] }, emails = {}, q = '';
+let pick = null, shown = [], pickUpd = () => {}; // 🎁 2.1.5: players picked for a group gift
 let reports = [], banned = [], chat = [], photos = null, texts = null;
 let stats = null, act = null, ready = false, gcfg = null; // gcfg: settings saved from this page (Firestore config/game)
 fetch('stats.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((j) => { if (DEMO) return; stats = j; if (ready) render(); }).catch(() => {});
@@ -500,6 +501,35 @@ function playersTab(m) {
     const a = el('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = 'atwi_players.csv'; a.click();
   };
   tools.append(sel, csv); m.append(tools);
+  // 🎁 2.1.5: pick several players and send them all a gift at once
+  if (board === 'players2') {
+    const gb = el('button', 'big', pick ? '✖️ إلغاء اختيار اللاعبين' : '🎁 هدية لأكثر من لاعب');
+    gb.style.cssText = 'width:100%;margin-bottom:10px' + (pick ? ';background:#555;color:#fff' : '');
+    gb.onclick = () => { pick = pick ? null : new Set(); render(); };
+    m.append(gb);
+    if (pick) {
+      const bar = el('div', 'card'); bar.style.cssText = 'position:sticky;top:64px;z-index:5';
+      const cnt = el('div', null, ''); bar.append(cnt);
+      const row = el('div'); row.style.cssText = 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap';
+      const allB = el('button', null, '☑️ اختار الكل الظاهرين'); allB.onclick = () => { shown.forEach((p) => pick.add(p.id)); render(); };
+      const noneB = el('button', null, '⬜ شيل الاختيار'); noneB.onclick = () => { pick.clear(); render(); };
+      const send = el('button', 'big', '🎁 أرسل الهدية (' + pick.size + ')'); send.disabled = !pick.size;
+      send.onclick = async () => {
+        const f = prompt('كم سمچة 🐟 لكل لاعب؟ (0 إذا ما تبي)', '10'); if (f === null) return;
+        const hh = prompt('وكم مساعدة 💡 لكل لاعب؟ (0 إذا ما تبي)', '0'); if (hh === null) return;
+        const fish = Math.max(0, Math.min(1000, parseInt(f, 10) || 0)), hint = Math.max(0, Math.min(1000, parseInt(hh, 10) || 0));
+        if (!fish && !hint) return toast('ما حطيت شي');
+        const msg = prompt('رسالة تطلع لهم مع الهدية (اختياري)', 'هدية خاصة لك من عتوي 😻'); if (msg === null) return;
+        if (!confirm('ترسل ' + [fish ? fish + ' 🐟' : '', hint ? hint + ' 💡' : ''].filter(Boolean).join(' و ') + ' لـ ' + pick.size + ' لاعب؟')) return;
+        send.disabled = true;
+        try { const r = await act.admin({ op: 'gift', uids: [...pick], fish, hint, msg: msg.trim() }); toast('انرسلت لـ ' + ((r && r.n) || pick.size) + ' لاعب ✅'); pick = null; render(); }
+        catch (e) { send.disabled = false; toast('ما انرسلت 😿'); }
+      };
+      row.append(allB, noneB, send); bar.append(row); m.append(bar);
+      pickUpd = () => { cnt.textContent = 'دق على اللاعبين اللي تبيهم ✅ — اخترت: ' + pick.size; send.textContent = '🎁 أرسل الهدية (' + pick.size + ')'; send.disabled = !pick.size; };
+      pickUpd();
+    }
+  }
   const inp = el('input', 'q'); inp.placeholder = '🔍 دوّر على اسم أو إيميل'; inp.value = q;
   inp.oninput = () => { q = inp.value; draw(); };
   m.append(inp);
@@ -515,7 +545,16 @@ function playersTab(m) {
     const k = q.trim().toLowerCase();
     const hits = list.filter((p) => !k || p.name.toLowerCase().includes(k) || (emails[p.id] || '').toLowerCase().includes(k));
     if (!hits.length) { box.append(el('div', 'center muted', all.length ? 'ما لقينا أحد' : 'ما في لاعبين للحين')); return; }
-    hits.slice(0, 300).forEach((p, i) => box.append(playerRow(p, i + 1)));
+    shown = hits.slice(0, 300);
+    shown.forEach((p, i) => {
+      const r = playerRow(p, i + 1);
+      if (pick) {
+        const on = pick.has(p.id);
+        const mk = el('div', null, on ? '✅' : '⬜'); r.style.outline = on ? '3px solid var(--green)' : ''; r.prepend(mk);
+        r.onclick = () => { const was = pick.has(p.id); if (was) pick.delete(p.id); else pick.add(p.id); mk.textContent = was ? '⬜' : '✅'; r.style.outline = was ? '' : '3px solid var(--green)'; pickUpd(); };
+      }
+      box.append(r);
+    });
     if (hits.length > 300) box.append(el('div', 'muted', 'يطلع أول 300 — دوّر بالاسم عشان تلقى الباقين'));
   }
   draw();
