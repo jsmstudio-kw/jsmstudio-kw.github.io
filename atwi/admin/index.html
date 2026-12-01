@@ -404,7 +404,7 @@ function allPlayersCard(list, isToday) {
   const sig = list.length, sigToday = list.filter(isToday).length;
   const tot = sig + anon;
   const big = el('div'); big.style.cssText = 'font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 10px;font-variant-numeric:tabular-nums';
-  big.textContent = tot.toLocaleString('en'); c.append(big);
+  big.textContent = tot.toLocaleString('en'); c.append(el('div', 'muted', 'المجموع = ' + sig + ' مسجلين + ' + (P ? anon : 0) + ' بدون تسجيل'), big);
   const sp = el('div', 'split'); const i1 = el('div', 'i'), a1 = el('div', 'a');
   i1.style.width = (tot ? sig / tot * 100 : 0) + '%'; a1.style.width = (tot ? anon / tot * 100 : 0) + '%'; a1.style.background = 'var(--gold)';
   sp.append(i1, a1); c.append(sp);
