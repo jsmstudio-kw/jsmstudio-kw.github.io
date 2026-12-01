@@ -313,7 +313,7 @@ function nums(m) {
     tile('var(--pink)', '🖼️', 'حاطين صورة مدفوعة', paid, list.length ? Math.round(paid / list.length * 100) + '% من اللاعبين' : ''),
     tile('var(--red)', '🚩', 'بلاغات تنطر', pending(), banned.length ? banned.length + ' محظور من الشات' : '')
   );
-  m.append(hero, tiles);
+  m.append(hero, allPlayersCard(list, isToday), tiles);
 
   // last 14 days: how many players played (last time) on each day
   const c1 = el('div', 'card'); const h1 = el('h3', null, '📅 آخر لعب — آخر 14 يوم'); h1.append(el('small', null, 'كل لاعب بآخر يوم لعب فيه')); c1.append(h1);
@@ -396,6 +396,44 @@ function sheet(p) {
   document.body.append(bg);
 }
 
+// 👥 2.1.6: everybody together — signed-in players + players without sign-in (anonymous pings from the game)
+function allPlayersCard(list, isToday) {
+  const c = el('div', 'card'); const h = el('h3', null, '👥 كل اللاعبين'); h.append(el('small', null, 'المسجلين واللي بدون تسجيل مع بعض')); c.append(h);
+  const P = adm?.pings && !adm.pings.err ? adm.pings : null;
+  const anon = P ? P.anon || 0 : 0, anonToday = P ? P.anonToday || 0 : 0;
+  const sig = list.length, sigToday = list.filter(isToday).length;
+  const tot = sig + anon;
+  const big = el('div'); big.style.cssText = 'font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 10px;font-variant-numeric:tabular-nums';
+  big.textContent = tot.toLocaleString('en'); c.append(big);
+  const sp = el('div', 'split'); const i1 = el('div', 'i'), a1 = el('div', 'a');
+  i1.style.width = (tot ? sig / tot * 100 : 0) + '%'; a1.style.width = (tot ? anon / tot * 100 : 0) + '%'; a1.style.background = 'var(--gold)';
+  sp.append(i1, a1); c.append(sp);
+  const lg = el('div', 'legend');
+  const l1 = el('span'); l1.append(Object.assign(el('b'), { style: 'background:var(--blue)' }), document.createTextNode('مسجلين ' + sig));
+  const l2 = el('span'); l2.append(Object.assign(el('b'), { style: 'background:var(--gold)' }), document.createTextNode('بدون تسجيل ' + (P ? anon : '—')));
+  lg.append(l1, l2); c.append(lg);
+  const box = (v, t) => { const b = el('div'); b.append(el('b', null, String(v)), el('span', null, t)); return b; };
+  const mini = el('div', 'mini'); mini.style.marginTop = '14px';
+  mini.append(box(sigToday + anonToday, 'لعبوا اليوم 🟢'), box(P ? P.newToday || 0 : '—', 'جدد اليوم'), box(P ? P.wk || 0 : '—', 'لعبوا هالأسبوع (2.1.6)'));
+  c.append(mini);
+  if (!adm) c.append(el('p', 'muted', 'قاعد نجيب الأرقام…'));
+  else if (!P) c.append(el('p', 'muted', 'اللي بدون تسجيل يبدون ينحسبون أول ما اللاعبين يحدّثون لنسخة 2.1.6.'));
+  else {
+    const mx = Math.max(1, ...P.buckets.map((q) => q.n));
+    const tb = el('div'); tb.style.cssText = 'margin-top:14px';
+    tb.append(el('div', 'muted', 'وين وصلوا اللي بدون تسجيل'));
+    P.buckets.forEach((q) => {
+      const row = el('div', 'hrow');
+      const k = el('div', 'k', q.b > 5000 ? (q.a + '+') : (q.a + '–' + q.b)); const t = el('div', 't'); const i = el('i'); i.style.width = (q.n / mx * 100) + '%'; t.append(i);
+      row.append(k, t, el('div', 'v', String(q.n))); tb.append(row);
+    });
+    c.append(tb);
+    c.append(el('p', 'muted', 'اللي بدون تسجيل ينحسبون من نسخة 2.1.6 وطالع — اللي عندهم نسخة أقدم ما يبينون لين يحدّثون.'));
+  }
+  if (!adm) loadAdm();
+  return c;
+}
+
 // ------------------------------------------------------------ 2.1.3 server data (sales / stats / codes)
 let adm = null, admBusy = false;
 function loadAdm() {
@@ -455,32 +493,6 @@ function liveCards() {
     g.append(el('p', 'muted', 'العمود الأخضر = اليوم (يتحدث مباشر). الأعمدة البرتقالية تنحفظ كل ليلة الساعة 11:55، والرمادي = يوم قبل ما نبدأ نسجل.'));
   }
   wrap.append(g);
-  // 📊 2.1.6: every player, signed in or not (anonymous pings from the game)
-  {
-    const P = adm?.pings;
-    const pc = el('div', 'card'); const ph = el('h3', null, '📊 كل اللاعبين'); ph.append(el('small', null, 'مسجلين وغير مسجلين (من نسخة 2.1.6)')); pc.append(ph);
-    if (!adm) pc.append(el('p', 'muted', 'قاعد نجيب الأرقام…'));
-    else if (!P || P.err) pc.append(el('p', 'muted', 'للحين ما في أرقام — تبدأ توصل بعد ما اللاعبين يحدثون لـ 2.1.6.'));
-    else {
-      const mini = el('div', 'mini');
-      const box = (v, t) => { const b = el('div'); b.append(el('b', null, String(v)), el('span', null, t)); return b; };
-      mini.append(box(P.today, 'لعبوا اليوم'), box(P.wk, 'هالأسبوع'), box(P.total, 'كل اللاعبين'));
-      pc.append(mini);
-      const mini2 = el('div', 'mini'); mini2.style.marginTop = '8px';
-      mini2.append(box(P.anon, 'بدون تسجيل'), box(P.anonToday, 'بدون تسجيل لعبوا اليوم'), box(P.newToday, 'جدد اليوم'));
-      pc.append(mini2);
-      const mx = Math.max(1, ...P.buckets.map((q) => q.n));
-      const tb = el('div'); tb.style.cssText = 'margin-top:14px';
-      tb.append(el('div', 'muted', 'وين وصلوا اللي يلعبون بدون تسجيل'));
-      P.buckets.forEach((q) => {
-        const row = el('div', 'hrow');
-        const k = el('div', 'k', q.b > 5000 ? (q.a + '+') : (q.a + '–' + q.b)); const t = el('div', 't'); const i = el('i'); i.style.width = (q.n / mx * 100) + '%'; t.append(i);
-        row.append(k, t, el('div', 'v', String(q.n))); tb.append(row);
-      });
-      pc.append(tb);
-    }
-    wrap.append(pc);
-  }
   // 🔁 who comes back (sign-in accounts only)
   {
     const R = adm.ret;
