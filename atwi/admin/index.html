@@ -459,7 +459,7 @@ function liveCards() {
   Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => kv('  ' + (PNAME[k] || (k.startsWith('atwi_av_') ? '🖼️ صورة' : k)), v + ' مرة'));
   c.append(el('p', 'muted', 'المبلغ تقريبي قبل ما تاخذ أبل وقوقل نسبتهم (15%). الأرقام الرسمية من زر «💰 أرباحي» في 🎛️ اللعبة.'));
   if (sales.length) {
-    const ls = el('div'); sales.slice(0, 8).forEach((x) => { const r = el('div', 'sw'); r.append(el('span', null, (PNAME[x.p] || x.p) + (x.plat === 'ios' ? ' 🍎' : ' 🤖')), el('span', 'muted', x.price + ' ' + x.cur + ' · ' + ago(x.at))); ls.append(r); }); c.append(ls);
+    const ls = el('div'); sales.slice(0, 20).forEach((x) => { const r = el('div', 'sw'); r.append(el('span', null, (PNAME[x.p] || x.p) + (x.plat === 'ios' ? ' 🍎' : ' 🤖') + ' — ' + (x.who ? '👤 ' + x.who + (x.best ? ' (مرحلة ' + x.best + ')' : '') : x.uid ? '👤 لاعب' : '👤 بدون تسجيل')), el('span', 'muted', (Math.round(x.price * 100) / 100) + ' ' + x.cur + ' · ' + ago(x.at))); ls.append(r); }); c.append(ls);
   }
   wrap.append(c);
   // 📈 players per day
