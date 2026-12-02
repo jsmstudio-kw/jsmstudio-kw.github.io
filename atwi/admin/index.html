@@ -313,7 +313,7 @@ function nums(m) {
     tile('var(--pink)', '🖼️', 'حاطين صورة مدفوعة', paid, list.length ? Math.round(paid / list.length * 100) + '% من اللاعبين' : ''),
     tile('var(--red)', '🚩', 'بلاغات تنطر', pending(), banned.length ? banned.length + ' محظور من الشات' : '')
   );
-  m.append(hero, allPlayersCard(list, isToday), tiles);
+  m.append(allPlayersCard(list, isToday, tot), tiles); // 2.1.6: one number only — the downloads hero is hidden
 
   // last 14 days: how many players played (last time) on each day
   const c1 = el('div', 'card'); const h1 = el('h3', null, '📅 آخر لعب — آخر 14 يوم'); h1.append(el('small', null, 'كل لاعب بآخر يوم لعب فيه')); c1.append(h1);
@@ -397,7 +397,7 @@ function sheet(p) {
 }
 
 // 👥 2.1.6: everybody together — signed-in players + players without sign-in (anonymous pings from the game)
-function allPlayersCard(list, isToday) {
+function allPlayersCard(list, isToday, dlTot) {
   const c = el('div', 'card'); const h = el('h3', null, '👥 كل اللاعبين'); h.append(el('small', null, 'المسجلين واللي بدون تسجيل مع بعض')); c.append(h);
   const P = adm?.pings && !adm.pings.err ? adm.pings : null;
   const anon = P ? P.anon || 0 : 0, anonToday = P ? P.anonToday || 0 : 0;
@@ -430,6 +430,7 @@ function allPlayersCard(list, isToday) {
     c.append(tb);
     c.append(el('p', 'muted', 'اللي بدون تسجيل ينحسبون من نسخة 2.1.6 وطالع — اللي عندهم نسخة أقدم ما يبينون لين يحدّثون.'));
   }
+  if (dlTot) c.append(el('p', 'muted', '📲 نزّلوها من المتاجر: ' + dlTot.toLocaleString('en') + ' (رقم أبل وقوقل، يتأخر يومين)'));
   if (!adm) loadAdm();
   return c;
 }
