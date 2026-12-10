@@ -232,6 +232,23 @@ let tab = localStorage.getItem('tab') || 'nums';
 let board = localStorage.getItem('board') || 'players2';
 let sortBy = localStorage.getItem('sort') || 'recent';
 let data = { players: [], players2: [] }, emails = {}, q = '';
+// 🆕 new players: when each player first joined (Firestore createTime); new = joined in the last 24h
+let created = {}, createdAt = 0;
+const isNew = (p) => !!created[p.id] && Date.now() - created[p.id] < 864e5;
+async function loadCreated() {
+  if (Date.now() - createdAt < 60e3) return; createdAt = Date.now();
+  try {
+    const tok = window._tok ? await window._tok() : null; const out = {}; let pt = '';
+    do {
+      const r = await fetch('https://firestore.googleapis.com/v1/projects/atwi-4ae55/databases/(default)/documents/players2?pageSize=300&mask.fieldPaths=best' + (pt ? '&pageToken=' + encodeURIComponent(pt) : ''), tok ? { headers: { Authorization: 'Bearer ' + tok } } : {});
+      if (!r.ok) return;
+      const j = await r.json();
+      for (const d of j.documents || []) out[d.name.split('/').pop()] = Date.parse(d.createTime);
+      pt = j.nextPageToken || '';
+    } while (pt);
+    created = out; render();
+  } catch (_) {}
+}
 let pick = null, shown = [], pickUpd = () => {}; // 🎁 2.1.5: players picked for a group gift
 let reports = [], banned = [], chat = [], photos = null, texts = null;
 let stats = null, act = null, ready = false, gcfg = null; // gcfg: settings saved from this page (Firestore config/game)
@@ -527,10 +544,10 @@ function liveCards() {
 
 // 👥 players
 function playersTab(m) {
-  const all = data[board];
+  const all = board === 'new' ? data.players2.filter(isNew) : board === 'players2' ? data.players2.filter((p) => !isNew(p)) : data[board]; // 🆕
   const h = el('h2', null, 'اللاعبين'); h.append(el('span', 'n', String(all.length))); m.append(h);
   const seg = el('div', 'seg');
-  for (const [k, t] of [['players2', 'الجديدة'], ['players', 'القديمة']]) {
+  for (const [k, t] of [['new', '🆕 الجدد'], ['players2', 'الجديدة'], ['players', 'القديمة']]) {
     const b = el('button', board === k ? 'on' : '', t);
     b.onclick = () => { board = k; localStorage.setItem('board', k); render(); };
     seg.append(b);
@@ -888,6 +905,7 @@ if (DEMO) {
   });
   const ADMIN_EMAIL = 'jsmstore.kw@gmail.com';
   const auth = getAuth(app), db = getFirestore(app), fns = getFunctions(app, 'europe-west1');
+  window._tok = () => auth.currentUser ? auth.currentUser.getIdToken() : null; // 🆕 for loadCreated
   let unsub = [];
   $('#out').onclick = () => signOut(auth);
   const photoCache = new Map();
@@ -935,6 +953,7 @@ if (DEMO) {
     for (const c of ['players', 'players2']) {
       unsub.push(onSnapshot(collection(db, c), (s) => {
         data[c] = s.docs.map((d) => { const x = d.data(); return { id: d.id, name: String(x.name ?? '—'), best: Number(x.best ?? 0), av: x.av || 'cat', updated: at(x.updated) }; });
+        if (c === 'players2') loadCreated(); // 🆕
         render();
       }, (e) => { $('#app').replaceChildren(el('div', 'login err', 'ما قدرنا نقرا اللاعبين (' + e.code + ')')); }));
     }
