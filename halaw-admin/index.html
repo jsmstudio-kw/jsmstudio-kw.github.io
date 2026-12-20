@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1206">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حلاو أدمن">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon192.png">
+<link rel="icon" href="icon192.png">
+<title>حلاو أدمن</title>
+<style>
+@font-face{font-family:pp;src:url(pp800.woff2) format('woff2');font-weight:800}
+:root{--bg:#1d0c04;--card:#2e160a;--card2:#3a1d0e;--line:#4f2a15;--tx:#fff4e6;--mut:#d7b89a;--or:#ff9b3d;--pk:#ff5e8a;--gr:#3ccf8e;--bl:#4fb3ff;--yl:#ffd34d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:pp,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 84px)}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+header img{width:42px;height:42px;border-radius:12px}
+header h1{font-size:22px;margin:0;flex:1}
+header small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.rf{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.k b{display:block;font-size:28px;line-height:1.2;direction:ltr;text-align:right}
+.k span{color:var(--mut);font-size:13px}
+.k.w{grid-column:1/-1}
+.sec{margin:18px 0 8px;font-size:16px;color:var(--yl)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:8px}
+.row:last-child{border-bottom:0}
+.row .v{direction:ltr;font-size:16px}
+.bar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;flex:1;margin:0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--pk));border-radius:6px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--mut)}
+.chart div i{width:100%;background:linear-gradient(0deg,var(--or),var(--pk));border-radius:5px 5px 2px 2px;min-height:2px}
+.chart div em{font-style:normal;color:var(--tx);font-size:10px;margin-bottom:2px}
+.note{background:#3b2a07;border:1px solid #7a5a12;color:#ffe7a6;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#160903ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .e{font-size:22px}
+nav button.on{color:var(--or)}
+.pg{display:none}.pg.on{display:block}
+#login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:14px}
+#login img{width:110px;border-radius:26px}
+.btn{background:linear-gradient(180deg,#ffb15c,#ff7a1a);border:0;color:#3a1500;font:inherit;font-size:18px;border-radius:16px;padding:14px 26px;box-shadow:0 4px 0 #b4500d}
+.btn.red{background:linear-gradient(180deg,#ff7d7d,#e23b3b);color:#fff;box-shadow:0 3px 0 #8f1d1d;font-size:13px;padding:7px 12px;border-radius:10px}
+.err{color:#ff9d9d;font-size:13px;max-width:320px;line-height:1.6}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl:last-child{border-bottom:0}
+.pl img,.pl .av{width:38px;height:38px;border-radius:50%;background:var(--card2);object-fit:cover;flex:none}
+.pl .n{flex:1;font-size:14px}
+.pl .n small{display:block;color:var(--mut);font-size:11px;font-weight:400}
+.pl .p{direction:ltr;font-size:16px;color:var(--yl)}
+.rank{width:22px;text-align:center;color:var(--mut);font-size:13px}
+.seg{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.seg button{background:var(--card2);border:1px solid var(--line);color:var(--mut);font:inherit;font-size:13px;border-radius:20px;padding:6px 12px;white-space:nowrap}
+.seg button.on{background:var(--or);color:#3a1500;border-color:var(--or)}
+.mut{color:var(--mut);font-size:13px}
+.ld{opacity:.5}
+</style>
+</head>
+<body>
+<div id="login">
+  <img src="icon512.png" alt="">
+  <h1 style="margin:0">حلاو أدمن</h1>
+  <div class="mut">أرقام اللعبة كلها في مكان واحد</div>
+  <button class="btn" id="gBtn">دخول بحساب Google</button>
+  <div class="err" id="lErr"></div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <img src="icon192.png" alt="">
+  <h1>حلاو أدمن<small id="upd">…</small></h1>
+  <button class="rf" id="rf">تحديث ↻</button>
+</header>
+
+<section class="pg on" id="p-home">
+  <div class="note" id="emptyNote" style="display:none">الأرقام تبدأ توصل بعد ما ينزل التحديث الجاي للعبة (فيه كود الإحصائيات). اللي تشوفه الحين من البطولة والبلاغات بس.</div>
+  <div class="grid">
+    <div class="k"><b id="kTot">–</b><span>كل اللاعبين</span></div>
+    <div class="k"><b id="kToday">–</b><span>لعبوا اليوم</span></div>
+    <div class="k"><b id="k7">–</b><span>لعبوا آخر ٧ أيام</span></div>
+    <div class="k"><b id="kNew">–</b><span>جدد اليوم</span></div>
+  </div>
+  <div class="sec">آخر ١٤ يوم · لاعبين نشطين</div>
+  <div class="box"><div class="chart" id="chAct"></div></div>
+  <div class="sec">اليوم</div>
+  <div class="box" id="todayBox"></div>
+  <div class="sec">الفلوس</div>
+  <div class="grid">
+    <div class="k"><b id="kRev">–</b><span>دخل تقريبي (د.ك) كل الوقت</span></div>
+    <div class="k"><b id="kBuys">–</b><span>عدد المشتريات</span></div>
+    <div class="k"><b id="kVip">–</b><span>مشتركين بدون إعلانات</span></div>
+    <div class="k"><b id="kAds">–</b><span>إعلانات انشافت</span></div>
+  </div>
+  <div class="sec">المشتريات حسب الباقة</div>
+  <div class="box" id="buyBox"></div>
+</section>
+
+<section class="pg" id="p-play">
+  <div class="sec" style="margin-top:0">الأجهزة</div>
+  <div class="box" id="platBox"></div>
+  <div class="sec">وين واصلين (المراحل)</div>
+  <div class="box" id="lvlBox"></div>
+  <div class="sec">أرقام عامة</div>
+  <div class="box" id="genBox"></div>
+  <div class="sec">أبعد ٢٠ لاعب</div>
+  <div class="box" id="topBox"></div>
+</section>
+
+<section class="pg" id="p-champ">
+  <div class="box" id="champHead"></div>
+  <div class="sec">المجموعات</div>
+  <div class="seg" id="grpSeg"></div>
+  <div class="box" id="grpBox"></div>
+</section>
+
+<section class="pg" id="p-rep">
+  <div class="sec" style="margin-top:0">البلاغات على أسماء اللاعبين</div>
+  <div class="box" id="repBox"></div>
+</section>
+</div>
+
+<nav id="nav" style="display:none">
+  <button class="on" data-p="home"><span class="e">📊</span>الرئيسية</button>
+  <button data-p="play"><span class="e">🎮</span>اللاعبين</button>
+  <button data-p="champ"><span class="e">🏆</span>البطولة</button>
+  <button data-p="rep"><span class="e">🚩</span>البلاغات</button>
+</nav>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, doc, getDoc, getDocs, query, where, orderBy, limit, deleteDoc, getCountFromServer, documentId } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyBQ1mwlFycaaiJHbyfaWEsV_WD1NcjInnE',
+  authDomain: 'halaw-aed99.firebaseapp.com',
+  projectId: 'halaw-aed99',
+  storageBucket: 'halaw-aed99.firebasestorage.app',
+  messagingSenderId: '846808518944',
+  appId: '1:846808518944:web:faf5c5dce3043b88c68745'
+});
+const auth = getAuth(app), db = getFirestore(app);
+const ADMINS = ['jsmstore.kw@gmail.com', 'jsmapps.kw@gmail.com', 'jaberalmarri.kw@gmail.com'];
+const $ = s => document.querySelector(s);
+const fmt = n => (n || 0).toLocaleString('en');
+const PRICE = { halaw_vip_month: 1.49, halaw_starter: 0.99, halaw_c1: 0.49, halaw_c2: 0.99, halaw_c3: 2.49, halaw_c4: 4.99 };
+const PNAME = { halaw_vip_month: 'بدون إعلانات (شهري)', halaw_starter: 'باقة البداية', halaw_c1: 'كيس كوينز صغير', halaw_c2: 'كيس كوينز', halaw_c3: 'صندوق كوينز', halaw_c4: 'خزنة كوينز' };
+const ROUND = 30 * 3600e3, EPOCH = Date.UTC(2026, 11, 1);
+const dayKey = t => new Date(t).toISOString().slice(0, 10);
+const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `قبل ${m} دقيقة` : m < 1440 ? `قبل ${Math.round(m / 60)} ساعة` : `قبل ${Math.round(m / 1440)} يوم`; };
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- login ----------
+const prov = new GoogleAuthProvider();
+prov.setCustomParameters({ prompt: 'select_account' });
+$('#gBtn').onclick = async () => {
+  $('#lErr').textContent = '';
+  try { await signInWithPopup(auth, prov); }
+  catch (e) {
+    if (/popup-blocked|operation-not-supported/.test(e.code || '')) { try { await signInWithRedirect(auth, prov); return; } catch (e2) { e = e2; } }
+    $('#lErr').textContent = 'ما تم الدخول: ' + (e.code || e.message);
+  }
+};
+getRedirectResult(auth).catch(e => { $('#lErr').textContent = 'ما تم الدخول: ' + (e.code || e.message); });
+
+onAuthStateChanged(auth, u => {
+  if (u && ADMINS.includes((u.email || '').toLowerCase())) {
+    $('#login').style.display = 'none'; $('#app').style.display = ''; $('#nav').style.display = '';
+    loadAll();
+  } else {
+    if (u) { $('#lErr').textContent = `الحساب ${u.email} مو مسموح له. ادخل بإيميل JSM.`; signOut(auth); }
+    $('#login').style.display = ''; $('#app').style.display = 'none'; $('#nav').style.display = 'none';
+  }
+});
+
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pg').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p));
+  scrollTo(0, 0);
+});
+$('#rf').onclick = () => loadAll();
+$('#upd').ondblclick = () => signOut(auth);
+
+// ---------- data ----------
+let busy = false;
+async function loadAll() {
+  if (busy) return; busy = true; document.body.classList.add('ld'); $('#upd').textContent = 'جاري التحميل…';
+  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports()]);
+  const bad = res.filter(r => r.status === 'rejected').map(r => r.reason && (r.reason.code || r.reason.message));
+  $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' }) + (bad.length ? ' · خطأ: ' + bad.join('، ') : '');
+  document.body.classList.remove('ld'); busy = false;
+}
+
+async function loadStats() {
+  const [sSnap, dSnap] = await Promise.all([
+    getDocs(collection(db, 'stats')),
+    getDocs(query(collection(db, 'daily'), orderBy(documentId(), 'desc'), limit(400)))
+  ]);
+  const P = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const D = {}; dSnap.docs.forEach(d => D[d.id] = d.data());
+  $('#emptyNote').style.display = P.length ? 'none' : '';
+  const now = Date.now(), today = dayKey(now), t0 = Date.parse(today + 'T00:00:00Z');
+
+  // active per day (count docs in daily/{day}/u) for last 14 days
+  const days = [...Array(14)].map((_, i) => dayKey(now - (13 - i) * 864e5));
+  const act = await Promise.all(days.map(d => getCountFromServer(collection(db, 'daily', d, 'u')).then(s => s.data().count).catch(() => 0)));
+  const mx = Math.max(1, ...act);
+  $('#chAct').innerHTML = days.map((d, i) => `<div><em>${act[i] || ''}</em><i style="height:${Math.round(act[i] / mx * 100)}%"></i>${+d.slice(8)}</div>`).join('');
+
+  $('#kTot').textContent = fmt(P.length);
+  $('#kToday').textContent = fmt(act[13]);
+  $('#k7').textContent = fmt(P.filter(p => p.last > now - 7 * 864e5).length);
+  $('#kNew').textContent = fmt(P.filter(p => p.c >= t0).length);
+
+  const T = D[today] || {};
+  $('#todayBox').innerHTML = [
+    ['مرات فتح اللعبة', T.sess], ['مراحل انفازت', T.wins], ['إعلانات مكافأة', T.ads], ['إعلانات بين المراحل', T.inter], ['مشتريات', T.buys],
+  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${fmt(v)}</span></div>`).join('');
+
+  // money (all time from daily counters)
+  const buyBy = {}; let buys = 0, ads = 0;
+  Object.values(D).forEach(x => { ads += (x.ads || 0) + (x.inter || 0); buys += x.buys || 0; Object.keys(x).forEach(k => { if (k.startsWith('buy_')) buyBy[k.slice(4)] = (buyBy[k.slice(4)] || 0) + x[k]; }); });
+  const rev = Object.entries(buyBy).reduce((s, [k, n]) => s + (PRICE[k] || 0) * n, 0);
+  $('#kRev').textContent = rev.toFixed(3);
+  $('#kBuys').textContent = fmt(buys);
+  $('#kVip').textContent = fmt(P.filter(p => p.vip).length);
+  $('#kAds').textContent = fmt(ads);
+  const be = Object.entries(buyBy).sort((a, b) => b[1] - a[1]);
+  $('#buyBox').innerHTML = be.length ? be.map(([k, n]) => `<div class="row"><span>${PNAME[k] || k}</span><span class="v">${fmt(n)} × ${(PRICE[k] || 0).toFixed(3)}</span></div>`).join('') : '<div class="mut">ما في مشتريات للحين</div>';
+
+  // platforms
+  const and = P.filter(p => p.plat === 'android').length, ios = P.filter(p => p.plat === 'ios').length, tot = Math.max(1, P.length);
+  $('#platBox').innerHTML = [['🤖 أندرويد', and], ['🍎 آيفون', ios]].map(([n, v]) => `<div class="row"><span style="width:90px">${n}</span><span class="bar"><i style="width:${v / tot * 100}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('');
+
+  // level buckets
+  const B = [[1, 5], [6, 10], [11, 20], [21, 40], [41, 60], [61, 100], [101, 200], [201, 1e9]];
+  const bc = B.map(([a, b]) => P.filter(p => p.lvl >= a && p.lvl <= b).length), bm = Math.max(1, ...bc);
+  $('#lvlBox').innerHTML = B.map(([a, b], i) => `<div class="row"><span style="width:90px">${b > 1e8 ? a + '+' : a + '–' + b}</span><span class="bar"><i style="width:${bc[i] / bm * 100}%"></i></span><span class="v">${fmt(bc[i])}</span></div>`).join('');
+
+  const sum = k => P.reduce((s, p) => s + (p[k] || 0), 0);
+  const lv = P.map(p => p.lvl || 0).sort((a, b) => a - b), med = lv.length ? lv[Math.floor(lv.length / 2)] : 0;
+  const ret = P.filter(p => p.c < now - 864e5), ret1 = ret.filter(p => p.last - p.c > 864e5).length;
+  $('#genBox').innerHTML = [
+    ['متوسط المرحلة (الوسط)', med], ['أبعد مرحلة', lv[lv.length - 1] || 0],
+    ['مسجلين دخول (Google / Game Center)', P.filter(p => p.signed).length],
+    ['رجعوا بعد أول يوم', ret.length ? Math.round(ret1 / ret.length * 100) + '%' : '–'],
+    ['كل مرات فتح اللعبة', sum('sess')], ['كل المراحل المنفازة', sum('wins')],
+    ['متوسط فتح اللعبة للاعب', P.length ? (sum('sess') / P.length).toFixed(1) : 0],
+  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
+
+  const top = [...P].sort((a, b) => (b.lvl || 0) - (a.lvl || 0)).slice(0, 20);
+  $('#topBox').innerHTML = top.length ? top.map((p, i) => `<div class="pl"><span class="rank">${i + 1}</span><span class="n">مرحلة ${p.lvl}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.vip ? '👑 ' : ''}${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${p.last ? ago(p.last) : ''}</small></span></div>`).join('') : '<div class="mut">ما في لاعبين للحين</div>';
+}
+
+let RACE = null;
+async function loadChamp() {
+  const now = Date.now(), per = Math.floor((now - EPOCH) / ROUND), end = EPOCH + (per + 1) * ROUND;
+  let meta = {};
+  try { const m = await getDoc(doc(db, 'race', String(per))); meta = m.exists() ? m.data() : {}; } catch (e) { }
+  const cur = meta.cur || 0;
+  const groups = await Promise.all([...Array(cur)].map((_, i) => getDocs(collection(db, 'race', String(per), 'g', String(i + 1), 'm')).then(s => s.docs.map(d => ({ u: d.id, ...d.data() })).sort((a, b) => (b.p || 0) - (a.p || 0))).catch(() => [])));
+  let pc = 0; try { pc = (await getCountFromServer(collection(db, 'players'))).data().count; } catch (e) { }
+  RACE = { per, groups };
+  const h = Math.max(0, Math.round((end - now) / 36e5));
+  $('#champHead').innerHTML = [
+    ['الجولة رقم', per + 1], ['باقي على نهايتها', `${h} ساعة`], ['المجموعات', cur],
+    ['المشاركين بالجولة', groups.reduce((s, g) => s + g.length, 0)], ['كل اللي دخلوا البطولة', pc],
+  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
+  $('#grpSeg').innerHTML = groups.map((_, i) => `<button data-g="${i}" class="${i === 0 ? 'on' : ''}">مجموعة ${i + 1}</button>`).join('');
+  $('#grpSeg').querySelectorAll('button').forEach(b => b.onclick = () => { $('#grpSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); showGrp(+b.dataset.g); });
+  showGrp(0);
+}
+function showGrp(i) {
+  const g = RACE && RACE.groups[i];
+  $('#grpBox').innerHTML = g && g.length ? g.map((m, k) => `<div class="pl"><span class="rank">${k < 3 ? ['🥇', '🥈', '🥉'][k] : k + 1}</span>${m.img ? `<img src="${esc(m.img)}" alt="">` : '<span class="av"></span>'}<span class="n">${esc(m.n)}<small>${m.ts ? ago(m.ts) : ''}</small></span><span class="p">${fmt(m.p)}</span></div>`).join('') : '<div class="mut">ما في أحد بالبطولة هالجولة للحين</div>';
+}
+
+async function loadReports() {
+  const s = await getDocs(query(collection(db, 'reports'), orderBy('ts', 'desc'), limit(100)));
+  const R = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  if (!R.length) { $('#repBox').innerHTML = '<div class="mut">ما في بلاغات 👍</div>'; return; }
+  // look up the reported player's current name
+  const names = {};
+  await Promise.all([...new Set(R.map(r => `${r.per}/${r.g}/${r.who}`))].map(async k => {
+    const [per, g, who] = k.split('/');
+    try { const d = await getDoc(doc(db, 'race', per, 'g', g, 'm', who)); names[k] = d.exists() ? d.data() : null; } catch (e) { names[k] = null; }
+  }));
+  $('#repBox').innerHTML = R.map(r => { const m = names[`${r.per}/${r.g}/${r.who}`]; return `<div class="pl" data-id="${r.id}">${m && m.img ? `<img src="${esc(m.img)}">` : '<span class="av"></span>'}<span class="n">${m ? esc(m.n) : '(محذوف)'}<small>جولة ${(+r.per) + 1} · مجموعة ${r.g} · ${ago(r.ts)}</small></span>${m ? `<button class="btn red" data-del="${r.per}/${r.g}/${r.who}">احذفه</button>` : ''}<button class="rf" data-ok="${r.id}">✓</button></div>`; }).join('');
+  $('#repBox').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('تحذف هذا اللاعب من مجموعة البطولة؟')) return;
+    const [per, g, who] = b.dataset.del.split('/');
+    try { await deleteDoc(doc(db, 'race', per, 'g', g, 'm', who)); b.remove(); } catch (e) { alert('ما انحذف: ' + (e.code || e.message)); }
+  });
+  $('#repBox').querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => {
+    try { await deleteDoc(doc(db, 'reports', b.dataset.ok)); b.closest('.pl').remove(); } catch (e) { alert('ما انحذف: ' + (e.code || e.message)); }
+  });
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+</script>
+</body>
+</html>
