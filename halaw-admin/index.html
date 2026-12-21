@@ -41,7 +41,7 @@ header small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .note{background:#3b2a07;border:1px solid #7a5a12;color:#ffe7a6;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#160903ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
 nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button .e{font-size:22px}
+nav button .e{font-size:20px}
 nav button.on{color:var(--or)}
 .pg{display:none}.pg.on{display:block}
 #login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:14px}
@@ -125,11 +125,64 @@ nav button.on{color:var(--or)}
 </section>
 
 <section class="pg" id="p-lv">
+  <div class="sec" style="margin-top:0">رحلة اللاعب (كم جهاز وصل كل خطوة)</div>
+  <div class="box">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <select class="srch" id="fVer" style="flex:1;min-width:110px;margin:0"></select>
+      <select class="srch" id="fAb" style="flex:1;min-width:110px;margin:0"><option value="">كل المجموعات</option><option value="a">مجموعة أ</option><option value="b">مجموعة ب</option></select>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--mut)">أول فتح من <input type="date" class="srch" id="fFrom" style="flex:1;margin:0;padding:6px"> إلى <input type="date" class="srch" id="fTo" style="flex:1;margin:0;padding:6px"></div>
+    <div class="seg" id="fReal"><button data-r="0" class="on">كل الأجهزة</button><button data-r="1">اللاعبين الحقيقيين بس</button></div>
+    <div class="tw" style="max-height:none"><table class="lt"><thead><tr><th style="text-align:right">الخطوة</th><th>وصلوها</th><th>من البداية</th><th>طلعوا قبل اللي بعدها</th></tr></thead><tbody id="funBody"></tbody></table></div>
+    <div class="mut" style="margin-top:6px">«اللاعبين الحقيقيين» = خلّصوا مرحلة وحدة على الأقل. أكبر نسبة طلوع تطلع بالأحمر، وهذي أول شي نصلحه.</div>
+  </div>
   <div class="note">«وقفوا هني» = لاعبين آخر مرحلة وصلوها هذي وما دخلوا اللعبة من ٣ أيام أو أكثر. المراحل اللي فيها وايد «إعادة» أو «علقوا» أو فوز قليل تطلع بالأحمر — هذي غالباً صعبة زيادة.</div>
   <div class="sec" style="margin-top:0">أكثر مراحل وقفوا عندها</div>
   <div class="box" id="stuckBox"></div>
   <div class="sec">كل المراحل</div>
   <div class="box tw"><table class="lt"><thead><tr><th>المرحلة</th><th>لعبوها</th><th>فازوا</th><th>إعادة</th><th>علقوا</th><th>الوقت</th><th>وقفوا هني</th></tr></thead><tbody id="lvBody"></tbody></table></div>
+</section>
+
+<section class="pg" id="p-cfg">
+  <div class="note">أي شي تغيّره هني يوصل للاعبين أول ما يفتحون اللعبة، بدون تحديث ولا مراجعة. يشتغل من نسخة ٢٩ وطالع. لا تنسى «احفظ» تحت.</div>
+  <div class="sec" style="margin-top:0">الإعلانات</div>
+  <div class="box"><div class="row"><span>إعلان بين المراحل كل كم مرحلة (0 يطفيه)</span><input class="srch ci" data-k="adEvery" type="number" min="0" style="width:80px;margin:0"></div>
+  <div class="row"><span>يبدأ الإعلان بعد مرحلة</span><input class="srch ci" data-k="adFrom" type="number" min="0" style="width:80px;margin:0"></div></div>
+  <div class="sec">تشغيل وإطفاء</div>
+  <div class="box"><div class="row"><span>البطولة</span><input type="checkbox" class="cf" data-k="champ"></div><div class="row"><span>زر «كود هدية»</span><input type="checkbox" class="cf" data-k="codes"></div><div class="row"><span>زر «ادعُ ربعك»</span><input type="checkbox" class="cf" data-k="invite"></div>
+  <div class="row"><span>كلام الدعوة</span></div><input class="srch ct" data-k="inviteTxt" placeholder="جرّب لعبة حلاو 🍭 …"></div>
+  <div class="sec">رسالة تطلع مرة وحدة للكل</div>
+  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="msg" data-k="on"></div>
+  <input class="srch co" data-o="msg" data-k="title" placeholder="العنوان"><textarea class="srch co" data-o="msg" data-k="body" rows="3" placeholder="الكلام"></textarea><input class="srch co" data-o="msg" data-k="btn" placeholder="كلام الزر (تمام)"><input class="srch co" data-o="msg" data-k="url" placeholder="رابط يفتح لما يضغط الزر (اختياري)" style="direction:ltr"><div class="mut">كل ما تحفظ رسالة جديدة تطلع مرة ثانية للكل.</div></div>
+  <div class="sec">نافذة «حدّث حلاو»</div>
+  <div class="box"><div class="row"><span>تطلع للي نسخته أقل من رقم</span><input class="srch co" data-o="upd" data-k="build" type="number" placeholder="مثلاً 30" style="width:90px;margin:0"></div><div class="row"><span>إجبارية (ما يقدر يسكرها)</span><input type="checkbox" class="co" data-o="upd" data-k="force"></div><input class="srch co" data-o="upd" data-k="msg" placeholder="الكلام (اختياري)"></div>
+  <div class="sec">هدية للكل بفترة محددة</div>
+  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="gift" data-k="on"></div><input class="srch co" data-o="gift" data-k="title" placeholder="العنوان (هدية لك 🎁)">
+  <div style="display:flex;gap:6px"><input class="srch co" data-o="gift" data-k="c" type="number" placeholder="كوينز"><input class="srch co" data-o="gift" data-k="u" type="number" placeholder="↩️"><input class="srch co" data-o="gift" data-k="h" type="number" placeholder="💡"></div>
+  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="gift" data-k="from" type="date"> إلى <input class="srch co" data-o="gift" data-k="to" type="date"></div><div class="mut">كل لاعب ياخذها مرة وحدة. هدية جديدة = غيّر العنوان أو الكمية واحفظ.</div></div>
+  <div class="sec">فعالية كوينز مضاعفة</div>
+  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="event" data-k="on"></div><div class="row"><span>كم ضعف</span><input class="srch co" data-o="event" data-k="mult" type="number" step="0.5" style="width:80px;margin:0"></div><input class="srch co" data-o="event" data-k="banner" placeholder="كلام الشريط فوق (🎉 كوينز مضاعفة!)">
+  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="event" data-k="from" type="date"> إلى <input class="srch co" data-o="event" data-k="to" type="date"></div></div>
+  <div class="sec">أكواد الهدايا</div>
+  <div class="box"><div id="codesBox"></div><button class="rf" id="codeAdd" style="width:100%;margin-top:6px">+ كود جديد</button></div>
+  <div class="sec">الباقات والهدايا</div>
+  <div class="box">
+  <div class="row"><span>كيس صغير / كيس / صندوق / خزنة (كوينز)</span></div><div style="display:flex;gap:6px"><input class="srch cp" data-k="c1" type="number" placeholder="1000"><input class="srch cp" data-k="c2" type="number" placeholder="3000"><input class="srch cp" data-k="c3" type="number" placeholder="8000"><input class="srch cp" data-k="c4" type="number" placeholder="20000"></div>
+  <div class="row"><span>باقة البداية: كوينز / ↩️ / 💡 / 🪢</span></div><div style="display:flex;gap:6px"><input class="srch co" data-o="starter" data-k="c" type="number" placeholder="2500"><input class="srch co" data-o="starter" data-k="u" type="number" placeholder="5"><input class="srch co" data-o="starter" data-k="h" type="number" placeholder="5"><input class="srch co" data-o="starter" data-k="r" type="number" placeholder="3"></div>
+  <div class="row"><span>هدية الـ10 مراحل: كوينز / ↩️ / 💡</span></div><div style="display:flex;gap:6px"><input class="srch co" data-o="gift10" data-k="c" type="number" placeholder="400"><input class="srch co" data-o="gift10" data-k="u" type="number" placeholder="1"><input class="srch co" data-o="gift10" data-k="h" type="number" placeholder="1"></div>
+  <div class="row"><span>هدية الأيام ١-٧ (كوينز)</span></div><div style="display:flex;gap:4px"><input class="srch cd" data-i="0" type="number" placeholder="100"><input class="srch cd" data-i="1" type="number" placeholder="150"><input class="srch cd" data-i="2" type="number" placeholder="200"><input class="srch cd" data-i="3" type="number" placeholder="250"><input class="srch cd" data-i="4" type="number" placeholder="300"><input class="srch cd" data-i="5" type="number" placeholder="400"><input class="srch cd" data-i="6" type="number" placeholder="600"></div>
+  <div class="mut">الأسعار نفسها تتغير من أبل وقوقل بس. اللي تخليه فاضي يبقى على الرقم الأصلي.</div></div>
+  <div class="sec">الكلام</div>
+  <div class="box"><div class="row"><span>كلمات المديح بعد الفوز (كل وحدة بسطر)</span></div><textarea class="srch" id="cPraise" rows="4" placeholder="كفو!&#10;خطير!&#10;عاش!"></textarea>
+  <div class="row"><span>غيّر أي كلام باللعبة</span></div><div id="txtBox"></div><button class="rf" id="txtAdd" style="width:100%;margin-top:6px">+ كلام جديد</button></div>
+  <div class="sec">تجربة على نص اللاعبين (أ / ب)</div>
+  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" id="abOn"></div><div class="mut">مجموعة ب تاخذ هالقيم بدل العادية، وبعدها تقارن رحلة اللاعب بين أ و ب من صفحة المراحل.</div>
+  <div class="row"><span>ب: الإعلان كل كم مرحلة</span><input class="srch" id="abAd" type="number" min="0" style="width:80px;margin:0"></div>
+  <div class="row"><span>ب: هدية الـ10 مراحل (كوينز)</span><input class="srch" id="abG10" type="number" style="width:90px;margin:0"></div></div>
+  <div class="sec">ألوان (متقدم)</div>
+  <div class="box"><textarea class="srch" id="cCss" rows="3" placeholder="CSS — قول لـ Claude يكتبه لك" style="direction:ltr"></textarea></div>
+  <button class="btn" id="cfgSave" style="width:100%;margin-top:14px">احفظ ✅</button>
+  <div class="mut" id="cfgMsg" style="text-align:center;margin-top:8px"></div>
 </section>
 
 <section class="pg" id="p-champ">
@@ -150,13 +203,14 @@ nav button.on{color:var(--or)}
   <button data-p="play"><span class="e">🎮</span>اللاعبين</button>
   <button data-p="lv"><span class="e">🧩</span>المراحل</button>
   <button data-p="champ"><span class="e">🏆</span>البطولة</button>
+  <button data-p="cfg"><span class="e">⚙️</span>التحكم</button>
   <button data-p="rep"><span class="e">🚩</span>البلاغات</button>
 </nav>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, getDocs, query, where, orderBy, limit, deleteDoc, getCountFromServer, documentId } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDoc, getDocs, query, where, orderBy, limit, deleteDoc, getCountFromServer, documentId, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyBQ1mwlFycaaiJHbyfaWEsV_WD1NcjInnE',
@@ -213,7 +267,7 @@ $('#upd').ondblclick = () => signOut(auth);
 let busy = false;
 async function loadAll() {
   if (busy) return; busy = true; document.body.classList.add('ld'); $('#upd').textContent = 'جاري التحميل…';
-  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports()]);
+  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports(), loadCfg()]);
   const bad = res.filter(r => r.status === 'rejected').map(r => r.reason && (r.reason.code || r.reason.message));
   $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' }) + (bad.length ? ' · خطأ: ' + bad.join('، ') : '');
   document.body.classList.remove('ld'); busy = false;
@@ -276,7 +330,7 @@ async function loadStats() {
     ['متوسط فتح اللعبة للاعب', P.length ? (sum('sess') / P.length).toFixed(1) : 0],
   ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
 
-  window.__P = P; drawPlayers(); await loadLevels(P);
+  window.__P = P; drawPlayers(); setupFunnel(); await loadLevels(P);
 }
 
 // ---------- players list ----------
@@ -290,11 +344,89 @@ function drawPlayers() {
   $('#plN').textContent = fmt(P.length);
   $('#plBox').innerHTML = L.length ? L.slice(0, 300).map(p => {
     const away = p.last && now - p.last > STUCK;
-    return `<div class="pl">${p.img ? `<img class="av2" src="${esc(p.img)}" alt="">` : '<span class="av2">🙂</span>'}<span class="n">${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}${p.vip ? '<span class="tag" style="background:#5b3a00">👑 VIP</span>' : ''}${away ? '<span class="tag" style="background:#4a1616">وقف</span>' : ''}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${fmt(p.sess)} مرة فتح · ${p.last ? ago(p.last) : ''}</small></span><span class="p">مرحلة ${p.lvl || 1}</span></div>`;
+    return `<div class="pl">${p.img ? `<img class="av2" src="${esc(p.img)}" alt="">` : '<span class="av2">🙂</span>'}<span class="n">${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}${p.vip ? '<span class="tag" style="background:#5b3a00">👑 VIP</span>' : ''}${away ? '<span class="tag" style="background:#4a1616">وقف</span>' : ''}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${fmt(p.sess)} مرة فتح · ${p.last ? ago(p.last) : ''}</small></span><span class="p">مرحلة ${p.lvl || 1}<br><button class="rf" data-gift="${esc(p.id)}" style="font-size:12px;padding:3px 8px;margin-top:4px">🎁 هدية</button></span></div>`;
   }).join('') + (L.length > 300 ? `<div class="mut">… و ${fmt(L.length - 300)} لاعب ثاني (استخدم البحث)</div>` : '') : '<div class="mut">ما في لاعبين للحين — الأسماء والصور تطلع بعد التحديث الجاي للعبة</div>';
 }
 $('#plQ').oninput = drawPlayers;
+$('#plBox').addEventListener('click', async e => {
+  const b = e.target.closest('[data-gift]'); if (!b) return;
+  const p = (window.__P || []).find(x => x.id === b.dataset.gift); const nm = p && p.n ? p.n : 'هذا اللاعب';
+  const c = prompt(`كم كوينز تبي تهدي ${nm}؟`, '500'); if (c === null) return;
+  const u = prompt('وكم ↩️ تراجع؟', '0'); if (u === null) return; const h = prompt('وكم 💡 تلميح؟', '0'); if (h === null) return;
+  const note = prompt('كلمة معاها (اختياري)', '') || '';
+  try { await setDoc(doc(db, 'gifts', b.dataset.gift), { id: 'g' + Date.now(), c: +c || 0, u: +u || 0, h: +h || 0, note, title: 'هدية خاصة لك 🎁' }); alert('انرسلت ✅ — توصله أول ما يفتح اللعبة'); } catch (err) { alert('ما انرسلت: ' + (err.code || err.message)); }
+});
 document.querySelectorAll('#plSort button').forEach(b => b.onclick = () => { plSort = b.dataset.s; document.querySelectorAll('#plSort button').forEach(x => x.classList.toggle('on', x === b)); drawPlayers(); });
+
+// ---------- funnel ----------
+const STEPS = [['open', 'فتح اللعبة أول مرة'], ['play', 'ضغط «مرحلة» أول مرة'], ['tut1', 'الشرح ١: اضغط الحلاو'], ['tut2', 'الشرح ٢: حطها بالخيط'], ['tut3', 'الشرح ٣: كفو عليك'], ['tutdone', 'خلّص الشرح'],
+  ['L1', 'خلّص مرحلة ١'], ['L2', 'خلّص مرحلة ٢'], ['L3', 'خلّص مرحلة ٣'], ['L5', 'خلّص مرحلة ٥'], ['L10', 'خلّص مرحلة ١٠'], ['L20', 'خلّص مرحلة ٢٠'], ['L50', 'خلّص مرحلة ٥٠'], ['L100', 'خلّص مرحلة ١٠٠'],
+  ['d1', 'رجع اليوم الثاني'], ['d7', 'رجع بعد أسبوع']];
+const SIDE = [['stuck', 'علق (ما فيه حركات)'], ['nocoins', 'خلصت كوينزه'], ['ad', 'شاف إعلان'], ['buy', 'اشترى'], ['signin', 'سجّل دخول'], ['invite', 'دعا ربعه']];
+let fReal = 0;
+function drawFunnel() {
+  const P = window.__P || []; const v = $('#fVer').value, ab = $('#fAb').value, fr = $('#fFrom').value, to = $('#fTo').value;
+  const t0 = fr ? Date.parse(fr) : 0, t1 = to ? Date.parse(to) + 864e5 : Infinity;
+  const L = P.filter(p => p.f && p.f.open && (!v || p.ver === v) && (!ab || p.ab === ab) && p.f.open >= t0 && p.f.open < t1 && (!fReal || p.f.L1));
+  const n0 = Math.max(1, L.length); const cnt = k => L.filter(p => p.f && p.f[k]).length;
+  const main = STEPS.map(([k, t]) => [k, t, cnt(k)]); let worst = -1, wv = 0;
+  main.forEach((x, i) => { const nx = main[i + 1]; if (nx && x[2] && !['d1', 'd7'].includes(nx[0])) { const drop = 1 - nx[2] / x[2]; if (drop > wv) { wv = drop; worst = i; } } });
+  $('#funBody').innerHTML = main.map((x, i) => { const nx = main[i + 1]; const drop = nx && x[2] && !['d1', 'd7'].includes(nx[0]) ? Math.round((1 - nx[2] / x[2]) * 100) : null;
+    return `<tr class="${i === worst && wv > 0 ? 'bad' : ''}"><td style="text-align:right">${x[1]}</td><td>${fmt(x[2])}</td><td>${Math.round(x[2] / n0 * 100)}%</td><td>${drop == null ? '–' : drop + '%'}</td></tr>`; }).join('')
+    + `<tr><td colspan="4" style="color:var(--yl);text-align:right;padding-top:12px">أشياء ثانية</td></tr>` + SIDE.map(([k, t]) => `<tr><td style="text-align:right">${t}</td><td>${fmt(cnt(k))}</td><td>${Math.round(cnt(k) / n0 * 100)}%</td><td>–</td></tr>`).join('')
+    + (L.length ? '' : '<tr><td colspan="4" class="mut">ما في أجهزة للحين — الخطوات تبدأ توصل من نسخة ٢٩</td></tr>');
+}
+function setupFunnel() {
+  const vs = [...new Set((window.__P || []).map(p => p.ver).filter(Boolean))].sort().reverse(); const cur = $('#fVer').value;
+  $('#fVer').innerHTML = '<option value="">كل النسخ</option>' + vs.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  drawFunnel();
+}
+['#fVer', '#fAb', '#fFrom', '#fTo'].forEach(id => $(id).onchange = drawFunnel);
+document.querySelectorAll('#fReal button').forEach(b => b.onclick = () => { fReal = +b.dataset.r; document.querySelectorAll('#fReal button').forEach(x => x.classList.toggle('on', x === b)); drawFunnel(); });
+
+// ---------- settings (cfg/main) ----------
+let CFG = {};
+const rowTxt = (a = '', b = '') => `<div style="display:flex;gap:6px;margin-bottom:6px" class="txr"><input class="srch" placeholder="الكلام القديم" value="${esc(a)}" style="margin:0"><input class="srch" placeholder="الجديد" value="${esc(b)}" style="margin:0"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
+const rowCode = (k = '', x = {}) => `<div class="cdr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><input class="srch" placeholder="الكود" value="${esc(k)}" style="margin:0;flex:2;min-width:90px;direction:ltr;text-transform:uppercase"><input class="srch" type="number" placeholder="كوينز" value="${x.c || ''}" style="margin:0;flex:1;min-width:60px"><input class="srch" type="number" placeholder="↩️" value="${x.u || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="number" placeholder="💡" value="${x.h || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="date" value="${x.to || ''}" style="margin:0;flex:2;min-width:120px" title="آخر يوم"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
+async function loadCfg() {
+  try { const d = await getDoc(doc(db, 'cfg', 'main')); CFG = d.exists() ? JSON.parse(d.data().json || '{}') : {}; } catch (e) { CFG = {}; }
+  const F = CFG.flags || {};
+  document.querySelectorAll('.ci').forEach(i => i.value = CFG[i.dataset.k] ?? '');
+  document.querySelectorAll('.ct').forEach(i => i.value = CFG[i.dataset.k] ?? '');
+  document.querySelectorAll('.cf').forEach(i => i.checked = F[i.dataset.k] !== false);
+  document.querySelectorAll('.co').forEach(i => { const o = CFG[i.dataset.o] || {}; if (i.type === 'checkbox') i.checked = !!o[i.dataset.k]; else i.value = o[i.dataset.k] ?? ''; });
+  document.querySelectorAll('.cp').forEach(i => i.value = (CFG.packs || {})[i.dataset.k] ?? '');
+  document.querySelectorAll('.cd').forEach(i => i.value = CFG.days && CFG.days[+i.dataset.i] ? CFG.days[+i.dataset.i].c : '');
+  $('#cPraise').value = (CFG.praise || []).join('\n'); $('#cCss').value = CFG.css || '';
+  $('#txtBox').innerHTML = (CFG.txt || []).map(([a, b]) => rowTxt(a, b)).join('');
+  $('#codesBox').innerHTML = Object.entries(CFG.codes || {}).map(([k, x]) => rowCode(k, x)).join('');
+  const B = (CFG.ab || {}).b || {}; $('#abOn').checked = !!(CFG.ab && CFG.ab.on); $('#abAd').value = B.adEvery ?? ''; $('#abG10').value = B.gift10 ? B.gift10.c : '';
+}
+$('#txtAdd').onclick = () => $('#txtBox').insertAdjacentHTML('beforeend', rowTxt());
+$('#codeAdd').onclick = () => $('#codesBox').insertAdjacentHTML('beforeend', rowCode());
+const num = v => v === '' || v == null ? undefined : +v;
+$('#cfgSave').onclick = async () => {
+  const C = {}; const F = {};
+  document.querySelectorAll('.ci').forEach(i => { const v = num(i.value); if (v !== undefined) C[i.dataset.k] = v; });
+  document.querySelectorAll('.ct').forEach(i => { if (i.value.trim()) C[i.dataset.k] = i.value.trim(); });
+  document.querySelectorAll('.cf').forEach(i => F[i.dataset.k] = i.checked); C.flags = F;
+  document.querySelectorAll('.co').forEach(i => { const o = C[i.dataset.o] || (C[i.dataset.o] = {}); if (i.type === 'checkbox') o[i.dataset.k] = i.checked; else if (i.value !== '') o[i.dataset.k] = i.type === 'number' ? +i.value : i.value; });
+  ['starter', 'gift10'].forEach(k => { if (C[k] && !Object.keys(C[k]).length) delete C[k]; });
+  const pk = {}; document.querySelectorAll('.cp').forEach(i => { const v = num(i.value); if (v) pk[i.dataset.k] = v; }); if (Object.keys(pk).length) C.packs = pk;
+  const DEFD = [{ c: 100 }, { c: 150 }, { c: 200, h: 1 }, { c: 250 }, { c: 300, u: 1 }, { c: 400 }, { c: 600, h: 2, u: 2 }]; let anyD = false;
+  const days = DEFD.map((d, i) => { const v = num(document.querySelector(`.cd[data-i="${i}"]`).value); if (v) { anyD = true; return Object.assign({}, d, { c: v }); } return d; }); if (anyD) C.days = days;
+  const pr = $('#cPraise').value.split('\n').map(x => x.trim()).filter(Boolean); if (pr.length) C.praise = pr;
+  if ($('#cCss').value.trim()) C.css = $('#cCss').value;
+  C.txt = [...document.querySelectorAll('.txr')].map(r => [...r.querySelectorAll('input')].map(x => x.value)).filter(x => x[0]);
+  const codes = {}; document.querySelectorAll('.cdr').forEach(r => { const I = r.querySelectorAll('input'); const k = I[0].value.trim().toUpperCase(); if (k) codes[k] = { c: +I[1].value || 0, u: +I[2].value || 0, h: +I[3].value || 0, to: I[4].value || '' }; }); C.codes = codes;
+  // message / gift ids change whenever their content changes, so players see the new one once
+  const sig = o => o ? JSON.stringify(Object.keys(o).filter(k => k !== 'id').sort().map(k => [k, o[k]])) : '';
+  if (C.msg) C.msg.id = sig(C.msg) === sig(CFG.msg) && CFG.msg.id ? CFG.msg.id : 'm' + Date.now();
+  if (C.gift) C.gift.id = sig(C.gift) === sig(CFG.gift) && CFG.gift.id ? CFG.gift.id : 'g' + Date.now();
+  const abB = {}; if (num($('#abAd').value) !== undefined) abB.adEvery = +$('#abAd').value; if (num($('#abG10').value) !== undefined) abB.gift10 = Object.assign({ c: 400, u: 1, h: 1 }, C.gift10 || {}, { c: +$('#abG10').value });
+  C.ab = { on: $('#abOn').checked, b: abB };
+  try { await setDoc(doc(db, 'cfg', 'main'), { json: JSON.stringify(C), t: Date.now() }); CFG = C; $('#cfgMsg').textContent = 'انحفظ ✅ ' + new Date().toLocaleTimeString('ar-KW'); } catch (e) { $('#cfgMsg').textContent = 'ما انحفظ: ' + (e.code || e.message); }
+};
 
 // ---------- levels ----------
 async function loadLevels(P) {
