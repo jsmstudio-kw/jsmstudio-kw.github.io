@@ -202,7 +202,7 @@ async function loadAll() {
 async function loadStats() {
   const [sSnap, dSnap] = await Promise.all([
     getDocs(collection(db, 'stats')),
-    getDocs(query(collection(db, 'daily'), orderBy(documentId(), 'desc'), limit(400)))
+    getDocs(collection(db, 'daily'))
   ]);
   const P = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
   const D = {}; dSnap.docs.forEach(d => D[d.id] = d.data());
@@ -284,8 +284,8 @@ function showGrp(i) {
 }
 
 async function loadReports() {
-  const s = await getDocs(query(collection(db, 'reports'), orderBy('ts', 'desc'), limit(100)));
-  const R = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  const s = await getDocs(collection(db, 'reports'));
+  const R = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 100);
   if (!R.length) { $('#repBox').innerHTML = '<div class="mut">ما في بلاغات 👍</div>'; return; }
   // look up the reported player's current name
   const names = {};
