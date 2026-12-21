@@ -61,6 +61,15 @@ nav button.on{color:var(--or)}
 .seg button.on{background:var(--or);color:#3a1500;border-color:var(--or)}
 .mut{color:var(--mut);font-size:13px}
 .ld{opacity:.5}
+.srch{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;margin-bottom:10px}
+.av2{width:44px;height:44px;border-radius:50%;background:var(--card2);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px}
+.lt{width:100%;border-collapse:collapse;font-size:13px}
+.lt th{color:var(--mut);font-weight:400;padding:6px 3px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.lt td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:center}
+.lt tr.bad td{background:#4a1616}
+.lt tr.warn td{background:#3d2a08}
+.tw{overflow-x:auto;max-height:70vh;overflow-y:auto}
+.tag{display:inline-block;border-radius:8px;padding:1px 6px;font-size:11px;margin-inline-start:4px}
 </style>
 </head>
 <body>
@@ -109,8 +118,18 @@ nav button.on{color:var(--or)}
   <div class="box" id="lvlBox"></div>
   <div class="sec">أرقام عامة</div>
   <div class="box" id="genBox"></div>
-  <div class="sec">أبعد ٢٠ لاعب</div>
-  <div class="box" id="topBox"></div>
+  <div class="sec">كل اللاعبين (<span id="plN">0</span>)</div>
+  <input class="srch" id="plQ" placeholder="ابحث بالاسم أو رقم المرحلة…">
+  <div class="seg" id="plSort"><button data-s="last" class="on">آخر دخول</button><button data-s="lvl">أبعد مرحلة</button><button data-s="c">الأحدث</button><button data-s="stuck">وقفوا</button></div>
+  <div class="box" id="plBox"></div>
+</section>
+
+<section class="pg" id="p-lv">
+  <div class="note">«وقفوا هني» = لاعبين آخر مرحلة وصلوها هذي وما دخلوا اللعبة من ٣ أيام أو أكثر. المراحل اللي فيها وايد «إعادة» أو «علقوا» أو فوز قليل تطلع بالأحمر — هذي غالباً صعبة زيادة.</div>
+  <div class="sec" style="margin-top:0">أكثر مراحل وقفوا عندها</div>
+  <div class="box" id="stuckBox"></div>
+  <div class="sec">كل المراحل</div>
+  <div class="box tw"><table class="lt"><thead><tr><th>المرحلة</th><th>لعبوها</th><th>فازوا</th><th>إعادة</th><th>علقوا</th><th>الوقت</th><th>وقفوا هني</th></tr></thead><tbody id="lvBody"></tbody></table></div>
 </section>
 
 <section class="pg" id="p-champ">
@@ -129,6 +148,7 @@ nav button.on{color:var(--or)}
 <nav id="nav" style="display:none">
   <button class="on" data-p="home"><span class="e">📊</span>الرئيسية</button>
   <button data-p="play"><span class="e">🎮</span>اللاعبين</button>
+  <button data-p="lv"><span class="e">🧩</span>المراحل</button>
   <button data-p="champ"><span class="e">🏆</span>البطولة</button>
   <button data-p="rep"><span class="e">🚩</span>البلاغات</button>
 </nav>
@@ -256,8 +276,42 @@ async function loadStats() {
     ['متوسط فتح اللعبة للاعب', P.length ? (sum('sess') / P.length).toFixed(1) : 0],
   ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
 
-  const top = [...P].sort((a, b) => (b.lvl || 0) - (a.lvl || 0)).slice(0, 20);
-  $('#topBox').innerHTML = top.length ? top.map((p, i) => `<div class="pl"><span class="rank">${i + 1}</span><span class="n">مرحلة ${p.lvl}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.vip ? '👑 ' : ''}${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${p.last ? ago(p.last) : ''}</small></span></div>`).join('') : '<div class="mut">ما في لاعبين للحين</div>';
+  window.__P = P; drawPlayers(); await loadLevels(P);
+}
+
+// ---------- players list ----------
+let plSort = 'last';
+const STUCK = 3 * 864e5;
+function drawPlayers() {
+  const P = window.__P || []; const q = ($('#plQ').value || '').trim(); const now = Date.now();
+  let L = P.filter(p => !q || (p.n || '').includes(q) || String(p.lvl) === q);
+  if (plSort === 'stuck') L = L.filter(p => p.last && now - p.last > STUCK);
+  L.sort((a, b) => plSort === 'lvl' ? (b.lvl || 0) - (a.lvl || 0) : plSort === 'c' ? (b.c || 0) - (a.c || 0) : (b.last || 0) - (a.last || 0));
+  $('#plN').textContent = fmt(P.length);
+  $('#plBox').innerHTML = L.length ? L.slice(0, 300).map(p => {
+    const away = p.last && now - p.last > STUCK;
+    return `<div class="pl">${p.img ? `<img class="av2" src="${esc(p.img)}" alt="">` : '<span class="av2">🙂</span>'}<span class="n">${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}${p.vip ? '<span class="tag" style="background:#5b3a00">👑 VIP</span>' : ''}${away ? '<span class="tag" style="background:#4a1616">وقف</span>' : ''}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${fmt(p.sess)} مرة فتح · ${p.last ? ago(p.last) : ''}</small></span><span class="p">مرحلة ${p.lvl || 1}</span></div>`;
+  }).join('') + (L.length > 300 ? `<div class="mut">… و ${fmt(L.length - 300)} لاعب ثاني (استخدم البحث)</div>` : '') : '<div class="mut">ما في لاعبين للحين — الأسماء والصور تطلع بعد التحديث الجاي للعبة</div>';
+}
+$('#plQ').oninput = drawPlayers;
+document.querySelectorAll('#plSort button').forEach(b => b.onclick = () => { plSort = b.dataset.s; document.querySelectorAll('#plSort button').forEach(x => x.classList.toggle('on', x === b)); drawPlayers(); });
+
+// ---------- levels ----------
+async function loadLevels(P) {
+  const now = Date.now(); const LV = {};
+  try { (await getDocs(collection(db, 'lv'))).docs.forEach(d => LV[+d.id] = d.data()); } catch (e) { }
+  const stuckAt = {}; P.forEach(p => { if (p.last && now - p.last > STUCK) stuckAt[p.lvl || 1] = (stuckAt[p.lvl || 1] || 0) + 1; });
+  const top = Object.entries(stuckAt).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = Math.max(1, ...top.map(x => x[1]));
+  $('#stuckBox').innerHTML = top.length ? top.map(([l, n]) => `<div class="row"><span style="width:90px">مرحلة ${l}</span><span class="bar"><i style="width:${n / mx * 100}%"></i></span><span class="v">${fmt(n)}</span></div>`).join('') : '<div class="mut">ما في لاعبين وقفوا للحين</div>';
+  const maxL = Math.max(0, ...Object.keys(LV).map(Number), ...P.map(p => p.lvl || 0));
+  let rows = '';
+  for (let l = 1; l <= maxL; l++) {
+    const x = LV[l] || {}; const st = x.start || 0, w = x.wins || 0, r = x.rst || 0, k = x.stuck || 0;
+    const wr = st ? w / st : 1, avg = w ? Math.round((x.secs || 0) / w) : 0;
+    const bad = st >= 5 && (wr < 0.5 || r > w), warn = !bad && st >= 5 && (wr < 0.7 || k > w / 2);
+    rows += `<tr class="${bad ? 'bad' : warn ? 'warn' : ''}"><td>${l}</td><td>${fmt(st)}</td><td>${fmt(w)}${st ? ` <small style="color:var(--mut)">${Math.round(wr * 100)}%</small>` : ''}</td><td>${fmt(r)}</td><td>${fmt(k)}</td><td>${avg ? `${Math.floor(avg / 60)}:${String(avg % 60).padStart(2, '0')}` : '–'}</td><td>${stuckAt[l] ? `<b style="color:#ff9d9d">${stuckAt[l]}</b>` : '–'}</td></tr>`;
+  }
+  $('#lvBody').innerHTML = rows || '<tr><td colspan="7" class="mut">ما في أرقام للحين — تبدأ بعد التحديث الجاي للعبة</td></tr>';
 }
 
 let RACE = null;
