@@ -109,6 +109,8 @@ nav button.on{color:var(--or)}
   </div>
   <div class="sec">المشتريات حسب الباقة</div>
   <div class="box" id="buyBox"></div>
+  <div class="sec">الأعطال باللعبة</div>
+  <div class="box" id="errBox"></div>
 </section>
 
 <section class="pg" id="p-play">
@@ -140,7 +142,7 @@ nav button.on{color:var(--or)}
   <div class="sec" style="margin-top:0">أكثر مراحل وقفوا عندها</div>
   <div class="box" id="stuckBox"></div>
   <div class="sec">كل المراحل</div>
-  <div class="box tw"><table class="lt"><thead><tr><th>المرحلة</th><th>لعبوها</th><th>فازوا</th><th>إعادة</th><th>علقوا</th><th>الوقت</th><th>وقفوا هني</th></tr></thead><tbody id="lvBody"></tbody></table></div>
+  <div class="box tw"><table class="lt"><thead><tr><th>المرحلة</th><th>لعبوها</th><th>فازوا</th><th>إعادة</th><th>علقوا</th><th>الوقت</th><th>وقفوا هني</th><th></th></tr></thead><tbody id="lvBody"></tbody></table></div>
 </section>
 
 <section class="pg" id="p-cfg">
@@ -172,6 +174,14 @@ nav button.on{color:var(--or)}
   <div class="row"><span>هدية الـ10 مراحل: كوينز / ↩️ / 💡</span></div><div style="display:flex;gap:6px"><input class="srch co" data-o="gift10" data-k="c" type="number" placeholder="400"><input class="srch co" data-o="gift10" data-k="u" type="number" placeholder="1"><input class="srch co" data-o="gift10" data-k="h" type="number" placeholder="1"></div>
   <div class="row"><span>هدية الأيام ١-٧ (كوينز)</span></div><div style="display:flex;gap:4px"><input class="srch cd" data-i="0" type="number" placeholder="100"><input class="srch cd" data-i="1" type="number" placeholder="150"><input class="srch cd" data-i="2" type="number" placeholder="200"><input class="srch cd" data-i="3" type="number" placeholder="250"><input class="srch cd" data-i="4" type="number" placeholder="300"><input class="srch cd" data-i="5" type="number" placeholder="400"><input class="srch cd" data-i="6" type="number" placeholder="600"></div>
   <div class="mut">الأسعار نفسها تتغير من أبل وقوقل بس. اللي تخليه فاضي يبقى على الرقم الأصلي.</div></div>
+  <div class="sec">صعوبة المراحل</div>
+  <div class="box"><div class="mut">تسهيل (أو تصعيب) مراحل معينة: جرار = كم جرة تزيد أو تنقص (‎-1 يسهّل)، حبال = كم حبل زيادة، مخفي = نسبة الحلاو المخفية (0 = بدون، 0.5 = النص)، أقفال = أقصى عدد أقفال.</div><div id="diffBox"></div><button class="rf" id="diffAdd" style="width:100%;margin-top:6px">+ مراحل</button></div>
+  <div class="sec">طلب التقييم بالمتجر</div>
+  <div class="box"><div class="row"><span>شغّال</span><input type="checkbox" class="cf" data-k="rate"></div><div class="row"><span>يطلب بعد ما يخلّص مرحلة</span><input class="srch ci" data-k="rateAt" type="number" placeholder="15" style="width:80px;margin:0"></div><div class="mut">أبل وقوقل يقررون إذا تطلع النافذة، وتطلع مرة وحدة لكل لاعب.</div></div>
+  <div class="sec">التذكير اليومي</div>
+  <div class="box"><div class="row"><span>شغّال</span><input type="checkbox" class="cf" data-k="remind"></div><div class="row"><span>الساعة (0-23)</span><input class="srch co" data-o="remind" data-k="hour" type="number" min="0" max="23" placeholder="18" style="width:80px;margin:0"></div><input class="srch co" data-o="remind" data-k="title" placeholder="العنوان (حلاو 🍭)"><input class="srch co" data-o="remind" data-k="text" placeholder="الكلام (هديتك اليومية تنطرك 🎁)"><div class="mut">اللعبة تسأل اللاعب بعد مرحلة ٣ إذا يبي تذكير.</div></div>
+  <div class="sec">كلمات ممنوعة بالأسماء</div>
+  <div class="box"><textarea class="srch" id="cBad" rows="3" placeholder="كل كلمة بسطر — تنضاف للقائمة الأساسية"></textarea></div>
   <div class="sec">الكلام</div>
   <div class="box"><div class="row"><span>كلمات المديح بعد الفوز (كل وحدة بسطر)</span></div><textarea class="srch" id="cPraise" rows="4" placeholder="كفو!&#10;خطير!&#10;عاش!"></textarea>
   <div class="row"><span>غيّر أي كلام باللعبة</span></div><div id="txtBox"></div><button class="rf" id="txtAdd" style="width:100%;margin-top:6px">+ كلام جديد</button></div>
@@ -267,7 +277,8 @@ $('#upd').ondblclick = () => signOut(auth);
 let busy = false;
 async function loadAll() {
   if (busy) return; busy = true; document.body.classList.add('ld'); $('#upd').textContent = 'جاري التحميل…';
-  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports(), loadCfg()]);
+  await loadCfg().catch(() => {});
+  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports(), loadErrs()]);
   const bad = res.filter(r => r.status === 'rejected').map(r => r.reason && (r.reason.code || r.reason.message));
   $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' }) + (bad.length ? ' · خطأ: ' + bad.join('، ') : '');
   document.body.classList.remove('ld'); busy = false;
@@ -358,11 +369,20 @@ $('#plBox').addEventListener('click', async e => {
 });
 document.querySelectorAll('#plSort button').forEach(b => b.onclick = () => { plSort = b.dataset.s; document.querySelectorAll('#plSort button').forEach(x => x.classList.toggle('on', x === b)); drawPlayers(); });
 
+// ---------- errors ----------
+async function loadErrs() {
+  const s = await getDocs(collection(db, 'errs')); const G = {};
+  s.docs.forEach(d => { const x = d.data(); const k = (x.m || '').slice(0, 120); const g = G[k] || (G[k] = { m: x.m, s: x.s, n: 0, ids: [], ver: new Set(), plat: new Set(), last: 0, at: new Set(), by: new Set() }); g.n++; g.ids.push(d.id); g.ver.add(x.ver || '?'); g.plat.add(x.plat); g.by.add(x.by); g.last = Math.max(g.last, x.t || 0); if (x.at) g.at.add(x.at); });
+  const L = Object.values(G).sort((a, b) => b.last - a.last);
+  $('#errBox').innerHTML = L.length ? L.map((g, i) => `<div class="pl" style="align-items:flex-start"><span class="n"><b style="color:#ff9d9d">${esc(g.m)}</b><small>${g.n} مرة · ${g.by.size} جهاز · نسخة ${[...g.ver].map(esc).join('، ')} · ${[...g.plat].map(p => p === 'ios' ? '🍎' : '🤖').join('')} · ${ago(g.last)}${g.at.size ? ' · مراحل ' + [...g.at].slice(0, 6).join('، ') : ''}</small><small style="direction:ltr;text-align:left;opacity:.6;word-break:break-all">${esc((g.s || '').slice(0, 200))}</small></span><button class="rf" data-errdel="${i}">✓</button></div>`).join('') + '<div class="mut">✓ = انحل (ينشال من القائمة). قول لـ Claude عن أي عطل يتكرر.</div>' : '<div class="mut">ما في أعطال 👍 (تبدأ توصل من نسخة ٢٩)</div>';
+  $('#errBox').onclick = async e => { const b = e.target.closest('[data-errdel]'); if (!b) return; const g = L[+b.dataset.errdel]; for (const id of g.ids) { try { await deleteDoc(doc(db, 'errs', id)); } catch (er) { } } b.closest('.pl').remove(); };
+}
+
 // ---------- funnel ----------
 const STEPS = [['open', 'فتح اللعبة أول مرة'], ['play', 'ضغط «مرحلة» أول مرة'], ['tut1', 'الشرح ١: اضغط الحلاو'], ['tut2', 'الشرح ٢: حطها بالخيط'], ['tut3', 'الشرح ٣: كفو عليك'], ['tutdone', 'خلّص الشرح'],
   ['L1', 'خلّص مرحلة ١'], ['L2', 'خلّص مرحلة ٢'], ['L3', 'خلّص مرحلة ٣'], ['L5', 'خلّص مرحلة ٥'], ['L10', 'خلّص مرحلة ١٠'], ['L20', 'خلّص مرحلة ٢٠'], ['L50', 'خلّص مرحلة ٥٠'], ['L100', 'خلّص مرحلة ١٠٠'],
   ['d1', 'رجع اليوم الثاني'], ['d7', 'رجع بعد أسبوع']];
-const SIDE = [['stuck', 'علق (ما فيه حركات)'], ['nocoins', 'خلصت كوينزه'], ['ad', 'شاف إعلان'], ['buy', 'اشترى'], ['signin', 'سجّل دخول'], ['invite', 'دعا ربعه']];
+const SIDE = [['stuck', 'علق (ما فيه حركات)'], ['nocoins', 'خلصت كوينزه'], ['ad', 'شاف إعلان'], ['buy', 'اشترى'], ['signin', 'سجّل دخول'], ['notif', 'وافق على التذكير'], ['invite', 'دعا ربعه']];
 let fReal = 0;
 function drawFunnel() {
   const P = window.__P || []; const v = $('#fVer').value, ab = $('#fAb').value, fr = $('#fFrom').value, to = $('#fTo').value;
@@ -386,6 +406,7 @@ document.querySelectorAll('#fReal button').forEach(b => b.onclick = () => { fRea
 
 // ---------- settings (cfg/main) ----------
 let CFG = {};
+const rowDiff = (d = {}) => `<div class="dfr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mut)">من<input class="srch" type="number" value="${d.from ?? ''}" style="margin:0;width:58px">إلى<input class="srch" type="number" value="${d.to ?? ''}" style="margin:0;width:58px">جرار<input class="srch" type="number" value="${d.jars ?? ''}" style="margin:0;width:50px">حبال<input class="srch" type="number" value="${d.ropes ?? ''}" style="margin:0;width:50px">مخفي<input class="srch" type="number" step="0.1" value="${d.hidden ?? ''}" style="margin:0;width:56px">أقفال<input class="srch" type="number" value="${d.locks ?? ''}" style="margin:0;width:50px"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
 const rowTxt = (a = '', b = '') => `<div style="display:flex;gap:6px;margin-bottom:6px" class="txr"><input class="srch" placeholder="الكلام القديم" value="${esc(a)}" style="margin:0"><input class="srch" placeholder="الجديد" value="${esc(b)}" style="margin:0"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
 const rowCode = (k = '', x = {}) => `<div class="cdr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><input class="srch" placeholder="الكود" value="${esc(k)}" style="margin:0;flex:2;min-width:90px;direction:ltr;text-transform:uppercase"><input class="srch" type="number" placeholder="كوينز" value="${x.c || ''}" style="margin:0;flex:1;min-width:60px"><input class="srch" type="number" placeholder="↩️" value="${x.u || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="number" placeholder="💡" value="${x.h || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="date" value="${x.to || ''}" style="margin:0;flex:2;min-width:120px" title="آخر يوم"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
 async function loadCfg() {
@@ -397,11 +418,13 @@ async function loadCfg() {
   document.querySelectorAll('.co').forEach(i => { const o = CFG[i.dataset.o] || {}; if (i.type === 'checkbox') i.checked = !!o[i.dataset.k]; else i.value = o[i.dataset.k] ?? ''; });
   document.querySelectorAll('.cp').forEach(i => i.value = (CFG.packs || {})[i.dataset.k] ?? '');
   document.querySelectorAll('.cd').forEach(i => i.value = CFG.days && CFG.days[+i.dataset.i] ? CFG.days[+i.dataset.i].c : '');
-  $('#cPraise').value = (CFG.praise || []).join('\n'); $('#cCss').value = CFG.css || '';
+  $('#cPraise').value = (CFG.praise || []).join('\n'); $('#cCss').value = CFG.css || ''; $('#cBad').value = (CFG.bad || []).join('\n');
+  $('#diffBox').innerHTML = (CFG.diff || []).map(rowDiff).join('');
   $('#txtBox').innerHTML = (CFG.txt || []).map(([a, b]) => rowTxt(a, b)).join('');
   $('#codesBox').innerHTML = Object.entries(CFG.codes || {}).map(([k, x]) => rowCode(k, x)).join('');
   const B = (CFG.ab || {}).b || {}; $('#abOn').checked = !!(CFG.ab && CFG.ab.on); $('#abAd').value = B.adEvery ?? ''; $('#abG10').value = B.gift10 ? B.gift10.c : '';
 }
+$('#diffAdd').onclick = () => $('#diffBox').insertAdjacentHTML('beforeend', rowDiff({ jars: -1, hidden: 0.5 }));
 $('#txtAdd').onclick = () => $('#txtBox').insertAdjacentHTML('beforeend', rowTxt());
 $('#codeAdd').onclick = () => $('#codesBox').insertAdjacentHTML('beforeend', rowCode());
 const num = v => v === '' || v == null ? undefined : +v;
@@ -417,6 +440,8 @@ $('#cfgSave').onclick = async () => {
   const days = DEFD.map((d, i) => { const v = num(document.querySelector(`.cd[data-i="${i}"]`).value); if (v) { anyD = true; return Object.assign({}, d, { c: v }); } return d; }); if (anyD) C.days = days;
   const pr = $('#cPraise').value.split('\n').map(x => x.trim()).filter(Boolean); if (pr.length) C.praise = pr;
   if ($('#cCss').value.trim()) C.css = $('#cCss').value;
+  const bad = $('#cBad').value.split('\n').map(x => x.trim()).filter(Boolean); if (bad.length) C.bad = bad;
+  C.diff = [...document.querySelectorAll('.dfr')].map(r => { const I = [...r.querySelectorAll('input')].map(x => x.value); const o = { from: +I[0] || 0, to: +I[1] || +I[0] || 0 }; [['jars', 2], ['ropes', 3], ['hidden', 4], ['locks', 5]].forEach(([k, i]) => { if (I[i] !== '') o[k] = +I[i]; }); return o; }).filter(o => o.from > 0);
   C.txt = [...document.querySelectorAll('.txr')].map(r => [...r.querySelectorAll('input')].map(x => x.value)).filter(x => x[0]);
   const codes = {}; document.querySelectorAll('.cdr').forEach(r => { const I = r.querySelectorAll('input'); const k = I[0].value.trim().toUpperCase(); if (k) codes[k] = { c: +I[1].value || 0, u: +I[2].value || 0, h: +I[3].value || 0, to: I[4].value || '' }; }); C.codes = codes;
   // message / gift ids change whenever their content changes, so players see the new one once
@@ -441,8 +466,12 @@ async function loadLevels(P) {
     const x = LV[l] || {}; const st = x.start || 0, w = x.wins || 0, r = x.rst || 0, k = x.stuck || 0;
     const wr = st ? w / st : 1, avg = w ? Math.round((x.secs || 0) / w) : 0;
     const bad = st >= 5 && (wr < 0.5 || r > w), warn = !bad && st >= 5 && (wr < 0.7 || k > w / 2);
-    rows += `<tr class="${bad ? 'bad' : warn ? 'warn' : ''}"><td>${l}</td><td>${fmt(st)}</td><td>${fmt(w)}${st ? ` <small style="color:var(--mut)">${Math.round(wr * 100)}%</small>` : ''}</td><td>${fmt(r)}</td><td>${fmt(k)}</td><td>${avg ? `${Math.floor(avg / 60)}:${String(avg % 60).padStart(2, '0')}` : '–'}</td><td>${stuckAt[l] ? `<b style="color:#ff9d9d">${stuckAt[l]}</b>` : '–'}</td></tr>`;
+    rows += `<tr class="${bad ? 'bad' : warn ? 'warn' : ''}"><td>${l}</td><td>${fmt(st)}</td><td>${fmt(w)}${st ? ` <small style="color:var(--mut)">${Math.round(wr * 100)}%</small>` : ''}</td><td>${fmt(r)}</td><td>${fmt(k)}</td><td>${avg ? `${Math.floor(avg / 60)}:${String(avg % 60).padStart(2, '0')}` : '–'}</td><td>${stuckAt[l] ? `<b style="color:#ff9d9d">${stuckAt[l]}</b>` : '–'}</td><td>${(CFG.diff || []).some(d => l >= d.from && l <= (d.to || d.from)) ? '<span style="color:var(--gr)">✓ مسهّلة</span>' : `<button class="rf" data-ease="${l}" style="font-size:11px;padding:3px 6px">سهّلها</button>`}</td></tr>`;
   }
+  $('#lvBody').onclick = async e => { const b = e.target.closest('[data-ease]'); if (!b) return; const l = +b.dataset.ease;
+    if (!confirm(`تسهّل مرحلة ${l}؟ (جرة أقل ونص الحلاو المخفية) — توصل للاعبين بدون تحديث`)) return;
+    const C = Object.assign({}, CFG); C.diff = (C.diff || []).concat([{ from: l, to: l, jars: -1, hidden: 0.5 }]);
+    try { await setDoc(doc(db, 'cfg', 'main'), { json: JSON.stringify(C), t: Date.now() }); CFG = C; b.outerHTML = '<span style="color:var(--gr)">✓ مسهّلة</span>'; $('#diffBox').insertAdjacentHTML('beforeend', rowDiff({ from: l, to: l, jars: -1, hidden: 0.5 })); } catch (err) { alert('ما انحفظ: ' + (err.code || err.message)); } };
   $('#lvBody').innerHTML = rows || '<tr><td colspan="7" class="mut">ما في أرقام للحين — تبدأ بعد التحديث الجاي للعبة</td></tr>';
 }
 
