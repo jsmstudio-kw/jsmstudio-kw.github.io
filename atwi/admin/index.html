@@ -331,7 +331,7 @@ function nums(m) {
     tile('var(--red)', '🚩', 'بلاغات تنطر', pending(), banned.length ? banned.length + ' محظور من الشات' : '')
   );
   m.append(allPlayersCard(list, isToday, tot), tiles);
-  m.append(playTimeCard()); // ⏰ 2.3.2 // 2.1.6: one number only — the downloads hero is hidden
+  m.append(playTimeCard()); m.append(dailyCard()); // 📅 2.3.6 // ⏰ 2.3.2 // 2.1.6: one number only — the downloads hero is hidden
 
   // last 14 days: how many players played (last time) on each day
   const c1 = el('div', 'card'); const h1 = el('h3', null, '📅 آخر لعب — آخر 14 يوم'); h1.append(el('small', null, 'كل لاعب بآخر يوم لعب فيه')); c1.append(h1);
@@ -414,6 +414,38 @@ function sheet(p) {
   document.body.append(bg);
 }
 
+// 📅 2.3.6: how long each player played, day by day (sent by the game; names only for signed-in players)
+function dailyCard() {
+  const c = el('div', 'card'); const t = el('h3', null, '📅 كل لاعب اشكثر لعب باليوم'); t.append(el('small', null, 'بتوقيت الكويت · من ٣٠ ديسمبر')); c.append(t);
+  const chips = el('div'); chips.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px';
+  const sum = el('div', 'muted'); const body = el('div', 'muted', 'قاعد يحمّل…'); c.append(chips, sum, body);
+  const mm = (s) => s >= 3600 ? Math.floor(s / 3600) + ' س ' + Math.round((s % 3600) / 60) + ' د' : s >= 60 ? Math.round(s / 60) + ' د' : Math.round(s) + ' ث';
+  const kw = (d) => new Date(d.getTime() + 3 * 36e5).toISOString().slice(0, 10);
+  const days = []; for (let i = 0; i < 14; i++) days.push(kw(new Date(Date.now() - i * 864e5)));
+  let data = null, day = days[0];
+  function draw() {
+    chips.textContent = '';
+    days.forEach((d, i) => { const b = el('button', null, i === 0 ? 'اليوم' : i === 1 ? 'أمس' : d.slice(5)); b.style.cssText = 'padding:4px 10px;border-radius:14px;border:1px solid rgba(127,127,127,.4);cursor:pointer;' + (d === day ? 'background:var(--pink);color:#fff' : 'background:transparent;color:inherit'); b.onclick = () => { day = d; draw(); }; chips.append(b); });
+    if (!data) return;
+    const rows = data.map((p) => ({ p, sec: (p.d[day] && p.d[day].sec) || 0, n: (p.d[day] && p.d[day].n) || 0, lv: p.lv[day] || 0 })).filter((r) => r.sec > 0 || r.lv > 0).sort((x, y) => y.sec - x.sec || y.lv - x.lv);
+    const tot = rows.reduce((s, r) => s + r.sec, 0);
+    sum.textContent = rows.length + ' لاعب · المجموع ' + mm(tot) + (rows.length ? ' · المتوسط ' + mm(tot / rows.length) : '');
+    body.textContent = '';
+    if (!rows.length) { body.textContent = 'ما فيه أحد لعب بهاليوم (أو الأرقام ما وصلت للحين)'; return; }
+    const tb = el('table'); tb.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px;margin-top:6px';
+    const tr0 = el('tr'); ['#', 'اللاعب', '', '⏱️ الوقت', '📲 مرات', '✅ مراحل', '🏁 وصل'].forEach((x) => { const th = el('th', null, x); th.style.cssText = 'text-align:right;padding:4px;border-bottom:1px solid rgba(127,127,127,.3)'; tr0.append(th); }); tb.append(tr0);
+    rows.slice(0, 300).forEach((r, i) => {
+      const tr = el('tr'); const nm = r.p.name || ('بدون تسجيل · ' + r.p.id);
+      [String(i + 1), nm, r.p.plat === 'i' ? '🍎' : '🤖', mm(r.sec), String(r.n), String(r.lv), String(r.p.best)].forEach((x, k) => { const td = el('td', null, x); td.style.cssText = 'padding:4px;border-bottom:1px solid rgba(127,127,127,.12)' + (k === 1 && !r.p.name ? ';opacity:.6' : ''); tr.append(td); });
+      tb.append(tr);
+    });
+    body.append(tb);
+    if (rows.length > 300) body.append(el('p', 'muted', 'وأكثر… (أول ٣٠٠ بس)'));
+  }
+  draw();
+  act.admin({ op: 'daily' }).then((r) => { data = (r && r.players) || []; draw(); }).catch(() => { body.textContent = 'ما قدرت أجيب الأرقام'; });
+  return c;
+}
 // 👥 2.1.6: everybody together — signed-in players + players without sign-in (anonymous pings from the game)
 // ⏰ 2.3.2: peak time + ⏱️ average play time (sessions sent by the game from 2.3.2)
 function playTimeCard() {
