@@ -40,7 +40,7 @@ h2{font-size:18px;margin:26px 0 4px;color:var(--yl)}
 .av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--card2);display:grid;place-items:center;flex:none;font-size:18px}
 .nm{flex:1;min-width:0}
 .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
-.nm small{color:var(--mut);font-size:12px}
+.nm small{color:var(--mut);font-size:12px;white-space:nowrap}
 .st{text-align:center;flex:none;min-width:52px}
 .st b{display:block;font-size:17px}
 .st span{color:var(--mut);font-size:11px}
@@ -93,7 +93,7 @@ body.ld #upd::after{content:' …'}
 </div>
 
 <h2>🏆 اللاعبين وترتيبهم</h2>
-<p class="sub">مرتبين حسب المرحلة اللي وصلوها. اختار اليوم عشان تشوف كل واحد كم مرحلة لعب فيه.</p>
+<p class="sub">مرتبين حسب المرحلة اللي وصلوها. اختار اليوم عشان تشوف كل واحد كم وقت لعب وكم مرحلة خلّص فيه. (الوقت يبدأ يوصل من نسخة ١.١.٤)</p>
 <div class="chips" id="days"></div>
 <div class="card" id="plBox"><div class="mut">قاعد يحمّل…</div></div>
 <button class="btn more" id="plMore" style="display:none"></button>
@@ -125,7 +125,8 @@ const fmt = n => (n || 0).toLocaleString('en');
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dayKey = t => new Date(t).toISOString().slice(0, 10); // the game saves days in UTC
 const ago = t => { if (!t) return '–'; const m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'الحين' : m < 60 ? `قبل ${m} د` : m < 1440 ? `قبل ${Math.round(m / 60)} س` : `قبل ${Math.round(m / 1440)} يوم`; };
-const AWAY = 3 * 864e5; // no visit for 3 days = left the game
+const AWAY = 3 * 864e5;
+const mm = s => !s ? '–' : s >= 3600 ? Math.floor(s / 3600) + 'س ' + Math.round((s % 3600) / 60) + 'د' : s >= 60 ? Math.round(s / 60) + ' د' : Math.round(s) + ' ث'; // no visit for 3 days = left the game
 
 // ---------- login ----------
 const prov = new GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
@@ -169,7 +170,7 @@ function lvNew(n) {
 }
 
 // ---------- data ----------
-let P = [], DAYS = [], DU = {}, day = '', showAll = false;
+let P = [], DAYS = [], DU = {}, DT = {}, day = '', showAll = false;
 async function load() {
   document.body.classList.add('ld'); $('#upd').textContent = 'قاعد يحمّل';
   try {
@@ -182,7 +183,7 @@ async function load() {
     ]);
     P = sS.docs.map(d => ({ id: d.id, ...d.data() }));
     const LV = {}; lS.docs.forEach(d => LV[+d.id] = d.data());
-    DU = {}; DAYS.forEach((d, i) => { DU[d] = {}; dS[i].docs.forEach(x => DU[d][x.id] = x.data().lvl || 0); });
+    DU = {}; DAYS.forEach((d, i) => { DU[d] = {}; DT[d] = {}; dS[i].docs.forEach(x => { const v = x.data(); DU[d][x.id] = v.lvl || 0; DT[d][x.id] = v.sec || 0; }); });
     perDay();
     const t0 = Date.parse(DAYS[0] + 'T00:00:00Z');
     $('#kAll').textContent = fmt(P.length);
@@ -232,7 +233,8 @@ function drawPlayers() {
     return `<div class="pl" data-id="${esc(p.id)}">
       <span class="rk ${i < 3 ? 'g' + (i + 1) : ''}">${i + 1}</span>
       ${p.img ? `<img class="av" src="${esc(p.img)}" alt="">` : '<span class="av">🙂</span>'}
-      <div class="nm"><div>${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}</div><small>${p.plat === 'ios' ? '🍎' : '🤖'} آخر دخول ${ago(p.last)}${away ? ' · <span style="color:var(--rd)">ترك اللعبة؟</span>' : ''}</small></div>
+      <div class="nm"><div>${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}</div><small>${p.plat === 'ios' ? '🍎' : '🤖'} ${ago(p.last)}${away ? ' · <span style="color:var(--rd)">ترك اللعبة؟</span>' : ''}</small></div>
+      <div class="st${played ? '' : ' zero'}"><b>${played ? mm(DT[day][p.id]) : '–'}</b><span>الوقت</span></div>
       ${tw}
       <div class="st"><b>${fmt((p.lvl || 1) - 1)}</b><span>خلّص</span></div>
     </div>`;
@@ -244,7 +246,7 @@ $('#plMore').onclick = () => { showAll = !showAll; drawPlayers(); };
 // player page: day by day
 $('#plBox').onclick = e => {
   const r = e.target.closest('[data-id]'); if (!r) return; const p = P.find(x => x.id === r.dataset.id); if (!p) return;
-  const rows = DAYS.filter(d => DU[d][p.id] != null).map(d => `<div class="row"><span>${new Date(d + 'T12:00:00Z').toLocaleDateString('ar-KW', { weekday: 'long', day: 'numeric', month: 'short' })}</span><span>${p.dw[d] == null ? 'لعب' : fmt(p.dw[d]) + ' مرحلة'} · وصل ${fmt(DU[d][p.id] - 1)}</span></div>`).join('');
+  const rows = DAYS.filter(d => DU[d][p.id] != null).map(d => `<div class="row"><span>${new Date(d + 'T12:00:00Z').toLocaleDateString('ar-KW', { weekday: 'long', day: 'numeric', month: 'short' })}</span><span>${DT[d][p.id] ? mm(DT[d][p.id]) + ' · ' : ''}${p.dw[d] == null ? 'لعب' : fmt(p.dw[d]) + ' مرحلة'} · وصل ${fmt(DU[d][p.id] - 1)}</span></div>`).join('');
   const mins = Math.round((p.play || 0) / 60);
   $('#mBody').innerHTML = `<div class="pl" style="border:0;cursor:default;padding:0 0 10px">${p.img ? `<img class="av" style="width:56px;height:56px" src="${esc(p.img)}">` : '<span class="av" style="width:56px;height:56px">🙂</span>'}<div class="nm"><div style="font-size:18px">${p.n ? esc(p.n) : 'بدون اسم'}</div><small>${p.plat === 'ios' ? '🍎 آيفون' : '🤖 أندرويد'}${p.signed ? ' · مسجّل' : ''}</small></div></div>
     <div class="row"><span>المراحل اللي خلّصها</span><b>${fmt((p.lvl || 1) - 1)}</b></div>
