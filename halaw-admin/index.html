@@ -164,9 +164,9 @@ function lvInfo(n) {
   const k = n % 5 === 0 ? 'hard' : (n >= 13 && n % 10 === 3 ? 'bonus' : 'normal');
   const d = Math.min(1, Math.sqrt(Math.max(0, (n - 6) / 594)));
   const jars = n <= 5 ? [3, 4, 5, 6, 7][n - 1] : Math.round(6 + 6 * d) + (k === 'hard' ? 1 : 0) - (k === 'bonus' ? 1 : 0);
-  const colors = n <= 4 ? [3, 4, 5, 6][n - 1] : (n < 12 ? 6 : n < 25 ? 7 : 8);
+  const colors = n <= 4 ? [3, 4, 5, 6][n - 1] : (n < 12 ? 6 : n < 40 ? 7 : 8);
   const hidden = n < 15 ? 0 : Math.round((0.06 + 0.18 * d + (k === 'hard' && n >= 30 ? 0.04 : 0)) * 100);
-  const locks = n < 20 ? 0 : 1 + (d > 0.4 ? 1 : 0);
+  const locks = n < 20 ? 0 : 1 + (n >= 80 && d > 0.4 ? 1 : 0); // from version 1.1.5 (before: 8 colours from 25, 2 locks earlier, 6 ropes from 30)
   return { k, jars, colors, hidden, locks };
 }
 function lvNew(n) {
@@ -174,7 +174,8 @@ function lvNew(n) {
   if (n === 15) out.push('أول مرحلة فيها حلاو مخفي (الرمادي) — يمكن ما فهموه');
   if (n === 20) out.push('أول مرحلة فيها خيوط مقفلة');
   if (n === 12) out.push('أول مرحلة فيها ٧ ألوان (لون زيادة)');
-  if (n === 25) out.push('أول مرحلة فيها ٨ ألوان');
+  if (n === 40) out.push('أول مرحلة فيها ٨ ألوان');
+  if (n === 80) out.push('أول مرحلة فيها قفلين');
   if (n === 30) out.push('من هني المراحل الصعبة صار فيها حلاو مخفي أكثر');
   const i = lvInfo(n);
   if (i.k === 'hard' && n > 5) out.push('مرحلة صعبة (كل ٥ مراحل وحدة صعبة: برطمان زيادة)');
