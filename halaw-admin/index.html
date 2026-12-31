@@ -66,6 +66,7 @@ h2{font-size:18px;margin:26px 0 4px;color:var(--yl)}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .row:last-child{border-bottom:0}
 .more{display:block;text-align:center;margin-top:10px}
+.in{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:7px 8px;font:inherit;font-size:14px}
 body.ld #upd::after{content:' …'}
 </style>
 </head>
@@ -101,6 +102,15 @@ body.ld #upd::after{content:' …'}
 <h2>🧱 وين يعلقون وليش</h2>
 <p class="sub">المراحل اللي فيها مشكلة: ناس وقفوا عندها وما رجعوا، أو يعيدونها وايد، أو تنسد عليهم.</p>
 <div class="card" id="stuckBox"><div class="mut">قاعد يحمّل…</div></div>
+
+<h2>🎚️ صعوبة المراحل</h2>
+<p class="sub">تسهّل أو تصعّب أي مراحل، وتوصل للاعبين على طول بدون تحديث للعبة.</p>
+<div class="card" style="padding:12px 14px">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">من مرحلة <input id="dF" type="number" min="1" style="width:70px" class="in"> إلى <input id="dT" type="number" min="1" style="width:70px" class="in">
+  <select id="dK" class="in"><option value="easy">أسهل شوي</option><option value="easy2">أسهل وايد</option><option value="hard">أصعب شوي</option></select>
+  <button class="btn" id="dAdd" style="background:var(--or);color:#2a1206;border:0">حفظ</button></div>
+  <div id="dList" style="margin-top:10px"></div>
+</div>
 </div>
 
 <div id="modal"><div id="mBody"></div></div>
@@ -108,7 +118,7 @@ body.ld #upd::after{content:' …'}
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyBQ1mwlFycaaiJHbyfaWEsV_WD1NcjInnE',
@@ -142,6 +152,8 @@ getRedirectResult(auth).catch(e => { $('#lErr').textContent = 'ما تم الد�
 onAuthStateChanged(auth, async u => {
   const em = ((u && u.email) || '').toLowerCase(); let ok = OWNERS.includes(em);
   if (u && !ok) { try { const d = await getDoc(doc(db, 'adm', 'list')); const A = d.exists() ? d.data() : {}; ok = (A.edit || []).includes(em) || (A.view || []).includes(em); } catch (e) { } }
+  CAN = OWNERS.includes(em);
+  if (u && !CAN) { try { const d = await getDoc(doc(db, 'adm', 'list')); CAN = ((d.exists() && d.data().edit) || []).includes(em); } catch (e) { } }
   if (u && ok) { $('#login').style.display = 'none'; $('#app').style.display = ''; load(); }
   else { if (u) { $('#lErr').textContent = `الحساب ${u.email} مو مسموح له.`; signOut(auth); } $('#login').style.display = ''; $('#app').style.display = 'none'; }
 });
@@ -170,6 +182,7 @@ function lvNew(n) {
 }
 
 // ---------- data ----------
+let CAN = false, CFG = {};
 let P = [], DAYS = [], DU = {}, DT = {}, day = '', showAll = false;
 async function load() {
   document.body.classList.add('ld'); $('#upd').textContent = 'قاعد يحمّل';
@@ -182,6 +195,7 @@ async function load() {
       ...DAYS.map(d => getDocs(collection(db, 'daily', d, 'u')).catch(() => ({ docs: [] })))
     ]);
     P = sS.docs.map(d => ({ id: d.id, ...d.data() }));
+    try { const c = await getDoc(doc(db, 'cfg', 'main')); CFG = c.exists() ? JSON.parse(c.data().json || '{}') : {}; } catch (e) { CFG = {}; }
     const LV = {}; lS.docs.forEach(d => LV[+d.id] = d.data());
     DU = {}; DAYS.forEach((d, i) => { DU[d] = {}; DT[d] = {}; dS[i].docs.forEach(x => { const v = x.data(); DU[d][x.id] = v.lvl || 0; DT[d][x.id] = v.sec || 0; }); });
     perDay();
@@ -191,7 +205,7 @@ async function load() {
     $('#kNew').textContent = fmt(P.filter(p => (p.c || 0) >= t0).length);
     $('#kTop').textContent = fmt(Math.max(0, ...P.map(p => (p.lvl || 1) - 1)));
     if (!day) day = DAYS[0];
-    drawDays(); drawPlayers(); drawStuck(LV);
+    drawDays(); drawPlayers(); drawStuck(LV); drawDiff();
     $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' });
   } catch (e) { $('#upd').textContent = 'خطأ: ' + (e.code || e.message); }
   document.body.classList.remove('ld');
@@ -282,8 +296,38 @@ function drawStuck(LV) {
     <div class="lvh"><b>مرحلة ${o.l}</b><span class="tag ${o.bad ? 'red' : 'yl'}">${o.bad ? 'مشكلة كبيرة' : 'انتبه لها'}</span></div>
     <ul class="why">${o.why.map(t => `<li>${t}</li>`).join('')}</ul>
     <div class="nums">${o.txt} — ${o.inf}</div>
+    ${CAN ? `<div style="display:flex;gap:6px;margin-top:8px">${diffAt(o.l) ? `<span class="tag yl">معدّلة: ${diffName(diffAt(o.l))}</span><button class="btn" data-undo="${o.l}">رجّعها مثل ما كانت</button>` : `<button class="btn" data-ease="${o.l}">سهّلها</button>`}</div>` : ''}
   </div>`).join('') : '<div class="mut">ما في مرحلة فيها مشكلة للحين 👍</div>';
 }
+
+
+// ---------- difficulty from the website (cfg.diff, read by the game) ----------
+const KIND = { easy: { jars: -1, hidden: 0.5 }, easy2: { jars: -2, hidden: 0, locks: 0, ropes: 1 }, hard: { jars: 1, hidden: 1.4 } };
+const diffName = d => d.jars < -1 || d.ropes > 0 ? 'أسهل وايد' : d.jars < 0 ? 'أسهل شوي' : d.jars > 0 ? 'أصعب شوي' : 'معدّلة';
+const diffAt = n => (CFG.diff || []).find(d => n >= +d.from && n <= +(d.to || d.from));
+async function saveDiff(L) {
+  const C = Object.assign({}, CFG, { diff: L });
+  await setDoc(doc(db, 'cfg', 'main'), { json: JSON.stringify(C), t: Date.now() }, { merge: true });
+  CFG = C; drawDiff();
+}
+function drawDiff() {
+  const L = CFG.diff || [];
+  $('#dList').innerHTML = L.length ? L.map((d, i) => `<div class="row"><span>مراحل ${d.from}${+d.to && +d.to !== +d.from ? '–' + d.to : ''}: <b>${diffName(d)}</b></span>${CAN ? `<button class="btn" data-del="${i}">شيل</button>` : ''}</div>`).join('') : '<div class="mut" style="padding:6px">كل المراحل على صعوبتها الأصلية</div>';
+  $('#dAdd').disabled = !CAN;
+}
+$('#dAdd').onclick = async () => {
+  const f = +$('#dF').value, t = +$('#dT').value || f; if (!f || t < f) return alert('اكتب من مرحلة كم إلى كم');
+  const L = (CFG.diff || []).filter(d => +(d.to || d.from) < f || +d.from > t).concat([Object.assign({ from: f, to: t }, KIND[$('#dK').value])]);
+  try { await saveDiff(L); $('#dF').value = $('#dT').value = ''; alert('انحفظ ✅ — توصل للاعبين أول ما يفتحون اللعبة'); } catch (e) { alert('ما انحفظ: ' + (e.code || e.message)); }
+};
+$('#dList').onclick = async e => { const b = e.target.closest('[data-del]'); if (!b) return; const L = (CFG.diff || []).slice(); L.splice(+b.dataset.del, 1); try { await saveDiff(L); } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); } };
+$('#stuckBox').onclick = async e => {
+  const a = e.target.closest('[data-ease]'), u = e.target.closest('[data-undo]'); if (!a && !u) return;
+  const n = +(a || u).dataset[a ? 'ease' : 'undo'];
+  const L = (CFG.diff || []).filter(d => !(n >= +d.from && n <= +(d.to || d.from)));
+  if (a) L.push(Object.assign({ from: n, to: n }, KIND.easy));
+  try { await saveDiff(L); load(); } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); }
+};
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
