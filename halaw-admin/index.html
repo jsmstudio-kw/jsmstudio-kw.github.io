@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a1206">
+<meta name="theme-color" content="#1d0c04">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="حلاو أدمن">
@@ -13,77 +13,66 @@
 <title>حلاو أدمن</title>
 <style>
 @font-face{font-family:pp;src:url(pp800.woff2) format('woff2');font-weight:800}
-:root{--bg:#1d0c04;--card:#2e160a;--card2:#3a1d0e;--line:#4f2a15;--tx:#fff4e6;--mut:#d7b89a;--or:#ff9b3d;--pk:#ff5e8a;--gr:#3ccf8e;--bl:#4fb3ff;--yl:#ffd34d}
+:root{--bg:#1d0c04;--card:#2e160a;--card2:#3a1d0e;--line:#4f2a15;--tx:#fff4e6;--mut:#c9a98b;--or:#ff9b3d;--pk:#ff5e8a;--gr:#3ccf8e;--rd:#ff7b7b;--yl:#ffd34d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:pp,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-body{padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 84px)}
-header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
-header img{width:42px;height:42px;border-radius:12px}
-header h1{font-size:22px;margin:0;flex:1}
-header small{display:block;color:var(--mut);font-size:12px;font-weight:400}
-.rf{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.k b{display:block;font-size:28px;line-height:1.2;direction:ltr;text-align:right}
-.k span{color:var(--mut);font-size:13px}
-.k.w{grid-column:1/-1}
-.sec{margin:18px 0 8px;font-size:16px;color:var(--yl)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:8px}
-.row:last-child{border-bottom:0}
-.row .v{direction:ltr;font-size:16px}
-.bar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;flex:1;margin:0 10px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--pk));border-radius:6px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:8px}
-.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--mut)}
-.chart div i{width:100%;background:linear-gradient(0deg,var(--or),var(--pk));border-radius:5px 5px 2px 2px;min-height:2px}
-.chart div em{font-style:normal;color:var(--tx);font-size:10px;margin-bottom:2px}
-.note{background:#3b2a07;border:1px solid #7a5a12;color:#ffe7a6;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#160903ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
-nav{overflow-x:auto}nav button{flex:1 0 auto;min-width:56px;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button .e{font-size:20px}
-nav button.on{color:var(--or)}
-.pg{display:none}.pg.on{display:block}
-#login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:14px}
-#login img{width:110px;border-radius:26px}
-.btn{background:linear-gradient(180deg,#ffb15c,#ff7a1a);border:0;color:#3a1500;font:inherit;font-size:18px;border-radius:16px;padding:14px 26px;box-shadow:0 4px 0 #b4500d}
-.btn.red{background:linear-gradient(180deg,#ff7d7d,#e23b3b);color:#fff;box-shadow:0 3px 0 #8f1d1d;font-size:13px;padding:7px 12px;border-radius:10px}
-.err{color:#ff9d9d;font-size:13px;max-width:320px;line-height:1.6}
-.pl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 30px);max-width:760px;margin:0 auto}
+b,h1,h2,.num{font-family:pp,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+header img{width:40px;height:40px;border-radius:11px}
+header h1{font-size:21px;margin:0;flex:1}
+header small{display:block;color:var(--mut);font-size:12px;font-family:system-ui,sans-serif;font-weight:400}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.kp b{display:block;font-size:24px}
+.kp span{color:var(--mut);font-size:12px}
+h2{font-size:18px;margin:26px 0 4px;color:var(--yl)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--or);border-color:var(--or);color:#2a1206;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
 .pl:last-child{border-bottom:0}
-.pl img,.pl .av{width:38px;height:38px;border-radius:50%;background:var(--card2);object-fit:cover;flex:none}
-.pl .n{flex:1;font-size:14px}
-.pl .n small{display:block;color:var(--mut);font-size:11px;font-weight:400}
-.pl .p{direction:ltr;font-size:16px;color:var(--yl)}
-.rank{width:22px;text-align:center;color:var(--mut);font-size:13px}
-.seg{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
-.seg button{background:var(--card2);border:1px solid var(--line);color:var(--mut);font:inherit;font-size:13px;border-radius:20px;padding:6px 12px;white-space:nowrap}
-.seg button.on{background:var(--or);color:#3a1500;border-color:var(--or)}
-.mut{color:var(--mut);font-size:13px}
-.ld{opacity:.5}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:flex-end;justify-content:center}
-#modal.on{display:flex}#modal .mb{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:88vh;overflow:auto;padding:16px 14px calc(env(safe-area-inset-bottom) + 18px)}
-.hrs{display:flex;align-items:flex-end;gap:2px;height:90px}.hrs div{flex:1;background:linear-gradient(0deg,var(--bl),#8fd0ff);border-radius:3px 3px 0 0;min-height:2px}
-.up{color:var(--gr)}.dn{color:#ff8080}
-.srch{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;margin-bottom:10px}
-.av2{width:44px;height:44px;border-radius:50%;background:var(--card2);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px}
-.lt{width:100%;border-collapse:collapse;font-size:13px}
-.lt th{color:var(--mut);font-weight:400;padding:6px 3px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
-.lt td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:center}
-.lt tr.bad td{background:#4a1616}
-.lt tr.warn td{background:#3d2a08}
-.tw{overflow-x:auto;max-height:70vh;overflow-y:auto}
-.tag{display:inline-block;border-radius:8px;padding:1px 6px;font-size:11px;margin-inline-start:4px}
-.viewer .box button.rf,.viewer .box .btn,.viewer nav button[data-p=cfg],.viewer #mBody button[data-a]{display:none!important}
-.rt td,.rt th{padding:5px 4px;text-align:center;font-size:13px}.rt td:first-child,.rt th:first-child{text-align:right}
-.c0{color:#ff9d9d}.c1{color:var(--yl)}.c2{color:var(--gr)}
+.rk{width:26px;text-align:center;font-family:pp,sans-serif;color:var(--mut);font-size:15px;flex:none}
+.rk.g1{color:#ffd34d}.rk.g2{color:#dfe6ee}.rk.g3{color:#e6a26b}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--card2);display:grid;place-items:center;flex:none;font-size:18px}
+.nm{flex:1;min-width:0}
+.nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.nm small{color:var(--mut);font-size:12px}
+.st{text-align:center;flex:none;min-width:52px}
+.st b{display:block;font-size:17px}
+.st span{color:var(--mut);font-size:11px}
+.st.today b{color:var(--gr)}
+.st.zero b{color:var(--mut)}
+.lv{padding:12px 14px;border-bottom:1px solid var(--line)}
+.lv:last-child{border-bottom:0}
+.lvh{display:flex;align-items:center;gap:8px}
+.lvh b{font-size:17px;flex:1}
+.tag{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--card2);color:var(--mut);white-space:nowrap}
+.tag.red{background:#5a1f1f;color:#ffb3b3}.tag.yl{background:#4d3a10;color:#ffe08a}
+.why{margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.why li::before{content:'• ';color:var(--or)}
+.nums{color:var(--mut);font-size:12px;margin-top:4px}
+.mut{color:var(--mut);font-size:14px;padding:14px;text-align:center}
+#login{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#login img{width:110px;height:110px;border-radius:26px}
+#login .btn{font-size:16px;padding:12px 22px;background:var(--or);color:#2a1206;border:0;font-weight:700}
+.err{color:var(--rd);font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#modal.on{display:flex}
+#mBody{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:760px;max-height:85vh;overflow:auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.more{display:block;text-align:center;margin-top:10px}
+body.ld #upd::after{content:' …'}
 </style>
 </head>
 <body>
 <div id="login">
   <img src="icon512.png" alt="">
   <h1 style="margin:0">حلاو أدمن</h1>
-  <div class="mut">أرقام اللعبة كلها في مكان واحد</div>
   <button class="btn" id="gBtn">دخول بحساب Google</button>
   <div class="err" id="lErr"></div>
 </div>
@@ -91,206 +80,35 @@ nav button.on{color:var(--or)}
 <div id="app" style="display:none">
 <header>
   <img src="icon192.png" alt="">
-  <h1>حلاو أدمن<small id="upd">…</small></h1>
-  <button class="rf" id="rf">تحديث ↻</button>
+  <h1>حلاو<small id="upd">…</small></h1>
+  <button class="btn" id="rf">تحديث ↻</button>
+  <a class="btn" href="full.html">كل الأرقام</a>
 </header>
 
-<section class="pg on" id="p-home">
-  <div class="note" id="emptyNote" style="display:none">الأرقام تبدأ توصل بعد ما ينزل التحديث الجاي للعبة (فيه كود الإحصائيات). اللي تشوفه الحين من البطولة والبلاغات بس.</div>
-  <div class="grid">
-    <div class="k"><b id="kTot">–</b><span>كل اللاعبين</span></div>
-    <div class="k"><b id="kToday">–</b><span>لعبوا اليوم</span></div>
-    <div class="k"><b id="k7">–</b><span>لعبوا آخر ٧ أيام</span></div>
-    <div class="k"><b id="kNew">–</b><span>جدد اليوم</span></div>
-  </div>
-  <div class="sec">آخر ١٤ يوم · لاعبين نشطين</div>
-  <div class="box"><div class="chart" id="chAct"></div></div>
-  <div class="sec">هالأسبوع ضد اللي قبله</div>
-  <div class="box" id="weekBox"></div>
-  <div class="sec">رجوع اللاعبين</div>
-  <div class="box tw" id="retBox"><div class="mut">جاري الحساب…</div></div>
-  <div class="sec">وقت اللعب</div>
-  <div class="box" id="playBox"></div>
-  <div class="sec">اليوم</div>
-  <div class="box" id="todayBox"></div>
-  <div class="sec">الفلوس</div>
-  <div class="grid">
-    <div class="k"><b id="kRev">–</b><span>دخل تقريبي (د.ك) كل الوقت</span></div>
-    <div class="k"><b id="kBuys">–</b><span>عدد المشتريات</span></div>
-    <div class="k"><b id="kVip">–</b><span>مشتركين بدون إعلانات</span></div>
-    <div class="k"><b id="kAds">–</b><span>إعلانات انشافت</span></div>
-  </div>
-  <div class="box" style="margin-top:10px"><div class="mut" style="margin-bottom:6px">الأرقام فوق تقريبية. الأرباح الحقيقية (بعد عمولة أبل وقوقل، ودخل الإعلانات) تطلع في التقرير الأسبوعي، أو من هني:</div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="rf" style="text-decoration:none" href="https://admob.google.com/v2/home" target="_blank">💰 AdMob</a><a class="rf" style="text-decoration:none" href="https://play.google.com/console/u/0/developers/6613421921818910960/app/4975773251816713054/statistics" target="_blank">🤖 قوقل بلاي</a><a class="rf" style="text-decoration:none" href="https://appstoreconnect.apple.com/trends/insights" target="_blank">🍎 أبل</a></div></div>
-  <div class="sec">المشتريات حسب الباقة</div>
-  <div class="box" id="buyBox"></div>
-  <div class="sec">الأعطال باللعبة</div>
-  <div class="box" id="errBox"></div>
-  <div class="sec">مقارنة النسخ</div>
-  <div class="box tw" id="verBox"></div>
-</section>
-
-<section class="pg" id="p-play">
-  <div class="sec" style="margin-top:0">الأجهزة</div>
-  <div class="box" id="platBox"></div>
-  <div class="sec">الدول</div>
-  <div class="box" id="ccBox"></div>
-  <div class="sec">من وين جو</div>
-  <div class="box" id="srcBox"></div>
-  <div class="sec">الأجهزة والأنظمة</div>
-  <div class="box" id="devBox"></div>
-  <div class="sec">وين واصلين (المراحل)</div>
-  <div class="box" id="lvlBox"></div>
-  <div class="sec">أرقام عامة</div>
-  <div class="box" id="genBox"></div>
-  <div class="sec">كل اللاعبين (<span id="plN">0</span>)</div>
-  <input class="srch" id="plQ" placeholder="ابحث بالاسم أو رقم المرحلة…">
-  <div class="seg" id="plSort"><button data-s="last" class="on">آخر دخول</button><button data-s="lvl">أبعد مرحلة</button><button data-s="c">الأحدث</button><button data-s="stuck">وقفوا</button></div>
-  <button class="rf" id="csvBtn" style="width:100%;margin:0 0 8px">⬇️ نزّل قائمة اللاعبين (ملف إكسل)</button>
-  <div class="box" id="plBox"></div>
-</section>
-
-<section class="pg" id="p-lv">
-  <div class="sec" style="margin-top:0">رحلة اللاعب (كم جهاز وصل كل خطوة)</div>
-  <div class="box">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-      <select class="srch" id="fVer" style="flex:1;min-width:110px;margin:0"></select>
-      <select class="srch" id="fAb" style="flex:1;min-width:110px;margin:0"><option value="">كل المجموعات</option><option value="a">مجموعة أ</option><option value="b">مجموعة ب</option></select>
-    </div>
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--mut)">أول فتح من <input type="date" class="srch" id="fFrom" style="flex:1;margin:0;padding:6px"> إلى <input type="date" class="srch" id="fTo" style="flex:1;margin:0;padding:6px"></div>
-    <div class="seg" id="fReal"><button data-r="0" class="on">كل الأجهزة</button><button data-r="1">اللاعبين الحقيقيين بس</button></div>
-    <div class="tw" style="max-height:none"><table class="lt"><thead><tr><th style="text-align:right">الخطوة</th><th>وصلوها</th><th>من البداية</th><th>طلعوا قبل اللي بعدها</th></tr></thead><tbody id="funBody"></tbody></table></div>
-    <div class="mut" style="margin-top:6px">«اللاعبين الحقيقيين» = خلّصوا مرحلة وحدة على الأقل. أكبر نسبة طلوع تطلع بالأحمر، وهذي أول شي نصلحه.</div>
-  </div>
-  <div class="note">«وقفوا هني» = لاعبين آخر مرحلة وصلوها هذي وما دخلوا اللعبة من ٣ أيام أو أكثر. المراحل اللي فيها وايد «إعادة» أو «علقوا» أو فوز قليل تطلع بالأحمر — هذي غالباً صعبة زيادة.</div>
-  <div class="sec" style="margin-top:0">أكثر مراحل وقفوا عندها</div>
-  <div class="box" id="stuckBox"></div>
-  <div class="sec">كل المراحل</div>
-  <div class="box tw"><table class="lt"><thead><tr><th>المرحلة</th><th>لعبوها</th><th>فازوا</th><th>إعادة</th><th>علقوا</th><th>الوقت</th><th>وقفوا هني</th><th></th></tr></thead><tbody id="lvBody"></tbody></table></div>
-</section>
-
-<section class="pg" id="p-cfg">
-  <div class="note">أي شي تغيّره هني يوصل للاعبين أول ما يفتحون اللعبة، بدون تحديث ولا مراجعة. يشتغل من نسخة ٢٩ وطالع. لا تنسى «احفظ» تحت.</div>
-  <div class="sec" style="margin-top:0">🚨 طوارئ</div>
-  <div class="box"><div class="mut">إذا صار خلل بشي، اطفيه من هني واحفظ — ينطفي عند الكل أول ما يفتحون اللعبة.</div>
-  <div class="row"><span>الإعلانات (إذا طافية: المكافأة تنعطى بدون إعلان)</span><input type="checkbox" class="cf" data-k="ads"></div>
-  <div class="row"><span>المتجر</span><input type="checkbox" class="cf" data-k="shop"></div>
-  <div class="row"><span>البطولة</span><input type="checkbox" class="cf" data-k="champ"></div></div>
-  <div class="sec">🛠️ وضع الصيانة</div>
-  <div class="box"><div class="row"><span>شغّال (اللعبة تتسكر للكل)</span><input type="checkbox" class="co" data-o="maint" data-k="on"></div><input class="srch co" data-o="maint" data-k="title" placeholder="العنوان (اللعبة تحت الصيانة)"><input class="srch co" data-o="maint" data-k="msg" placeholder="الكلام (نرجع بعد شوي…)">
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="maint" data-k="from" type="date"> إلى <input class="srch co" data-o="maint" data-k="to" type="date"></div></div>
-  <div class="sec">الإعلانات</div>
-  <div class="box"><div class="row"><span>إعلان بين المراحل كل كم مرحلة (0 يطفيه)</span><input class="srch ci" data-k="adEvery" type="number" min="0" style="width:80px;margin:0"></div>
-  <div class="row"><span>يبدأ الإعلان بعد مرحلة</span><input class="srch ci" data-k="adFrom" type="number" min="0" style="width:80px;margin:0"></div>
-  <div class="row"><span>شريط الإعلان يبدأ بعد مرحلة</span><input class="srch ci" data-k="banFrom" type="number" min="0" style="width:80px;margin:0"></div></div>
-  <div class="sec">تشغيل وإطفاء</div>
-  <div class="box"><div class="row"><span>زر «✉️ راسلنا»</span><input type="checkbox" class="cf" data-k="inbox"></div><div class="row"><span>زر «كود هدية»</span><input type="checkbox" class="cf" data-k="codes"></div><div class="row"><span>شريط الإعلان (بانر)</span><input type="checkbox" class="cf" data-k="banner"></div><div class="row"><span>زر «ادعُ ربعك»</span><input type="checkbox" class="cf" data-k="invite"></div>
-  <div class="row"><span>كلام الدعوة</span></div><input class="srch ct" data-k="inviteTxt" placeholder="جرّب لعبة حلاو 🍭 …"></div>
-  <div class="sec">رسالة تطلع مرة وحدة للكل</div>
-  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="msg" data-k="on"></div>
-  <input class="srch co" data-o="msg" data-k="title" placeholder="العنوان"><textarea class="srch co" data-o="msg" data-k="body" rows="3" placeholder="الكلام"></textarea><input class="srch co" data-o="msg" data-k="btn" placeholder="كلام الزر (تمام)"><input class="srch co" data-o="msg" data-k="url" placeholder="رابط يفتح لما يضغط الزر (اختياري)" style="direction:ltr">
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="msg" data-k="from" type="date"> إلى <input class="srch co" data-o="msg" data-k="to" type="date"></div><div class="mut">كل ما تحفظ رسالة جديدة تطلع مرة ثانية للكل.</div></div>
-  <div class="sec">نافذة «حدّث حلاو»</div>
-  <div class="box"><div class="row"><span>تطلع للي نسخته أقل من رقم</span><input class="srch co" data-o="upd" data-k="build" type="number" placeholder="مثلاً 30" style="width:90px;margin:0"></div><div class="row"><span>إجبارية (ما يقدر يسكرها)</span><input type="checkbox" class="co" data-o="upd" data-k="force"></div><input class="srch co" data-o="upd" data-k="msg" placeholder="الكلام (اختياري)"></div>
-  <div class="sec">هدية للكل بفترة محددة</div>
-  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="gift" data-k="on"></div><input class="srch co" data-o="gift" data-k="title" placeholder="العنوان (هدية لك 🎁)">
-  <div style="display:flex;gap:6px"><input class="srch co" data-o="gift" data-k="c" type="number" placeholder="كوينز"><input class="srch co" data-o="gift" data-k="u" type="number" placeholder="↩️"><input class="srch co" data-o="gift" data-k="h" type="number" placeholder="💡"></div>
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="gift" data-k="from" type="date"> إلى <input class="srch co" data-o="gift" data-k="to" type="date"></div><div class="mut">كل لاعب ياخذها مرة وحدة. هدية جديدة = غيّر العنوان أو الكمية واحفظ.</div></div>
-  <div class="sec">فعالية كوينز مضاعفة</div>
-  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" class="co" data-o="event" data-k="on"></div><div class="row"><span>كم ضعف</span><input class="srch co" data-o="event" data-k="mult" type="number" step="0.5" style="width:80px;margin:0"></div><input class="srch co" data-o="event" data-k="banner" placeholder="كلام الشريط فوق (🎉 كوينز مضاعفة!)">
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="event" data-k="from" type="date"> إلى <input class="srch co" data-o="event" data-k="to" type="date"></div></div>
-  <div class="sec">عرض مؤقت بالمتجر</div>
-  <div class="box"><div class="row"><span>شغّال</span><input type="checkbox" class="co" data-o="offer" data-k="on"></div><div class="row"><span>كوينز الأكياس × كم</span><input class="srch co" data-o="offer" data-k="mult" type="number" step="0.5" placeholder="2" style="width:80px;margin:0"></div><input class="srch co" data-o="offer" data-k="title" placeholder="كلام العرض (🔥 ضعف الكوينز بنفس السعر!)">
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="offer" data-k="from" type="date"> إلى <input class="srch co" data-o="offer" data-k="to" type="date"></div></div>
-  <div class="sec">البطولة</div>
-  <div class="box"><div class="row"><span>جوائز المراكز ١ / ٢ / ٣ (كوينز)</span></div><div style="display:flex;gap:6px"><input class="srch cz" data-i="0" type="number" placeholder="3000"><input class="srch cz" data-i="1" type="number" placeholder="2000"><input class="srch cz" data-i="2" type="number" placeholder="1000"></div>
-  <div class="row"><span>بطولة خاصة (عيد، يوم وطني…)</span><input type="checkbox" class="co" data-o="champEvent" data-k="on"></div><input class="srch co" data-o="champEvent" data-k="title" placeholder="اسمها (بطولة العيد 🎉)">
-  <div style="display:flex;gap:6px"><input class="srch ce" data-i="0" type="number" placeholder="جائزة ١"><input class="srch ce" data-i="1" type="number" placeholder="جائزة ٢"><input class="srch ce" data-i="2" type="number" placeholder="جائزة ٣"></div>
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center">من <input class="srch co" data-o="champEvent" data-k="from" type="date"> إلى <input class="srch co" data-o="champEvent" data-k="to" type="date"></div></div>
-  <div class="sec">الأسعار داخل اللعبة</div>
-  <div class="box"><div class="row"><span>↩️ تراجع / 💡 تلميح / 🪢 حبل (كوينز)</span></div><div style="display:flex;gap:6px"><input class="srch cc2" data-k="undo" type="number" placeholder="150"><input class="srch cc2" data-k="hint" type="number" placeholder="300"><input class="srch cc2" data-k="rope" type="number" placeholder="1500"></div>
-  <div class="row"><span>كوينز كل مرحلة × كم</span><input class="srch ci" data-k="lvlCoinsMult" type="number" step="0.1" placeholder="1" style="width:80px;margin:0"></div></div>
-  <div class="sec">أكواد الهدايا</div>
-  <div class="box"><div id="codesBox"></div><button class="rf" id="codeAdd" style="width:100%;margin-top:6px">+ كود جديد</button></div>
-  <div class="sec">الباقات والهدايا</div>
-  <div class="box">
-  <div class="row"><span>كيس صغير / كيس / صندوق / خزنة (كوينز)</span></div><div style="display:flex;gap:6px"><input class="srch cp" data-k="c1" type="number" placeholder="1000"><input class="srch cp" data-k="c2" type="number" placeholder="3000"><input class="srch cp" data-k="c3" type="number" placeholder="8000"><input class="srch cp" data-k="c4" type="number" placeholder="20000"></div>
-  <div class="row"><span>باقة البداية: كوينز / ↩️ / 💡 / 🪢</span></div><div style="display:flex;gap:6px"><input class="srch co" data-o="starter" data-k="c" type="number" placeholder="2500"><input class="srch co" data-o="starter" data-k="u" type="number" placeholder="5"><input class="srch co" data-o="starter" data-k="h" type="number" placeholder="5"><input class="srch co" data-o="starter" data-k="r" type="number" placeholder="3"></div>
-  <div class="row"><span>هدية الـ10 مراحل: كوينز / ↩️ / 💡</span></div><div style="display:flex;gap:6px"><input class="srch co" data-o="gift10" data-k="c" type="number" placeholder="400"><input class="srch co" data-o="gift10" data-k="u" type="number" placeholder="1"><input class="srch co" data-o="gift10" data-k="h" type="number" placeholder="1"></div>
-  <div class="row"><span>هدية الأيام ١-٧ (كوينز)</span></div><div style="display:flex;gap:4px"><input class="srch cd" data-i="0" type="number" placeholder="100"><input class="srch cd" data-i="1" type="number" placeholder="150"><input class="srch cd" data-i="2" type="number" placeholder="200"><input class="srch cd" data-i="3" type="number" placeholder="250"><input class="srch cd" data-i="4" type="number" placeholder="300"><input class="srch cd" data-i="5" type="number" placeholder="400"><input class="srch cd" data-i="6" type="number" placeholder="600"></div>
-  <div class="mut">الأسعار نفسها تتغير من أبل وقوقل بس. اللي تخليه فاضي يبقى على الرقم الأصلي.</div></div>
-  <div class="sec">صعوبة المراحل</div>
-  <div class="box"><div class="mut">تسهيل (أو تصعيب) مراحل معينة: جرار = كم جرة تزيد أو تنقص (‎-1 يسهّل)، حبال = كم حبل زيادة، مخفي = نسبة الحلاو المخفية (0 = بدون، 0.5 = النص)، أقفال = أقصى عدد أقفال.</div><div id="diffBox"></div><button class="rf" id="diffAdd" style="width:100%;margin-top:6px">+ مراحل</button></div>
-  <div class="sec">طلب التقييم بالمتجر</div>
-  <div class="box"><div class="row"><span>شغّال</span><input type="checkbox" class="cf" data-k="rate"></div><div class="row"><span>يطلب بعد ما يخلّص مرحلة</span><input class="srch ci" data-k="rateAt" type="number" placeholder="15" style="width:80px;margin:0"></div><div class="mut">أبل وقوقل يقررون إذا تطلع النافذة، وتطلع مرة وحدة لكل لاعب.</div></div>
-  <div class="sec">التذكير اليومي</div>
-  <div class="box"><div class="row"><span>شغّال</span><input type="checkbox" class="cf" data-k="remind"></div><div class="row"><span>الساعة (0-23)</span><input class="srch co" data-o="remind" data-k="hour" type="number" min="0" max="23" placeholder="18" style="width:80px;margin:0"></div><input class="srch co" data-o="remind" data-k="title" placeholder="العنوان (حلاو 🍭)"><input class="srch co" data-o="remind" data-k="text" placeholder="الكلام (هديتك اليومية تنطرك 🎁)"><div class="mut">اللعبة تسأل اللاعب بعد مرحلة ٣ إذا يبي تذكير.</div></div>
-  <div class="sec">كلمات ممنوعة بالأسماء</div>
-  <div class="box"><textarea class="srch" id="cBad" rows="3" placeholder="كل كلمة بسطر — تنضاف للقائمة الأساسية"></textarea></div>
-  <div class="sec">الكلام</div>
-  <div class="box"><div class="row"><span>كلمات المديح بعد الفوز (كل وحدة بسطر)</span></div><textarea class="srch" id="cPraise" rows="4" placeholder="كفو!&#10;خطير!&#10;عاش!"></textarea>
-  <div class="row"><span>غيّر أي كلام باللعبة</span></div><div id="txtBox"></div><button class="rf" id="txtAdd" style="width:100%;margin-top:6px">+ كلام جديد</button></div>
-  <div class="sec">تجربة على نص اللاعبين (أ / ب)</div>
-  <div class="box"><div class="row"><span>شغّالة</span><input type="checkbox" id="abOn"></div><div class="mut">مجموعة ب تاخذ هالقيم بدل العادية، وبعدها تقارن رحلة اللاعب بين أ و ب من صفحة المراحل.</div>
-  <div class="row"><span>ب: الإعلان كل كم مرحلة</span><input class="srch" id="abAd" type="number" min="0" style="width:80px;margin:0"></div>
-  <div class="row"><span>ب: هدية الـ10 مراحل (كوينز)</span><input class="srch" id="abG10" type="number" style="width:90px;margin:0"></div>
-  <div class="mut">إعدادات ثانية لمجموعة ب (اختار الإعداد واكتب القيمة):</div><div id="abBox"></div><button class="rf" id="abAdd" style="width:100%;margin-top:6px">+ إعداد</button></div>
-  <div class="sec">معالم جديدة</div>
-  <div class="box"><div class="mut">تنضاف بعد المعالم الموجودة. الصورة: رابط صورة مربعة (دزها لـ Claude ويرفعها لك).</div><div id="scBox"></div><button class="rf" id="scAdd" style="width:100%;margin-top:6px">+ معلم</button></div>
-  <div class="sec">🔔 إشعار فوري لكل اللاعبين</div>
-  <div class="box"><div class="mut">الإشعارات الفورية تنرسل من فايربيس (مجاني). اختار «Topic» واكتب واحد من هذي: <b>all</b> = الكل · <b>android</b> · <b>ios</b> · <b>lv10</b> / <b>lv50</b> / <b>lv100</b> = اللي وصلوا · <b>buyers</b> = اللي اشتروا · <b>vip</b>. أو قول لـ Claude يرسله لك.</div>
-  <a class="rf" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="https://console.firebase.google.com/project/halaw-aed99/messaging" target="_blank">افتح إرسال الإشعارات ←</a></div>
-  <div class="sec">ألوان (متقدم)</div>
-  <div class="box"><textarea class="srch" id="cCss" rows="3" placeholder="CSS — قول لـ Claude يكتبه لك" style="direction:ltr"></textarea></div>
-  <button class="btn" id="cfgSave" style="width:100%;margin-top:14px">احفظ ✅ (يشتغل الحين)</button>
-  <div class="sec">⏰ أو جدولها لوقت ثاني</div>
-  <div class="box"><div class="mut">عدّل اللي تبيه فوق، واختار متى يبدأ ومتى ينتهي، واضغط «جدولها». التغيير يشتغل بروحه بوقته ويرجع مثل ما كان بعد النهاية، بدون ما تدخل.</div>
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center;margin-top:8px">يبدأ <input class="srch" id="scFrom" type="datetime-local" style="margin:0;flex:1"></div>
-  <div style="display:flex;gap:6px;font-size:13px;color:var(--mut);align-items:center;margin-top:6px">ينتهي <input class="srch" id="scTo" type="datetime-local" style="margin:0;flex:1"></div>
-  <button class="btn" id="schedBtn" style="width:100%;margin-top:8px;background:#6b4bd6">⏰ جدولها</button>
-  <div id="schedBox" style="margin-top:8px"></div></div>
-  <div class="mut" id="cfgMsg" style="text-align:center;margin-top:8px"></div>
-  <div class="sec">سجل التغييرات</div>
-  <div class="box" id="histBox"></div>
-  <div id="admSec" style="display:none"><div class="sec">👥 المساعدين</div>
-  <div class="box"><div class="mut">أضف إيميل Gmail لشخص يساعدك. «يشوف بس» يشوف الأرقام ولا يقدر يغير شي. «يشوف ويعدّل» يقدر يغير الإعدادات ويرسل هدايا.</div>
-  <div id="admBox" style="margin:8px 0"></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap"><input class="srch" id="admEm" placeholder="name@gmail.com" style="margin:0;direction:ltr;flex:2;min-width:150px"><select class="srch" id="admRole" style="margin:0;flex:1"><option value="view">يشوف بس</option><option value="edit">يشوف ويعدّل</option></select><button class="rf" id="admAdd">أضف</button></div></div></div>
-</section>
-
-<section class="pg" id="p-champ">
-  <div class="box" id="champHead"></div>
-  <div class="sec">المجموعات</div>
-  <div class="seg" id="grpSeg"></div>
-  <div class="box" id="grpBox"></div>
-</section>
-
-<section class="pg" id="p-inbox">
-  <div class="sec" style="margin-top:0">رسايل اللاعبين ✉️</div>
-  <div class="box" id="inBox"></div>
-</section>
-
-<section class="pg" id="p-rep">
-  <div class="sec" style="margin-top:0">البلاغات على أسماء اللاعبين</div>
-  <div class="box" id="repBox"></div>
-</section>
+<div class="kp">
+  <div><b class="num" id="kAll">–</b><span>كل اللاعبين</span></div>
+  <div><b class="num" id="kDay">–</b><span>لعبوا اليوم</span></div>
+  <div><b class="num" id="kNew">–</b><span>جدد اليوم</span></div>
+  <div><b class="num" id="kTop">–</b><span>أبعد مرحلة</span></div>
 </div>
 
-<div id="modal"><div class="mb" id="mBody"></div></div>
-<nav id="nav" style="display:none">
-  <button class="on" data-p="home"><span class="e">📊</span>الرئيسية</button>
-  <button data-p="play"><span class="e">🎮</span>اللاعبين</button>
-  <button data-p="lv"><span class="e">🧩</span>المراحل</button>
-  <button data-p="champ"><span class="e">🏆</span>البطولة</button>
-  <button data-p="cfg"><span class="e">⚙️</span>التحكم</button>
-  <button data-p="inbox"><span class="e">✉️</span>الرسايل</button>
-  <button data-p="rep"><span class="e">🚩</span>البلاغات</button>
-</nav>
+<h2>🏆 اللاعبين وترتيبهم</h2>
+<p class="sub">مرتبين حسب المرحلة اللي وصلوها. اختار اليوم عشان تشوف كل واحد كم مرحلة لعب فيه.</p>
+<div class="chips" id="days"></div>
+<div class="card" id="plBox"><div class="mut">قاعد يحمّل…</div></div>
+<button class="btn more" id="plMore" style="display:none"></button>
+
+<h2>🧱 وين يعلقون وليش</h2>
+<p class="sub">المراحل اللي فيها مشكلة: ناس وقفوا عندها وما رجعوا، أو يعيدونها وايد، أو تنسد عليهم.</p>
+<div class="card" id="stuckBox"><div class="mut">قاعد يحمّل…</div></div>
+</div>
+
+<div id="modal"><div id="mBody"></div></div>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, getDocs, query, where, orderBy, limit, deleteDoc, getCountFromServer, documentId, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyBQ1mwlFycaaiJHbyfaWEsV_WD1NcjInnE',
@@ -302,19 +120,15 @@ const app = initializeApp({
 });
 const auth = getAuth(app), db = getFirestore(app);
 const OWNERS = ['jsmstore.kw@gmail.com', 'jsmapps.kw@gmail.com', 'jaberalmarri.kw@gmail.com'];
-let ROLE = '', ADM = { edit: [], view: [] };
 const $ = s => document.querySelector(s);
 const fmt = n => (n || 0).toLocaleString('en');
-const PRICE = { halaw_vip_month: 1.49, halaw_starter: 0.99, halaw_c1: 0.49, halaw_c2: 0.99, halaw_c3: 2.49, halaw_c4: 4.99 };
-const PNAME = { halaw_vip_month: 'بدون إعلانات (شهري)', halaw_starter: 'باقة البداية', halaw_c1: 'كيس كوينز صغير', halaw_c2: 'كيس كوينز', halaw_c3: 'صندوق كوينز', halaw_c4: 'خزنة كوينز' };
-const ROUND = 30 * 3600e3, EPOCH = Date.UTC(2026, 11, 1);
-const dayKey = t => new Date(t).toISOString().slice(0, 10);
-const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `قبل ${m} دقيقة` : m < 1440 ? `قبل ${Math.round(m / 60)} ساعة` : `قبل ${Math.round(m / 1440)} يوم`; };
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dayKey = t => new Date(t).toISOString().slice(0, 10); // the game saves days in UTC
+const ago = t => { if (!t) return '–'; const m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'الحين' : m < 60 ? `قبل ${m} د` : m < 1440 ? `قبل ${Math.round(m / 60)} س` : `قبل ${Math.round(m / 1440)} يوم`; };
+const AWAY = 3 * 864e5; // no visit for 3 days = left the game
 
 // ---------- login ----------
-const prov = new GoogleAuthProvider();
-prov.setCustomParameters({ prompt: 'select_account' });
+const prov = new GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
 $('#gBtn').onclick = async () => {
   $('#lErr').textContent = '';
   try { await signInWithPopup(auth, prov); }
@@ -324,447 +138,152 @@ $('#gBtn').onclick = async () => {
   }
 };
 getRedirectResult(auth).catch(e => { $('#lErr').textContent = 'ما تم الدخول: ' + (e.code || e.message); });
-
 onAuthStateChanged(auth, async u => {
-  const em = ((u && u.email) || '').toLowerCase(); ROLE = '';
-  if (u) { if (OWNERS.includes(em)) ROLE = 'owner'; try { const d = await getDoc(doc(db, 'adm', 'list')); if (d.exists()) { ADM = Object.assign({ edit: [], view: [] }, d.data()); } } catch (e) { } if (!ROLE) ROLE = (ADM.edit || []).includes(em) ? 'edit' : (ADM.view || []).includes(em) ? 'view' : ''; }
-  document.body.classList.toggle('viewer', ROLE === 'view'); $('#admSec').style.display = ROLE === 'owner' ? '' : 'none';
-  if (u && ROLE) {
-    $('#login').style.display = 'none'; $('#app').style.display = ''; $('#nav').style.display = '';
-    drawAdm(); loadAll();
-  } else {
-    if (u) { $('#lErr').textContent = `الحساب ${u.email} مو مسموح له. ادخل بإيميل JSM أو اطلب من صاحب اللعبة يضيفك.`; signOut(auth); }
-    $('#login').style.display = ''; $('#app').style.display = 'none'; $('#nav').style.display = 'none';
-  }
+  const em = ((u && u.email) || '').toLowerCase(); let ok = OWNERS.includes(em);
+  if (u && !ok) { try { const d = await getDoc(doc(db, 'adm', 'list')); const A = d.exists() ? d.data() : {}; ok = (A.edit || []).includes(em) || (A.view || []).includes(em); } catch (e) { } }
+  if (u && ok) { $('#login').style.display = 'none'; $('#app').style.display = ''; load(); }
+  else { if (u) { $('#lErr').textContent = `الحساب ${u.email} مو مسموح له.`; signOut(auth); } $('#login').style.display = ''; $('#app').style.display = 'none'; }
 });
+$('#rf').onclick = () => load();
 
-// ---------- tabs ----------
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.pg').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p));
-  scrollTo(0, 0);
-});
-$('#rf').onclick = () => loadAll();
-$('#upd').ondblclick = () => signOut(auth);
-
-// ---------- who played each day (old days are saved once in snap/{day}, so they cost 1 read) ----------
-const DAYU = {}; let SNAPOK = false;
-async function daySets(days) {
-  if (!SNAPOK) { try { (await getDocs(collection(db, 'snap'))).docs.forEach(d => DAYU[d.id] = new Set(d.data().u || [])); } catch (e) { } SNAPOK = true; }
-  const old = dayKey(Date.now() - 2 * 864e5);
-  await Promise.all(days.filter(d => !DAYU[d] || d >= old).map(async d => {
-    let ids = []; try { ids = (await getDocs(collection(db, 'daily', d, 'u'))).docs.map(x => x.id); } catch (e) { }
-    DAYU[d] = new Set(ids);
-    if (d < old && ROLE !== 'view') { try { await setDoc(doc(db, 'snap', d), { u: ids, n: ids.length, t: Date.now() }); } catch (e) { } }
-  }));
-  return days.map(d => DAYU[d] || new Set());
+// ---------- what each level has (same rules as the game's engine) ----------
+function lvInfo(n) {
+  const k = n % 5 === 0 ? 'hard' : (n >= 13 && n % 10 === 3 ? 'bonus' : 'normal');
+  const d = Math.min(1, Math.sqrt(Math.max(0, (n - 6) / 594)));
+  const jars = n <= 5 ? [3, 4, 5, 6, 7][n - 1] : Math.round(6 + 6 * d) + (k === 'hard' ? 1 : 0) - (k === 'bonus' ? 1 : 0);
+  const colors = n <= 4 ? [3, 4, 5, 6][n - 1] : (n < 12 ? 6 : n < 25 ? 7 : 8);
+  const hidden = n < 15 ? 0 : Math.round((0.06 + 0.18 * d + (k === 'hard' && n >= 30 ? 0.04 : 0)) * 100);
+  const locks = n < 20 ? 0 : 1 + (d > 0.4 ? 1 : 0);
+  return { k, jars, colors, hidden, locks };
+}
+function lvNew(n) {
+  const out = [];
+  if (n === 15) out.push('أول مرحلة فيها حلاو مخفي (الرمادي) — يمكن ما فهموه');
+  if (n === 20) out.push('أول مرحلة فيها خيوط مقفلة');
+  if (n === 12) out.push('أول مرحلة فيها ٧ ألوان (لون زيادة)');
+  if (n === 25) out.push('أول مرحلة فيها ٨ ألوان');
+  if (n === 30) out.push('من هني المراحل الصعبة صار فيها حلاو مخفي أكثر');
+  const i = lvInfo(n);
+  if (i.k === 'hard' && n > 5) out.push('مرحلة صعبة (كل ٥ مراحل وحدة صعبة: برطمان زيادة)');
+  return out;
 }
 
 // ---------- data ----------
-let busy = false;
-async function loadAll() {
-  if (busy) return; busy = true; document.body.classList.add('ld'); $('#upd').textContent = 'جاري التحميل…';
-  await loadCfg().catch(() => {});
-  const res = await Promise.allSettled([loadStats(), loadChamp(), loadReports(), loadErrs(), loadInbox(), loadHist()]);
-  const bad = res.filter(r => r.status === 'rejected').map(r => r.reason && (r.reason.code || r.reason.message));
-  $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' }) + (bad.length ? ' · خطأ: ' + bad.join('، ') : '');
-  document.body.classList.remove('ld'); busy = false;
+let P = [], DAYS = [], DU = {}, day = '', showAll = false;
+async function load() {
+  document.body.classList.add('ld'); $('#upd').textContent = 'قاعد يحمّل';
+  try {
+    const now = Date.now();
+    DAYS = [...Array(14)].map((_, i) => dayKey(now - i * 864e5)); // today first
+    const [sS, lS, ...dS] = await Promise.all([
+      getDocs(collection(db, 'stats')),
+      getDocs(collection(db, 'lv')),
+      ...DAYS.map(d => getDocs(collection(db, 'daily', d, 'u')).catch(() => ({ docs: [] })))
+    ]);
+    P = sS.docs.map(d => ({ id: d.id, ...d.data() }));
+    const LV = {}; lS.docs.forEach(d => LV[+d.id] = d.data());
+    DU = {}; DAYS.forEach((d, i) => { DU[d] = {}; dS[i].docs.forEach(x => DU[d][x.id] = x.data().lvl || 0); });
+    perDay();
+    const t0 = Date.parse(DAYS[0] + 'T00:00:00Z');
+    $('#kAll').textContent = fmt(P.length);
+    $('#kDay').textContent = fmt(Object.keys(DU[DAYS[0]]).length);
+    $('#kNew').textContent = fmt(P.filter(p => (p.c || 0) >= t0).length);
+    $('#kTop').textContent = fmt(Math.max(0, ...P.map(p => (p.lvl || 1) - 1)));
+    if (!day) day = DAYS[0];
+    drawDays(); drawPlayers(); drawStuck(LV);
+    $('#upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-KW', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { $('#upd').textContent = 'خطأ: ' + (e.code || e.message); }
+  document.body.classList.remove('ld');
 }
 
-async function loadStats() {
-  const [sSnap, dSnap] = await Promise.all([
-    getDocs(collection(db, 'stats')),
-    getDocs(collection(db, 'daily'))
-  ]);
-  const P = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-  const D = {}; dSnap.docs.forEach(d => D[d.id] = d.data());
-  $('#emptyNote').style.display = P.length ? 'none' : '';
-  const now = Date.now(), today = dayKey(now), t0 = Date.parse(today + 'T00:00:00Z');
-
-  // active per day (count docs in daily/{day}/u) for last 14 days
-  const days = [...Array(14)].map((_, i) => dayKey(now - (13 - i) * 864e5));
-  const act = (await daySets(days)).map(x => x.size);
-  const mx = Math.max(1, ...act);
-  $('#chAct').innerHTML = days.map((d, i) => `<div><em>${act[i] || ''}</em><i style="height:${Math.round(act[i] / mx * 100)}%"></i>${+d.slice(8)}</div>`).join('');
-
-  $('#kTot').textContent = fmt(P.length);
-  $('#kToday').textContent = fmt(act[13]);
-  $('#k7').textContent = fmt(P.filter(p => p.last > now - 7 * 864e5).length);
-  $('#kNew').textContent = fmt(P.filter(p => p.c >= t0).length);
-
-  const T = D[today] || {};
-  $('#todayBox').innerHTML = [
-    ['مرات فتح اللعبة', T.sess], ['مراحل انفازت', T.wins], ['إعلانات مكافأة', T.ads], ['إعلانات بين المراحل', T.inter], ['مشتريات', T.buys],
-  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${fmt(v)}</span></div>`).join('');
-
-  // money (all time from daily counters)
-  const buyBy = {}; let buys = 0, ads = 0;
-  Object.values(D).forEach(x => { ads += (x.ads || 0) + (x.inter || 0); buys += x.buys || 0; Object.keys(x).forEach(k => { if (k.startsWith('buy_')) buyBy[k.slice(4)] = (buyBy[k.slice(4)] || 0) + x[k]; }); });
-  const rev = Object.entries(buyBy).reduce((s, [k, n]) => s + (PRICE[k] || 0) * n, 0);
-  $('#kRev').textContent = rev.toFixed(3);
-  $('#kBuys').textContent = fmt(buys);
-  $('#kVip').textContent = fmt(P.filter(p => p.vip).length);
-  $('#kAds').textContent = fmt(ads);
-  const be = Object.entries(buyBy).sort((a, b) => b[1] - a[1]);
-  $('#buyBox').innerHTML = be.length ? be.map(([k, n]) => `<div class="row"><span>${PNAME[k] || k}</span><span class="v">${fmt(n)} × ${(PRICE[k] || 0).toFixed(3)}</span></div>`).join('') : '<div class="mut">ما في مشتريات للحين</div>';
-
-  // platforms
-  const and = P.filter(p => p.plat === 'android').length, ios = P.filter(p => p.plat === 'ios').length, tot = Math.max(1, P.length);
-  $('#platBox').innerHTML = [['🤖 أندرويد', and], ['🍎 آيفون', ios]].map(([n, v]) => `<div class="row"><span style="width:90px">${n}</span><span class="bar"><i style="width:${v / tot * 100}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('');
-
-  // level buckets
-  const B = [[1, 5], [6, 10], [11, 20], [21, 40], [41, 60], [61, 100], [101, 200], [201, 1e9]];
-  const bc = B.map(([a, b]) => P.filter(p => p.lvl >= a && p.lvl <= b).length), bm = Math.max(1, ...bc);
-  $('#lvlBox').innerHTML = B.map(([a, b], i) => `<div class="row"><span style="width:90px">${b > 1e8 ? a + '+' : a + '–' + b}</span><span class="bar"><i style="width:${bc[i] / bm * 100}%"></i></span><span class="v">${fmt(bc[i])}</span></div>`).join('');
-
-  const sum = k => P.reduce((s, p) => s + (p[k] || 0), 0);
-  const lv = P.map(p => p.lvl || 0).sort((a, b) => a - b), med = lv.length ? lv[Math.floor(lv.length / 2)] : 0;
-  const ret = P.filter(p => p.c < now - 864e5), ret1 = ret.filter(p => p.last - p.c > 864e5).length;
-  $('#genBox').innerHTML = [
-    ['متوسط المرحلة (الوسط)', med], ['أبعد مرحلة', lv[lv.length - 1] || 0],
-    ['مسجلين دخول (Google / Game Center)', P.filter(p => p.signed).length],
-    ['رجعوا بعد أول يوم', ret.length ? Math.round(ret1 / ret.length * 100) + '%' : '–'],
-    ['كل مرات فتح اللعبة', sum('sess')], ['كل المراحل المنفازة', sum('wins')],
-    ['متوسط فتح اللعبة للاعب', P.length ? (sum('sess') / P.length).toFixed(1) : 0],
-  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
-
-  window.__P = P; drawPlayers(); setupFunnel(); drawVers(); await loadLevels(P); await loadExtra(P, D); await drawRet(P);
+// levels won per player per day = level at the end of that day − level at the end of the day before he last played
+function perDay() {
+  const old = [...DAYS].reverse(); // oldest first
+  P.forEach(p => {
+    p.dw = {}; let prev = null;
+    const born = p.c ? dayKey(p.c) : null;
+    old.forEach(d => {
+      const l = DU[d][p.id];
+      if (l == null) return;
+      const from = prev != null ? prev : (born === d ? 1 : null);
+      p.dw[d] = from == null ? null : Math.max(0, l - from);
+      prev = l;
+    });
+  });
 }
 
-// ---------- players list ----------
-let plSort = 'last';
-const STUCK = 3 * 864e5;
+function drawDays() {
+  $('#days').innerHTML = DAYS.map((d, i) => {
+    const n = Object.keys(DU[d]).length;
+    const lab = i === 0 ? 'اليوم' : i === 1 ? 'أمس' : new Date(d + 'T12:00:00Z').toLocaleDateString('ar-KW', { day: 'numeric', month: 'short' });
+    return `<button data-d="${d}" class="${d === day ? 'on' : ''}">${lab} · ${n}</button>`;
+  }).join('');
+}
+$('#days').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; day = b.dataset.d; drawDays(); drawPlayers(); };
+
 function drawPlayers() {
-  const P = window.__P || []; const q = ($('#plQ').value || '').trim(); const now = Date.now();
-  let L = P.filter(p => !q || (p.n || '').includes(q) || String(p.lvl) === q);
-  if (plSort === 'stuck') L = L.filter(p => p.last && now - p.last > STUCK);
-  L.sort((a, b) => plSort === 'lvl' ? (b.lvl || 0) - (a.lvl || 0) : plSort === 'c' ? (b.c || 0) - (a.c || 0) : (b.last || 0) - (a.last || 0));
-  $('#plN').textContent = fmt(P.length);
-  $('#plBox').innerHTML = L.length ? L.slice(0, 300).map(p => {
-    const away = p.last && now - p.last > STUCK;
-    return `<div class="pl" data-id="${esc(p.id)}" style="cursor:pointer">${p.img ? `<img class="av2" src="${esc(p.img)}" alt="">` : '<span class="av2">🙂</span>'}<span class="n">${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}${p.vip ? '<span class="tag" style="background:#5b3a00">👑 VIP</span>' : ''}${away ? '<span class="tag" style="background:#4a1616">وقف</span>' : ''}<small>${p.plat === 'ios' ? '🍎' : '🤖'} ${p.src ? ({ store: '🔎 المتجر', invite: '📣 دعوة', unknown: '❔' }[p.src] || '🔗 ' + esc(p.src)) + ' · ' : ''}${p.cc ? esc(p.cc) + ' · ' : ''}${p.signed ? 'مسجل · ' : ''}${fmt(p.coins)} كوينز · ${fmt(p.sess)} مرة فتح · ${p.last ? ago(p.last) : ''}</small></span><span class="p">مرحلة ${p.lvl || 1}<br><button class="rf" data-gift="${esc(p.id)}" style="font-size:12px;padding:3px 8px;margin-top:4px">🎁 هدية</button></span></div>`;
-  }).join('') + (L.length > 300 ? `<div class="mut">… و ${fmt(L.length - 300)} لاعب ثاني (استخدم البحث)</div>` : '') : '<div class="mut">ما في لاعبين للحين — الأسماء والصور تطلع بعد التحديث الجاي للعبة</div>';
+  const L = [...P].sort((a, b) => (b.lvl || 0) - (a.lvl || 0) || (b.last || 0) - (a.last || 0));
+  const lim = showAll ? L.length : 50;
+  $('#plBox').innerHTML = L.length ? L.slice(0, lim).map((p, i) => {
+    const played = DU[day][p.id] != null, w = p.dw[day];
+    const tw = !played ? '<div class="st zero"><b>–</b><span>ما لعب</span></div>'
+      : `<div class="st today"><b>${w == null ? '✓' : fmt(w)}</b><span>${w == null ? 'لعب' : 'مرحلة'}</span></div>`;
+    const away = p.last && Date.now() - p.last > AWAY;
+    return `<div class="pl" data-id="${esc(p.id)}">
+      <span class="rk ${i < 3 ? 'g' + (i + 1) : ''}">${i + 1}</span>
+      ${p.img ? `<img class="av" src="${esc(p.img)}" alt="">` : '<span class="av">🙂</span>'}
+      <div class="nm"><div>${p.n ? esc(p.n) : '<span style="color:var(--mut)">بدون اسم</span>'}</div><small>${p.plat === 'ios' ? '🍎' : '🤖'} آخر دخول ${ago(p.last)}${away ? ' · <span style="color:var(--rd)">ترك اللعبة؟</span>' : ''}</small></div>
+      ${tw}
+      <div class="st"><b>${fmt((p.lvl || 1) - 1)}</b><span>خلّص</span></div>
+    </div>`;
+  }).join('') : '<div class="mut">ما في لاعبين للحين</div>';
+  const m = $('#plMore'); m.style.display = L.length > 50 ? '' : 'none'; m.textContent = showAll ? 'أول ٥٠ بس' : `شوف الكل (${fmt(L.length)})`;
 }
-$('#plQ').oninput = drawPlayers;
-$('#plBox').addEventListener('click', async e => {
-  const b = e.target.closest('[data-gift]'); if (!b) return;
-  const p = (window.__P || []).find(x => x.id === b.dataset.gift); const nm = p && p.n ? p.n : 'هذا اللاعب';
-  const c = prompt(`كم كوينز تبي تهدي ${nm}؟`, '500'); if (c === null) return;
-  const u = prompt('وكم ↩️ تراجع؟', '0'); if (u === null) return; const h = prompt('وكم 💡 تلميح؟', '0'); if (h === null) return;
-  const note = prompt('كلمة معاها (اختياري)', '') || '';
-  try { await setDoc(doc(db, 'gifts', b.dataset.gift), { id: 'g' + Date.now(), c: +c || 0, u: +u || 0, h: +h || 0, note, title: 'هدية خاصة لك 🎁' }); alert('انرسلت ✅ — توصله أول ما يفتح اللعبة'); } catch (err) { alert('ما انرسلت: ' + (err.code || err.message)); }
-});
-document.querySelectorAll('#plSort button').forEach(b => b.onclick = () => { plSort = b.dataset.s; document.querySelectorAll('#plSort button').forEach(x => x.classList.toggle('on', x === b)); drawPlayers(); });
+$('#plMore').onclick = () => { showAll = !showAll; drawPlayers(); };
 
-// ---------- modal / player page ----------
-const modal = h => { $('#mBody').innerHTML = h; $('#modal').classList.add('on'); };
+// player page: day by day
+$('#plBox').onclick = e => {
+  const r = e.target.closest('[data-id]'); if (!r) return; const p = P.find(x => x.id === r.dataset.id); if (!p) return;
+  const rows = DAYS.filter(d => DU[d][p.id] != null).map(d => `<div class="row"><span>${new Date(d + 'T12:00:00Z').toLocaleDateString('ar-KW', { weekday: 'long', day: 'numeric', month: 'short' })}</span><span>${p.dw[d] == null ? 'لعب' : fmt(p.dw[d]) + ' مرحلة'} · وصل ${fmt(DU[d][p.id] - 1)}</span></div>`).join('');
+  const mins = Math.round((p.play || 0) / 60);
+  $('#mBody').innerHTML = `<div class="pl" style="border:0;cursor:default;padding:0 0 10px">${p.img ? `<img class="av" style="width:56px;height:56px" src="${esc(p.img)}">` : '<span class="av" style="width:56px;height:56px">🙂</span>'}<div class="nm"><div style="font-size:18px">${p.n ? esc(p.n) : 'بدون اسم'}</div><small>${p.plat === 'ios' ? '🍎 آيفون' : '🤖 أندرويد'}${p.signed ? ' · مسجّل' : ''}</small></div></div>
+    <div class="row"><span>المراحل اللي خلّصها</span><b>${fmt((p.lvl || 1) - 1)}</b></div>
+    <div class="row"><span>كم مرة فتح اللعبة</span><b>${fmt(p.sess)}</b></div>
+    <div class="row"><span>وقت اللعب كله</span><b>${mins >= 60 ? Math.floor(mins / 60) + ' س ' + (mins % 60) + ' د' : mins + ' د'}</b></div>
+    <div class="row"><span>أول مرة</span><b>${p.c ? new Date(p.c).toLocaleDateString('ar-KW', { day: 'numeric', month: 'short' }) : '–'}</b></div>
+    <h2 style="margin-top:16px">كل يوم</h2>${rows || '<div class="mut">ما لعب آخر ١٤ يوم</div>'}`;
+  $('#modal').classList.add('on');
+};
 $('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); };
-const STEPN = { open: 'فتح أول مرة', play: 'أول لعب', tut1: 'الشرح ١', tut2: 'الشرح ٢', tut3: 'الشرح ٣', tutdone: 'خلّص الشرح', L1: 'مرحلة ١', L2: 'مرحلة ٢', L3: 'مرحلة ٣', L5: 'مرحلة ٥', L10: 'مرحلة ١٠', L20: 'مرحلة ٢٠', L50: 'مرحلة ٥٠', L100: 'مرحلة ١٠٠', d1: 'رجع اليوم الثاني', d7: 'رجع بعد أسبوع', stuck: 'علق', nocoins: 'خلصت كوينزه', ad: 'شاف إعلان', buy: 'اشترى', signin: 'سجّل دخول', notif: 'وافق على التذكير', invite: 'دعا ربعه' };
-const dt = t => t ? new Date(t).toLocaleString('ar-KW', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
-async function playerPage(id) {
-  const p = (window.__P || []).find(x => x.id === id); if (!p) return;
-  let g = null, pl = null; try { const d = await getDoc(doc(db, 'gifts', id)); g = d.exists() ? d.data() : null; } catch (e) { } try { const d = await getDoc(doc(db, 'players', id)); pl = d.exists() ? d.data() : null; } catch (e) { }
-  const steps = Object.entries(p.f || {}).sort((a, b) => a[1] - b[1]);
-  modal(`<div class="pl" style="border:0">${p.img ? `<img class="av2" style="width:64px;height:64px" src="${esc(p.img)}">` : '<span class="av2" style="width:64px;height:64px">🙂</span>'}<span class="n" style="font-size:18px">${p.n ? esc(p.n) : 'بدون اسم'}<small>${esc(p.cc || '')} · ${esc(p.model || '')} · ${esc(p.os || '')}</small></span><button class="rf" onclick="document.getElementById('modal').classList.remove('on')">✕</button></div>
-  <div class="box">${[['المرحلة', p.lvl], ['الكوينز', fmt(p.coins)], ['أول فتح', dt(p.c || (p.f && p.f.open))], ['آخر دخول', p.last ? ago(p.last) : '–'], ['مرات فتح اللعبة', fmt(p.sess)], ['وقت اللعب كله', p.play ? Math.round(p.play / 60) + ' دقيقة' : '–'], ['فاز', fmt(p.wins)], ['إعلانات', fmt((p.ads || 0) + (p.inter || 0))], ['مشتريات', fmt(p.buys)], ['النسخة', esc(p.ver || '–')], ['مجموعة التجربة', p.ab === 'b' ? 'ب' : p.ab === 'a' ? 'أ' : '–'], ['نزّل اللعبة من', p.src ? ({ store: 'المتجر (بحث أو تصفح)', invite: 'رابط «ادعُ ربعك»', unknown: 'ما ينعرف' }[p.src] || 'رابط: ' + esc(p.src)) : (p.plat === 'ios' ? 'المتجر (أبل ما تعطي التفاصيل)' : '–')], ['مسجل دخول', p.signed ? 'إي' : 'لا'], ['بدون إعلانات', p.vip ? 'إي 👑' : 'لا'], ['البطولة', pl ? `جولة ${pl.per + 1} · مجموعة ${pl.g}` : 'مو مشارك']].map(([a, b]) => `<div class="row"><span>${a}</span><span class="v">${b ?? '–'}</span></div>`).join('')}</div>
-  <div class="sec">خطواته</div><div class="box">${steps.length ? steps.map(([k, t]) => `<div class="row"><span>${STEPN[k] || k}</span><span class="v" style="font-size:13px">${dt(t)}</span></div>`).join('') : '<div class="mut">ما في خطوات (نسخة قديمة)</div>'}</div>
-  ${g ? `<div class="mut" style="margin-top:8px">آخر هدية/إجراء ينتظر: ${g.c ? g.c + ' كوينز ' : ''}${g.set != null ? 'تصفير الكوينز ' : ''}${g.ban ? 'حظر ' : ''}${g.ban === false ? 'فك الحظر ' : ''}</div>` : ''}
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="rf" data-a="gift">🎁 هدية</button><button class="rf" data-a="zero">صفّر الكوينز</button><button class="btn red" data-a="ban">احظره من البطولة</button><button class="rf" data-a="unban">فك الحظر</button></div>`);
-  $('#mBody').onclick = async e => {
-    const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a; let G;
-    if (k === 'gift') { const c = prompt('كم كوينز؟', '500'); if (c === null) return; G = { c: +c || 0, title: 'هدية خاصة لك 🎁', note: prompt('كلمة معاها (اختياري)', '') || '' }; }
-    if (k === 'zero') { if (!confirm('تصفّر كوينز هذا اللاعب؟')) return; G = { set: 0, silent: true }; }
-    if (k === 'ban') { if (!confirm('تحظره من البطولة وتشيله من مجموعته؟')) return; G = { ban: true, silent: true }; if (pl) { try { await deleteDoc(doc(db, 'race', String(pl.per), 'g', String(pl.g), 'm', id)); } catch (er) { } } }
-    if (k === 'unban') G = { ban: false, silent: true };
-    try { await setDoc(doc(db, 'gifts', id), Object.assign({ id: 'g' + Date.now() }, G)); alert('تم ✅ — يوصله أول ما يفتح اللعبة'); $('#modal').classList.remove('on'); } catch (er) { alert('ما تم: ' + (er.code || er.message)); }
-  };
-}
-$('#plBox').addEventListener('click', e => { if (e.target.closest('[data-gift]')) return; const r = e.target.closest('.pl[data-id]'); if (r) playerPage(r.dataset.id); });
 
-// ---------- inbox ----------
-async function loadInbox() {
-  const s = await getDocs(collection(db, 'msgs')); const L = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0));
-  const unread = L.filter(m => !m.reply).length; const nb = document.querySelector('nav button[data-p=inbox]'); if (nb) nb.innerHTML = `<span class="e">✉️</span>الرسايل${unread ? ` <b style="color:var(--pk)">${unread}</b>` : ''}`;
-  $('#inBox').innerHTML = L.length ? L.map(m => `<div class="pl" style="align-items:flex-start;flex-direction:column"><span class="n"><b>${esc(m.n || 'لاعب')}</b> <small>مرحلة ${m.lvl || '?'} · ${m.plat === 'ios' ? '🍎' : '🤖'} · ${ago(m.t)}</small></span><div style="white-space:pre-wrap">${esc(m.text)}</div>${m.reply ? `<div style="background:#123d22;border-radius:10px;padding:6px 8px;width:100%">↩️ ${esc(m.reply)}</div>` : `<div style="display:flex;gap:6px;width:100%"><input class="srch" placeholder="اكتب الرد…" style="margin:0" data-r="${m.id}"><button class="rf" data-send="${m.id}">أرسل</button></div>`}</div>`).join('') : '<div class="mut">ما في رسايل للحين (زر «راسلنا» يطلع من نسخة ٢٩)</div>';
-  $('#inBox').onclick = async e => { const b = e.target.closest('[data-send]'); if (!b) return; const i = $(`[data-r="${b.dataset.send}"]`); const t = i.value.trim(); if (!t) return; try { await setDoc(doc(db, 'msgs', b.dataset.send), { reply: t, rt: Date.now() }, { merge: true }); loadInbox(); } catch (er) { alert('ما انرسل: ' + (er.code || er.message)); } };
-}
-
-// ---------- week compare / play time / countries ----------
-async function loadExtra(P, D) {
-  const now = Date.now(), W = 7 * 864e5; const pct = (a, b) => b ? Math.round((a - b) / b * 100) : (a ? 100 : 0);
-  const dayK = t => new Date(t).toISOString().slice(0, 10); const sumD = (from, to, k) => { let s = 0; for (let t = from; t < to; t += 864e5) { const x = D[dayK(t)] || {}; s += k(x); } return s; };
-  const nNew = (a, b) => P.filter(p => p.c >= a && p.c < b).length;
-  const actW = async (a, b) => { const ds = []; for (let t = a; t < b; t += 864e5) ds.push(dayK(t)); const set = new Set(); (await daySets(ds)).forEach(x => x.forEach(i => set.add(i))); return set.size; };
-  const [a1, a0] = await Promise.all([actW(now - W, now), actW(now - 2 * W, now - W)]);
-  const rows = [['لاعبين جدد', nNew(now - W, now), nNew(now - 2 * W, now - W)], ['لاعبين نشطين', a1, a0], ['مراحل انفازت', sumD(now - W, now, x => x.wins || 0), sumD(now - 2 * W, now - W, x => x.wins || 0)], ['إعلانات', sumD(now - W, now, x => (x.ads || 0) + (x.inter || 0)), sumD(now - 2 * W, now - W, x => (x.ads || 0) + (x.inter || 0))], ['مشتريات', sumD(now - W, now, x => x.buys || 0), sumD(now - 2 * W, now - W, x => x.buys || 0)]];
-  $('#weekBox').innerHTML = '<div class="row" style="color:var(--mut);font-size:12px"><span></span><span>هالأسبوع · اللي قبله</span></div>' + rows.map(([n, a, b]) => { const c = pct(a, b); return `<div class="row"><span>${n}</span><span class="v">${fmt(a)} <small style="color:var(--mut)">· ${fmt(b)}</small> <b class="${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '▲' : '▼'}${Math.abs(c)}%</b></span></div>`; }).join('');
-  const playW = sumD(now - W, now, x => x.play || 0); const hrs = [...Array(24)].map((_, h) => sumD(now - W, now, x => x['h' + h] || 0)); const mh = Math.max(1, ...hrs); const top = hrs.indexOf(Math.max(...hrs));
-  $('#playBox').innerHTML = `<div class="row"><span>متوسط اللعب للاعب النشط باليوم</span><span class="v">${a1 ? Math.round(playW / 60 / a1 / 7 * 10) / 10 : 0} دقيقة</span></div><div class="row"><span>أكثر ساعة يلعبون فيها</span><span class="v">${hrs[top] ? top + ':00' : '–'}</span></div><div class="hrs">${hrs.map(v => `<div style="height:${v / mh * 100}%"></div>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mut);direction:ltr"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>`;
-  const cnt = (f, nm) => { const m = {}; P.forEach(p => { const k = f(p) || '؟'; m[k] = (m[k] || 0) + 1; }); const L = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 12); const mx = Math.max(1, ...L.map(x => x[1])); return L.length ? L.map(([k, v]) => `<div class="row"><span style="width:120px;overflow:hidden">${nm ? nm(k) : esc(k)}</span><span class="bar"><i style="width:${v / mx * 100}%"></i></span><span class="v">${fmt(v)}</span></div>`).join('') : '<div class="mut">ما في أرقام (من نسخة ٢٩)</div>'; };
-  const CC = { KW: 'الكويت 🇰🇼', SA: 'السعودية 🇸🇦', AE: 'الإمارات 🇦🇪', QA: 'قطر 🇶🇦', BH: 'البحرين 🇧🇭', OM: 'عُمان 🇴🇲', EG: 'مصر 🇪🇬', IQ: 'العراق 🇮🇶', JO: 'الأردن 🇯🇴', US: 'أمريكا 🇺🇸', GB: 'بريطانيا 🇬🇧' };
-  const SRC = { store: 'المتجر (بحث)', invite: 'رابط «ادعُ ربعك»', unknown: 'ما ينعرف', '؟': 'ما ينعرف (نسخة قديمة أو آيفون)' };
-  $('#ccBox').innerHTML = cnt(p => p.cc, k => CC[k] || esc(k)); $('#srcBox').innerHTML = cnt(p => p.src, k => SRC[k] || esc(k));
-  $('#devBox').innerHTML = '<div class="mut">الأنظمة</div>' + cnt(p => p.os) + '<div class="mut" style="margin-top:8px">الأجهزة</div>' + cnt(p => p.model);
-}
-
-// ---------- retention: of the players who first opened on each day, how many came back ----------
-async function drawRet(P) {
-  const now = Date.now(), first = Math.max(EPOCH, now - 30 * 864e5);
-  const days = []; for (let t = Date.parse(dayKey(first) + 'T00:00:00Z'); t <= now; t += 864e5) days.push(dayKey(t));
-  const coh = days.map(d => P.filter(p => p.c && dayKey(p.c) === d)).map((L, i) => [days[i], L]).filter(([, L]) => L.length).reverse();
-  if (!coh.length) { $('#retBox').innerHTML = '<div class="mut">ما في أرقام للحين</div>'; return; }
-  const need = new Set(); coh.forEach(([d]) => [1, 7, 30].forEach(k => { const x = dayKey(Date.parse(d + 'T00:00:00Z') + k * 864e5); if (x <= dayKey(now)) need.add(x); }));
-  const ND = [...need]; const SS = await daySets(ND); const M = {}; ND.forEach((d, i) => M[d] = SS[i]);
-  const tot = { 1: [0, 0], 7: [0, 0], 30: [0, 0] };
-  const cell = (d, L, k) => { const x = dayKey(Date.parse(d + 'T00:00:00Z') + k * 864e5); if (x >= dayKey(now)) return '<td style="color:var(--mut)">…</td>'; const S = M[x] || new Set(); const n = L.filter(p => S.has(p.id) || (p.last && dayKey(p.last) === x)).length; tot[k][0] += n; tot[k][1] += L.length; const r = Math.round(n / L.length * 100); return `<td class="${r >= (k === 1 ? 35 : k === 7 ? 15 : 7) ? 'c2' : r >= (k === 1 ? 20 : k === 7 ? 8 : 3) ? 'c1' : 'c0'}">${r}%<small style="color:var(--mut)"> ${n}</small></td>`; };
-  const rows = coh.map(([d, L]) => `<tr><td>${+d.slice(8)}/${+d.slice(5, 7)}</td><td>${L.length}</td>${cell(d, L, 1)}${cell(d, L, 7)}${cell(d, L, 30)}</tr>`).join('');
-  const av = k => tot[k][1] ? Math.round(tot[k][0] / tot[k][1] * 100) + '%' : '–';
-  $('#retBox').innerHTML = `<table class="lt rt"><thead><tr><th>نزلوها يوم</th><th>عددهم</th><th>رجعوا بعد يوم</th><th>بعد أسبوع</th><th>بعد شهر</th></tr></thead><tbody><tr style="font-weight:800"><td>المعدل</td><td>${coh.reduce((s, [, L]) => s + L.length, 0)}</td><td>${av(1)}</td><td>${av(7)}</td><td>${av(30)}</td></tr>${rows}</tbody></table><div class="mut" style="margin-top:6px">الأخضر زين للعبة ألغاز: بعد يوم ٣٥٪ أو أكثر، بعد أسبوع ١٥٪، بعد شهر ٧٪. «…» = اليوم بعده ما جا.</div>`;
-}
-// ---------- version compare ----------
-function drawVers() {
-  const P = window.__P; if (!P) return; const E = window.__E || []; const now = Date.now(); const G = {};
-  P.forEach(p => { const v = p.ver || 'قديمة'; const g = G[v] || (G[v] = { n: 0, act: 0, wins: 0, play: 0, ads: 0, e: 0, ed: new Set() }); g.n++; if (p.last > now - 3 * 864e5) g.act++; g.wins += p.wins || 0; g.play += p.play || 0; g.ads += (p.ads || 0) + (p.inter || 0); });
-  E.forEach(x => { const g = G[x.ver || 'قديمة']; if (g) { g.e++; g.ed.add(x.by); } });
-  const L = Object.entries(G).sort((a, b) => (parseInt(String(b[0]).split('+')[1]) || 0) - (parseInt(String(a[0]).split('+')[1]) || 0));
-  $('#verBox').innerHTML = `<table class="lt rt"><thead><tr><th>النسخة</th><th>لاعبين</th><th>نشطين ٣ أيام</th><th>مراحل للاعب</th><th>دقايق للاعب</th><th>إعلانات للاعب</th><th>أعطال</th></tr></thead><tbody>${L.map(([v, g]) => `<tr><td style="direction:ltr;text-align:right">${esc(v)}</td><td>${g.n}</td><td>${Math.round(g.act / g.n * 100)}%</td><td>${(g.wins / g.n).toFixed(1)}</td><td>${Math.round(g.play / g.n / 60)}</td><td>${(g.ads / g.n).toFixed(1)}</td><td class="${g.ed.size ? 'c0' : 'c2'}">${g.e ? `${g.e} <small>(${g.ed.size} جهاز)</small>` : '0'}</td></tr>`).join('')}</tbody></table><div class="mut" style="margin-top:6px">قارن آخر نسخة باللي قبلها: إذا الأعطال زادت أو المراحل قلّت، التحديث فيه مشكلة.</div>`;
-}
-// ---------- players file (opens in Excel / Google Sheets / Numbers) ----------
-$('#csvBtn').onclick = () => {
-  const P = window.__P || []; const SRC = { store: 'المتجر', invite: 'دعوة', unknown: 'ما ينعرف' };
-  const H = ['الاسم', 'المرحلة', 'الكوينز', 'الجهاز', 'الدولة', 'نزّلها من', 'الموديل', 'النظام', 'النسخة', 'مرات الفتح', 'فاز', 'دقايق اللعب', 'إعلانات', 'مشتريات', 'بدون إعلانات', 'مسجل دخول', 'أول فتح', 'آخر دخول', 'رقم اللاعب'];
-  const d = t => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') : '';
-  const rows = P.map(p => [p.n || '', p.lvl || 1, p.coins || 0, p.plat === 'ios' ? 'آيفون' : 'أندرويد', p.cc || '', SRC[p.src] || p.src || '', p.model || '', p.os || '', p.ver || '', p.sess || 0, p.wins || 0, Math.round((p.play || 0) / 60), (p.ads || 0) + (p.inter || 0), p.buys || 0, p.vip ? 'نعم' : '', p.signed ? 'نعم' : '', d(p.c), d(p.last), p.id]);
-  const q = v => { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const csv = '\ufeff' + [H, ...rows].map(r => r.map(q).join(',')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'halaw-players-' + dayKey(Date.now()) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-};
-
-// ---------- errors ----------
-async function loadErrs() {
-  const s = await getDocs(collection(db, 'errs')); const G = {}; window.__E = s.docs.map(d => d.data()); drawVers();
-  s.docs.forEach(d => { const x = d.data(); const k = (x.m || '').slice(0, 120); const g = G[k] || (G[k] = { m: x.m, s: x.s, n: 0, ids: [], ver: new Set(), plat: new Set(), last: 0, at: new Set(), by: new Set() }); g.n++; g.ids.push(d.id); g.ver.add(x.ver || '?'); g.plat.add(x.plat); g.by.add(x.by); g.last = Math.max(g.last, x.t || 0); if (x.at) g.at.add(x.at); });
-  const L = Object.values(G).sort((a, b) => b.last - a.last);
-  $('#errBox').innerHTML = L.length ? L.map((g, i) => `<div class="pl" style="align-items:flex-start"><span class="n"><b style="color:#ff9d9d">${esc(g.m)}</b><small>${g.n} مرة · ${g.by.size} جهاز · نسخة ${[...g.ver].map(esc).join('، ')} · ${[...g.plat].map(p => p === 'ios' ? '🍎' : '🤖').join('')} · ${ago(g.last)}${g.at.size ? ' · مراحل ' + [...g.at].slice(0, 6).join('، ') : ''}</small><small style="direction:ltr;text-align:left;opacity:.6;word-break:break-all">${esc((g.s || '').slice(0, 200))}</small></span><button class="rf" data-errdel="${i}">✓</button></div>`).join('') + '<div class="mut">✓ = انحل (ينشال من القائمة). قول لـ Claude عن أي عطل يتكرر.</div>' : '<div class="mut">ما في أعطال 👍 (تبدأ توصل من نسخة ٢٩)</div>';
-  $('#errBox').onclick = async e => { const b = e.target.closest('[data-errdel]'); if (!b) return; const g = L[+b.dataset.errdel]; for (const id of g.ids) { try { await deleteDoc(doc(db, 'errs', id)); } catch (er) { } } b.closest('.pl').remove(); };
-}
-
-// ---------- funnel ----------
-const STEPS = [['open', 'فتح اللعبة أول مرة'], ['play', 'ضغط «مرحلة» أول مرة'], ['tut1', 'الشرح ١: اضغط الحلاو'], ['tut2', 'الشرح ٢: حطها بالخيط'], ['tut3', 'الشرح ٣: كفو عليك'], ['tutdone', 'خلّص الشرح'],
-  ['L1', 'خلّص مرحلة ١'], ['L2', 'خلّص مرحلة ٢'], ['L3', 'خلّص مرحلة ٣'], ['L5', 'خلّص مرحلة ٥'], ['L10', 'خلّص مرحلة ١٠'], ['L20', 'خلّص مرحلة ٢٠'], ['L50', 'خلّص مرحلة ٥٠'], ['L100', 'خلّص مرحلة ١٠٠'],
-  ['d1', 'رجع اليوم الثاني'], ['d7', 'رجع بعد أسبوع']];
-const SIDE = [['stuck', 'علق (ما فيه حركات)'], ['nocoins', 'خلصت كوينزه'], ['ad', 'شاف إعلان'], ['buy', 'اشترى'], ['signin', 'سجّل دخول'], ['notif', 'وافق على التذكير'], ['invite', 'دعا ربعه']];
-let fReal = 0;
-function drawFunnel() {
-  const P = window.__P || []; const v = $('#fVer').value, ab = $('#fAb').value, fr = $('#fFrom').value, to = $('#fTo').value;
-  const t0 = fr ? Date.parse(fr) : 0, t1 = to ? Date.parse(to) + 864e5 : Infinity;
-  const L = P.filter(p => p.f && p.f.open && (!v || p.ver === v) && (!ab || p.ab === ab) && p.f.open >= t0 && p.f.open < t1 && (!fReal || p.f.L1));
-  const n0 = Math.max(1, L.length); const cnt = k => L.filter(p => p.f && p.f[k]).length;
-  const main = STEPS.map(([k, t]) => [k, t, cnt(k)]); let worst = -1, wv = 0;
-  main.forEach((x, i) => { const nx = main[i + 1]; if (nx && x[2] && !['d1', 'd7'].includes(nx[0])) { const drop = 1 - nx[2] / x[2]; if (drop > wv) { wv = drop; worst = i; } } });
-  $('#funBody').innerHTML = main.map((x, i) => { const nx = main[i + 1]; const drop = nx && x[2] && !['d1', 'd7'].includes(nx[0]) ? Math.round((1 - nx[2] / x[2]) * 100) : null;
-    return `<tr class="${i === worst && wv > 0 ? 'bad' : ''}"><td style="text-align:right">${x[1]}</td><td>${fmt(x[2])}</td><td>${Math.round(x[2] / n0 * 100)}%</td><td>${drop == null ? '–' : drop + '%'}</td></tr>`; }).join('')
-    + `<tr><td colspan="4" style="color:var(--yl);text-align:right;padding-top:12px">أشياء ثانية</td></tr>` + SIDE.map(([k, t]) => `<tr><td style="text-align:right">${t}</td><td>${fmt(cnt(k))}</td><td>${Math.round(cnt(k) / n0 * 100)}%</td><td>–</td></tr>`).join('')
-    + (L.length ? '' : '<tr><td colspan="4" class="mut">ما في أجهزة للحين — الخطوات تبدأ توصل من نسخة ٢٩</td></tr>');
-}
-function setupFunnel() {
-  const vs = [...new Set((window.__P || []).map(p => p.ver).filter(Boolean))].sort().reverse(); const cur = $('#fVer').value;
-  $('#fVer').innerHTML = '<option value="">كل النسخ</option>' + vs.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
-  drawFunnel();
-}
-['#fVer', '#fAb', '#fFrom', '#fTo'].forEach(id => $(id).onchange = drawFunnel);
-document.querySelectorAll('#fReal button').forEach(b => b.onclick = () => { fReal = +b.dataset.r; document.querySelectorAll('#fReal button').forEach(x => x.classList.toggle('on', x === b)); drawFunnel(); });
-
-// ---------- settings (cfg/main) ----------
-let CFG = {};
-const rowDiff = (d = {}) => `<div class="dfr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mut)">من<input class="srch" type="number" value="${d.from ?? ''}" style="margin:0;width:58px">إلى<input class="srch" type="number" value="${d.to ?? ''}" style="margin:0;width:58px">جرار<input class="srch" type="number" value="${d.jars ?? ''}" style="margin:0;width:50px">حبال<input class="srch" type="number" value="${d.ropes ?? ''}" style="margin:0;width:50px">مخفي<input class="srch" type="number" step="0.1" value="${d.hidden ?? ''}" style="margin:0;width:56px">أقفال<input class="srch" type="number" value="${d.locks ?? ''}" style="margin:0;width:50px"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
-const rowSc = (x = {}) => `<div class="scr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><input class="srch" placeholder="الاسم" value="${esc(x.n || '')}" style="margin:0;flex:2;min-width:100px"><input class="srch" placeholder="المدينة" value="${esc(x.c || '')}" style="margin:0;flex:1;min-width:80px"><input class="srch" placeholder="رابط الصورة" value="${esc(x.img || '')}" style="margin:0;flex:3;min-width:160px;direction:ltr"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
-const AB_KEYS = [['adFrom', 'الإعلان يبدأ بعد مرحلة'], ['lvlCoinsMult', 'كوينز المرحلة × كم'], ['rateAt', 'طلب التقييم بعد مرحلة'], ['praise', 'كلمات المديح (بينها ،)'], ['cost', 'الأسعار مثل undo=100,hint=200'], ['days', 'هدايا الأيام (كوينز بينها ،)']];
-const rowAb = (k = 'adFrom', v = '') => `<div class="abr" style="display:flex;gap:4px;margin-bottom:6px"><select class="srch" style="margin:0;flex:2">${AB_KEYS.map(([a, t]) => `<option value="${a}"${a === k ? ' selected' : ''}>${t}</option>`).join('')}</select><input class="srch" value="${esc(typeof v === 'object' ? (Array.isArray(v) ? v.map(x => x.c ?? x).join('،') : Object.entries(v).map(([a, b]) => a + '=' + b).join(',')) : v)}" style="margin:0;flex:2"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
-const rowTxt = (a = '', b = '') => `<div style="display:flex;gap:6px;margin-bottom:6px" class="txr"><input class="srch" placeholder="الكلام القديم" value="${esc(a)}" style="margin:0"><input class="srch" placeholder="الجديد" value="${esc(b)}" style="margin:0"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
-const rowCode = (k = '', x = {}) => `<div class="cdr" style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><input class="srch" placeholder="الكود" value="${esc(k)}" style="margin:0;flex:2;min-width:90px;direction:ltr;text-transform:uppercase"><input class="srch" type="number" placeholder="كوينز" value="${x.c || ''}" style="margin:0;flex:1;min-width:60px"><input class="srch" type="number" placeholder="↩️" value="${x.u || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="number" placeholder="💡" value="${x.h || ''}" style="margin:0;flex:1;min-width:44px"><input class="srch" type="date" value="${x.to || ''}" style="margin:0;flex:2;min-width:120px" title="آخر يوم"><button class="rf" onclick="this.parentElement.remove()">✕</button></div>`;
-async function loadCfg() {
-  try { const d = await getDoc(doc(db, 'cfg', 'main')); CFG = d.exists() ? JSON.parse(d.data().json || '{}') : {}; } catch (e) { CFG = {}; }
-  const F = CFG.flags || {};
-  document.querySelectorAll('.ci').forEach(i => i.value = CFG[i.dataset.k] ?? '');
-  document.querySelectorAll('.ct').forEach(i => i.value = CFG[i.dataset.k] ?? '');
-  document.querySelectorAll('.cf').forEach(i => i.checked = F[i.dataset.k] !== false);
-  document.querySelectorAll('.co').forEach(i => { const o = CFG[i.dataset.o] || {}; if (i.type === 'checkbox') i.checked = !!o[i.dataset.k]; else i.value = o[i.dataset.k] ?? ''; });
-  document.querySelectorAll('.cp').forEach(i => i.value = (CFG.packs || {})[i.dataset.k] ?? '');
-  document.querySelectorAll('.cd').forEach(i => i.value = CFG.days && CFG.days[+i.dataset.i] ? CFG.days[+i.dataset.i].c : '');
-  $('#cPraise').value = (CFG.praise || []).join('\n'); $('#cCss').value = CFG.css || ''; $('#cBad').value = (CFG.bad || []).join('\n');
-  $('#diffBox').innerHTML = (CFG.diff || []).map(rowDiff).join('');
-  document.querySelectorAll('.cz').forEach(i => i.value = (CFG.prize || [])[+i.dataset.i] ?? '');
-  document.querySelectorAll('.ce').forEach(i => i.value = ((CFG.champEvent || {}).prizes || [])[+i.dataset.i] ?? '');
-  document.querySelectorAll('.cc2').forEach(i => i.value = (CFG.cost || {})[i.dataset.k] ?? '');
-  $('#scBox').innerHTML = (CFG.scenesExtra || []).map(rowSc).join('');
-  $('#abBox').innerHTML = Object.entries((CFG.ab || {}).b || {}).filter(([k]) => !['adEvery', 'gift10'].includes(k)).map(([k, v]) => rowAb(k, v)).join('');
-  $('#txtBox').innerHTML = (CFG.txt || []).map(([a, b]) => rowTxt(a, b)).join('');
-  $('#codesBox').innerHTML = Object.entries(CFG.codes || {}).map(([k, x]) => rowCode(k, x)).join('');
-  drawSched();
-  const B = (CFG.ab || {}).b || {}; $('#abOn').checked = !!(CFG.ab && CFG.ab.on); $('#abAd').value = B.adEvery ?? ''; $('#abG10').value = B.gift10 ? B.gift10.c : '';
-}
-$('#scAdd').onclick = () => $('#scBox').insertAdjacentHTML('beforeend', rowSc());
-$('#abAdd').onclick = () => $('#abBox').insertAdjacentHTML('beforeend', rowAb());
-$('#diffAdd').onclick = () => $('#diffBox').insertAdjacentHTML('beforeend', rowDiff({ jars: -1, hidden: 0.5 }));
-$('#txtAdd').onclick = () => $('#txtBox').insertAdjacentHTML('beforeend', rowTxt());
-$('#codeAdd').onclick = () => $('#codesBox').insertAdjacentHTML('beforeend', rowCode());
-const num = v => v === '' || v == null ? undefined : +v;
-function buildCfg() {
-  const C = {}; const F = {};
-  document.querySelectorAll('.ci').forEach(i => { const v = num(i.value); if (v !== undefined) C[i.dataset.k] = v; });
-  document.querySelectorAll('.ct').forEach(i => { if (i.value.trim()) C[i.dataset.k] = i.value.trim(); });
-  document.querySelectorAll('.cf').forEach(i => F[i.dataset.k] = i.checked); C.flags = F;
-  document.querySelectorAll('.co').forEach(i => { const o = C[i.dataset.o] || (C[i.dataset.o] = {}); if (i.type === 'checkbox') o[i.dataset.k] = i.checked; else if (i.value !== '') o[i.dataset.k] = i.type === 'number' ? +i.value : i.value; });
-  ['starter', 'gift10'].forEach(k => { if (C[k] && !Object.keys(C[k]).length) delete C[k]; });
-  const pk = {}; document.querySelectorAll('.cp').forEach(i => { const v = num(i.value); if (v) pk[i.dataset.k] = v; }); if (Object.keys(pk).length) C.packs = pk;
-  const DEFD = [{ c: 100 }, { c: 150 }, { c: 200, h: 1 }, { c: 250 }, { c: 300, u: 1 }, { c: 400 }, { c: 600, h: 2, u: 2 }]; let anyD = false;
-  const days = DEFD.map((d, i) => { const v = num(document.querySelector(`.cd[data-i="${i}"]`).value); if (v) { anyD = true; return Object.assign({}, d, { c: v }); } return d; }); if (anyD) C.days = days;
-  const pr = $('#cPraise').value.split('\n').map(x => x.trim()).filter(Boolean); if (pr.length) C.praise = pr;
-  if ($('#cCss').value.trim()) C.css = $('#cCss').value;
-  const bad = $('#cBad').value.split('\n').map(x => x.trim()).filter(Boolean); if (bad.length) C.bad = bad;
-  C.diff = [...document.querySelectorAll('.dfr')].map(r => { const I = [...r.querySelectorAll('input')].map(x => x.value); const o = { from: +I[0] || 0, to: +I[1] || +I[0] || 0 }; [['jars', 2], ['ropes', 3], ['hidden', 4], ['locks', 5]].forEach(([k, i]) => { if (I[i] !== '') o[k] = +I[i]; }); return o; }).filter(o => o.from > 0);
-  C.txt = [...document.querySelectorAll('.txr')].map(r => [...r.querySelectorAll('input')].map(x => x.value)).filter(x => x[0]);
-  const codes = {}; document.querySelectorAll('.cdr').forEach(r => { const I = r.querySelectorAll('input'); const k = I[0].value.trim().toUpperCase(); if (k) codes[k] = { c: +I[1].value || 0, u: +I[2].value || 0, h: +I[3].value || 0, to: I[4].value || '' }; }); C.codes = codes;
-  // message / gift ids change whenever their content changes, so players see the new one once
-  const sig = o => o ? JSON.stringify(Object.keys(o).filter(k => k !== 'id').sort().map(k => [k, o[k]])) : '';
-  if (C.msg) C.msg.id = sig(C.msg) === sig(CFG.msg) && CFG.msg.id ? CFG.msg.id : 'm' + Date.now();
-  if (C.gift) C.gift.id = sig(C.gift) === sig(CFG.gift) && CFG.gift.id ? CFG.gift.id : 'g' + Date.now();
-  const abB = {}; if (num($('#abAd').value) !== undefined) abB.adEvery = +$('#abAd').value; if (num($('#abG10').value) !== undefined) abB.gift10 = Object.assign({ c: 400, u: 1, h: 1 }, C.gift10 || {}, { c: +$('#abG10').value });
-  document.querySelectorAll('.abr').forEach(r => { const k = r.querySelector('select').value, v = r.querySelector('input').value.trim(); if (!v) return;
-    if (k === 'praise') abB.praise = v.split(/[،,]/).map(x => x.trim()).filter(Boolean);
-    else if (k === 'cost') { const o = {}; v.split(',').forEach(x => { const [a, b] = x.split('='); if (a && b) o[a.trim()] = +b; }); abB.cost = o; }
-    else if (k === 'days') { const DEFD = [{ c: 100 }, { c: 150 }, { c: 200, h: 1 }, { c: 250 }, { c: 300, u: 1 }, { c: 400 }, { c: 600, h: 2, u: 2 }]; const n = v.split(/[،,]/).map(x => +x); abB.days = DEFD.map((d, i) => n[i] ? Object.assign({}, d, { c: n[i] }) : d); }
-    else abB[k] = +v; });
-  C.ab = { on: $('#abOn').checked, b: abB };
-  const pz = [...document.querySelectorAll('.cz')].map(i => +i.value || 0); if (pz.some(Boolean)) C.prize = pz.map((v, i) => v || [3000, 2000, 1000][i]);
-  if (C.champEvent) { const ep = [...document.querySelectorAll('.ce')].map(i => +i.value || 0); if (ep.some(Boolean)) C.champEvent.prizes = ep.map((v, i) => v || [3000, 2000, 1000][i]); }
-  const cost = {}; document.querySelectorAll('.cc2').forEach(i => { if (i.value !== '') cost[i.dataset.k] = +i.value; }); if (Object.keys(cost).length) C.cost = cost;
-  C.scenesExtra = [...document.querySelectorAll('.scr')].map(r => { const I = r.querySelectorAll('input'); return { n: I[0].value.trim(), c: I[1].value.trim(), img: I[2].value.trim() }; }).filter(x => x.img);
-  C.sched = (CFG.sched || []).filter(x => !x.to || Date.parse(x.to) > Date.now());
-  return C;
-}
-async function saveCfg(C, by) {
-  const t = Date.now(); await setDoc(doc(db, 'cfg', 'main'), { json: JSON.stringify(C), t });
-  try { await setDoc(doc(db, 'cfgHist', String(t)), { json: JSON.stringify(C), prev: JSON.stringify(CFG), t, by: by || (auth.currentUser || {}).email || '' }); } catch (e) { }
-  CFG = C; loadHist(); drawSched();
-}
-$('#cfgSave').onclick = async () => {
-  try { await saveCfg(buildCfg()); $('#cfgMsg').textContent = 'انحفظ ✅ ' + new Date().toLocaleTimeString('ar-KW'); } catch (e) { $('#cfgMsg').textContent = 'ما انحفظ: ' + (e.code || e.message); }
-};
-const SCHN = () => ({ adEvery: 'الإعلانات', adFrom: 'بداية الإعلانات', flags: 'تشغيل/إطفاء', msg: 'الرسالة', upd: 'نافذة التحديث', gift: 'الهدية', event: 'الفعالية', codes: 'الأكواد', packs: 'الباقات', starter: 'باقة البداية', gift10: 'هدية الـ10', days: 'هدايا الأيام', praise: 'المديح', txt: 'الكلام', css: 'الألوان', ab: 'التجربة', diff: 'الصعوبة', rateAt: 'التقييم', remind: 'التذكير', bad: 'الكلمات الممنوعة', offer: 'العرض', prize: 'الجوائز', champEvent: 'بطولة خاصة', cost: 'الأسعار', lvlCoinsMult: 'كوينز المرحلة', scenesExtra: 'المعالم', maint: 'الصيانة', inviteTxt: 'كلام الدعوة' });
-function drawSched() {
-  const L = CFG.sched || []; const now = Date.now(); const N = SCHN();
-  const f = t => t ? new Date(t).toLocaleString('ar-KW', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'بدون نهاية';
-  $('#schedBox').innerHTML = L.length ? L.map((x, i) => { const st = now < Date.parse(x.from) ? ['قادم', 'var(--bl)'] : (!x.to || now < Date.parse(x.to)) ? ['شغّال الحين', 'var(--gr)'] : ['خلص', 'var(--mut)']; return `<div class="row"><span><b style="color:${st[1]}">${st[0]}</b> · ${esc(Object.keys(x.p || {}).map(k => N[k] || k).join('، '))}<br><small style="color:var(--mut)">${f(x.from)} ← ${f(x.to)}</small></span><button class="rf" data-sdel="${i}">✕</button></div>`; }).join('') : '<div class="mut">ما في تغييرات مجدولة</div>';
-}
-$('#schedBox').onclick = async e => { const b = e.target.closest('[data-sdel]'); if (!b) return; if (!confirm('تلغي هالتغيير المجدول؟')) return; const C = Object.assign({}, CFG, { sched: (CFG.sched || []).filter((_, i) => i !== +b.dataset.sdel) }); try { await saveCfg(C, 'إلغاء جدولة'); } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); } };
-$('#schedBtn').onclick = async () => {
-  const fr = $('#scFrom').value, to = $('#scTo').value;
-  if (!fr) { alert('اختار وقت البداية'); return; }
-  if (to && Date.parse(to) <= Date.parse(fr)) { alert('وقت النهاية لازم يكون بعد البداية'); return; }
-  const N = buildCfg(); const patch = {}; Object.keys(N).forEach(k => { if (k !== 'sched' && JSON.stringify(N[k]) !== JSON.stringify(CFG[k])) patch[k] = N[k]; });
-  if (!Object.keys(patch).length) { alert('ما غيرت شي فوق. عدّل اللي تبيه أول، بعدين اضغط «جدولها».'); return; }
-  const C = Object.assign({}, CFG, { sched: (CFG.sched || []).concat([{ id: 's' + Date.now(), from: new Date(fr).toISOString(), to: to ? new Date(to).toISOString() : '', p: patch }]) });
-  try { await saveCfg(C, 'جدولة'); await loadCfg(); $('#scFrom').value = ''; $('#scTo').value = ''; $('#cfgMsg').textContent = 'انجدول ✅ — الإعدادات الحالية ما تغيرت'; } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); }
-};
-// ---------- helpers (owner adds Gmail accounts that can view or edit) ----------
-function drawAdm() {
-  if (ROLE !== 'owner') return;
-  const L = [...(ADM.edit || []).map(e => [e, 'edit']), ...(ADM.view || []).map(e => [e, 'view'])];
-  $('#admBox').innerHTML = L.length ? L.map(([e, r]) => `<div class="row"><span style="direction:ltr">${esc(e)}</span><span class="v">${r === 'edit' ? 'يشوف ويعدّل' : 'يشوف بس'} <button class="rf" data-adel="${esc(e)}">✕</button></span></div>`).join('') : '<div class="mut">ما في مساعدين</div>';
-}
-async function saveAdm(A) { await setDoc(doc(db, 'adm', 'list'), { edit: A.edit || [], view: A.view || [], t: Date.now() }); ADM = A; drawAdm(); }
-$('#admAdd').onclick = async () => {
-  const e = $('#admEm').value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(e)) { alert('اكتب إيميل صحيح'); return; }
-  const r = $('#admRole').value; const A = { edit: (ADM.edit || []).filter(x => x !== e), view: (ADM.view || []).filter(x => x !== e) }; A[r].push(e);
-  try { await saveAdm(A); $('#admEm').value = ''; alert('انضاف ✅ — يدخل نفس الرابط بحسابه'); } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); }
-};
-$('#admBox').onclick = async e => { const b = e.target.closest('[data-adel]'); if (!b) return; if (!confirm('تشيل هالمساعد؟')) return; const x = b.dataset.adel; try { await saveAdm({ edit: (ADM.edit || []).filter(y => y !== x), view: (ADM.view || []).filter(y => y !== x) }); } catch (er) { alert('ما انحفظ: ' + (er.code || er.message)); } };
-
-// ---------- settings history ----------
-function diffCfg(a, b) { a = JSON.parse(a || '{}'); b = JSON.parse(b || '{}'); const NM = { adEvery: 'الإعلانات', adFrom: 'بداية الإعلانات', flags: 'تشغيل/إطفاء', msg: 'الرسالة', upd: 'نافذة التحديث', gift: 'الهدية', event: 'الفعالية', codes: 'الأكواد', packs: 'الباقات', starter: 'باقة البداية', gift10: 'هدية الـ10', days: 'هدايا الأيام', praise: 'المديح', txt: 'الكلام', css: 'الألوان', ab: 'التجربة', diff: 'الصعوبة', rateAt: 'التقييم', remind: 'التذكير', bad: 'الكلمات الممنوعة', offer: 'العرض', prize: 'الجوائز', champEvent: 'بطولة خاصة', cost: 'الأسعار', lvlCoinsMult: 'كوينز المرحلة', scenesExtra: 'المعالم', maint: 'الصيانة', inviteTxt: 'كلام الدعوة' };
-  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => NM[k] || k).join('، ') || 'بدون تغيير'; }
-let HIST = [];
-async function loadHist() {
-  const s = await getDocs(collection(db, 'cfgHist')); HIST = s.docs.map(d => d.data()).sort((a, b) => b.t - a.t).slice(0, 30);
-  $('#histBox').innerHTML = HIST.length ? HIST.map((h, i) => `<div class="row"><span><b>${dt(h.t)}</b><br><small style="color:var(--mut)">${esc(diffCfg(h.json, h.prev))}</small></span><button class="rf" data-back="${i}" style="font-size:12px">رجّع قبل هذا</button></div>`).join('') : '<div class="mut">ما في تغييرات للحين</div>';
-  $('#histBox').onclick = async e => { const b = e.target.closest('[data-back]'); if (!b) return; const h = HIST[+b.dataset.back]; if (!confirm('ترجّع الإعدادات مثل ما كانت قبل هالتغيير؟')) return;
-    try { const t = Date.now(); await setDoc(doc(db, 'cfg', 'main'), { json: h.prev || '{}', t }); await setDoc(doc(db, 'cfgHist', String(t)), { json: h.prev || '{}', prev: JSON.stringify(CFG), t, by: 'رجوع' }); await loadCfg(); await loadHist(); alert('رجعت ✅'); } catch (er) { alert('ما رجعت: ' + (er.code || er.message)); } };
-}
-
-// ---------- levels ----------
-async function loadLevels(P) {
-  const now = Date.now(); const LV = {};
-  try { (await getDocs(collection(db, 'lv'))).docs.forEach(d => LV[+d.id] = d.data()); } catch (e) { }
-  const stuckAt = {}; P.forEach(p => { if (p.last && now - p.last > STUCK) stuckAt[p.lvl || 1] = (stuckAt[p.lvl || 1] || 0) + 1; });
-  const top = Object.entries(stuckAt).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = Math.max(1, ...top.map(x => x[1]));
-  $('#stuckBox').innerHTML = top.length ? top.map(([l, n]) => `<div class="row"><span style="width:90px">مرحلة ${l}</span><span class="bar"><i style="width:${n / mx * 100}%"></i></span><span class="v">${fmt(n)}</span></div>`).join('') : '<div class="mut">ما في لاعبين وقفوا للحين</div>';
+// ---------- where players get stuck, and why ----------
+function drawStuck(LV) {
+  const now = Date.now(), left = {};
+  P.forEach(p => { if (p.last && now - p.last > AWAY) { const l = p.lvl || 1; left[l] = (left[l] || 0) + 1; } });
   const maxL = Math.max(0, ...Object.keys(LV).map(Number), ...P.map(p => p.lvl || 0));
-  let rows = '';
+  const out = [];
   for (let l = 1; l <= maxL; l++) {
-    const x = LV[l] || {}; const st = x.start || 0, w = x.wins || 0, r = x.rst || 0, k = x.stuck || 0;
+    const x = LV[l] || {}; const st = x.start || 0, w = x.wins || 0, r = x.rst || 0, k = x.stuck || 0, gone = left[l] || 0;
     const wr = st ? w / st : 1, avg = w ? Math.round((x.secs || 0) / w) : 0;
-    const bad = st >= 5 && (wr < 0.5 || r > w), warn = !bad && st >= 5 && (wr < 0.7 || k > w / 2);
-    rows += `<tr class="${bad ? 'bad' : warn ? 'warn' : ''}"><td>${l}</td><td>${fmt(st)}</td><td>${fmt(w)}${st ? ` <small style="color:var(--mut)">${Math.round(wr * 100)}%</small>` : ''}</td><td>${fmt(r)}</td><td>${fmt(k)}</td><td>${avg ? `${Math.floor(avg / 60)}:${String(avg % 60).padStart(2, '0')}` : '–'}</td><td>${stuckAt[l] ? `<b style="color:#ff9d9d">${stuckAt[l]}</b>` : '–'}</td><td>${(CFG.diff || []).some(d => l >= d.from && l <= (d.to || d.from)) ? '<span style="color:var(--gr)">✓ مسهّلة</span>' : `<button class="rf" data-ease="${l}" style="font-size:11px;padding:3px 6px">سهّلها</button>`}</td></tr>`;
+    const why = []; let score = 0;
+    if (gone >= 2) { why.push(`${fmt(gone)} لاعب وقفوا عندها وما رجعوا للعبة من ٣ أيام وأكثر`); score += gone * 3; }
+    if (st >= 5 && wr < 0.6) { why.push(`بس ${Math.round(wr * 100)}٪ من اللي بدوها فازوا فيها — صعبة عليهم`); score += (1 - wr) * 10; }
+    if (w >= 3 && r > w) { why.push(`يعيدونها من البداية وايد (${fmt(r)} مرة إعادة مقابل ${fmt(w)} فوز)`); score += r / w * 3; }
+    if (w >= 3 && k > w / 2) { why.push(`تنسد عليهم الخيوط وما يبقى لهم حركة (${fmt(k)} مرة)`); score += k / w * 3; }
+    if (avg > 240) { why.push(`تاخذ وقت طويل: ${Math.floor(avg / 60)} دقايق بالمتوسط عشان يخلصونها`); score += 1; }
+    if (!why.length) continue;
+    const i = lvInfo(l);
+    out.push({ l, why: why.concat(lvNew(l)), score, txt: `بدوها ${fmt(st)} · فازوا ${fmt(w)} · أعادوها ${fmt(r)} · انسدت ${fmt(k)}`, inf: `${i.jars} برطمان · ${i.colors} ألوان${i.hidden ? ` · ${i.hidden}٪ مخفي` : ''}${i.locks ? ` · ${i.locks} قفل` : ''}`, bad: score >= 6 });
   }
-  $('#lvBody').onclick = async e => { const b = e.target.closest('[data-ease]'); if (!b) return; const l = +b.dataset.ease;
-    if (!confirm(`تسهّل مرحلة ${l}؟ (جرة أقل ونص الحلاو المخفية) — توصل للاعبين بدون تحديث`)) return;
-    const C = Object.assign({}, CFG); C.diff = (C.diff || []).concat([{ from: l, to: l, jars: -1, hidden: 0.5 }]);
-    try { await setDoc(doc(db, 'cfg', 'main'), { json: JSON.stringify(C), t: Date.now() }); CFG = C; b.outerHTML = '<span style="color:var(--gr)">✓ مسهّلة</span>'; $('#diffBox').insertAdjacentHTML('beforeend', rowDiff({ from: l, to: l, jars: -1, hidden: 0.5 })); } catch (err) { alert('ما انحفظ: ' + (err.code || err.message)); } };
-  $('#lvBody').innerHTML = rows || '<tr><td colspan="7" class="mut">ما في أرقام للحين — تبدأ بعد التحديث الجاي للعبة</td></tr>';
+  out.sort((a, b) => b.score - a.score);
+  $('#stuckBox').innerHTML = out.length ? out.slice(0, 25).map(o => `<div class="lv">
+    <div class="lvh"><b>مرحلة ${o.l}</b><span class="tag ${o.bad ? 'red' : 'yl'}">${o.bad ? 'مشكلة كبيرة' : 'انتبه لها'}</span></div>
+    <ul class="why">${o.why.map(t => `<li>${t}</li>`).join('')}</ul>
+    <div class="nums">${o.txt} — ${o.inf}</div>
+  </div>`).join('') : '<div class="mut">ما في مرحلة فيها مشكلة للحين 👍</div>';
 }
 
-let RACE = null;
-async function loadChamp() {
-  const now = Date.now(), per = Math.floor((now - EPOCH) / ROUND), end = EPOCH + (per + 1) * ROUND;
-  let meta = {};
-  try { const m = await getDoc(doc(db, 'race', String(per))); meta = m.exists() ? m.data() : {}; } catch (e) { }
-  const cur = meta.cur || 0;
-  const groups = await Promise.all([...Array(cur)].map((_, i) => getDocs(collection(db, 'race', String(per), 'g', String(i + 1), 'm')).then(s => s.docs.map(d => ({ u: d.id, ...d.data() })).sort((a, b) => (b.p || 0) - (a.p || 0))).catch(() => [])));
-  let pc = 0; try { pc = (await getCountFromServer(collection(db, 'players'))).data().count; } catch (e) { }
-  RACE = { per, groups };
-  const h = Math.max(0, Math.round((end - now) / 36e5));
-  $('#champHead').innerHTML = [
-    ['الجولة رقم', per + 1], ['باقي على نهايتها', `${h} ساعة`], ['المجموعات', cur],
-    ['المشاركين بالجولة', groups.reduce((s, g) => s + g.length, 0)], ['كل اللي دخلوا البطولة', pc],
-  ].map(([n, v]) => `<div class="row"><span>${n}</span><span class="v">${typeof v === 'number' ? fmt(v) : v}</span></div>`).join('');
-  $('#grpSeg').innerHTML = groups.map((_, i) => `<button data-g="${i}" class="${i === 0 ? 'on' : ''}">مجموعة ${i + 1}</button>`).join('');
-  $('#grpSeg').querySelectorAll('button').forEach(b => b.onclick = () => { $('#grpSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); showGrp(+b.dataset.g); });
-  showGrp(0);
-}
-function showGrp(i) {
-  const g = RACE && RACE.groups[i];
-  $('#grpBox').innerHTML = g && g.length ? g.map((m, k) => `<div class="pl"><span class="rank">${k < 3 ? ['🥇', '🥈', '🥉'][k] : k + 1}</span>${m.img ? `<img src="${esc(m.img)}" alt="">` : '<span class="av"></span>'}<span class="n">${esc(m.n)}<small>${m.ts ? ago(m.ts) : ''}</small></span><span class="p">${fmt(m.p)}</span><span style="display:flex;flex-direction:column;gap:3px"><button class="rf" style="font-size:11px;padding:2px 6px" data-cm="ren" data-u="${esc(m.u)}">اسم</button><button class="rf" style="font-size:11px;padding:2px 6px" data-cm="pic" data-u="${esc(m.u)}">صورة</button><button class="rf" style="font-size:11px;padding:2px 6px;color:#ff9d9d" data-cm="del" data-u="${esc(m.u)}">شيل</button></span></div>`).join('') : '<div class="mut">ما في أحد بالبطولة هالجولة للحين</div>';
-  $('#grpBox').onclick = async e => { const b = e.target.closest('[data-cm]'); if (!b) return; const ref = doc(db, 'race', String(RACE.per), 'g', String(i + 1), 'm', b.dataset.u);
-    try { if (b.dataset.cm === 'ren') { const n = prompt('الاسم الجديد (١٦ حرف بالكثير)', 'لاعب'); if (!n) return; await setDoc(ref, { n: n.slice(0, 16) }, { merge: true }); }
-      else if (b.dataset.cm === 'pic') { if (!confirm('تمسح صورته؟')) return; await setDoc(ref, { img: '' }, { merge: true }); }
-      else { if (!confirm('تشيله من البطولة؟')) return; await deleteDoc(ref); }
-      await loadChamp(); showGrp(i); } catch (er) { alert('ما تم: ' + (er.code || er.message)); } };
-}
-
-async function loadReports() {
-  const s = await getDocs(collection(db, 'reports'));
-  const R = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 100);
-  if (!R.length) { $('#repBox').innerHTML = '<div class="mut">ما في بلاغات 👍</div>'; return; }
-  // look up the reported player's current name
-  const names = {};
-  await Promise.all([...new Set(R.map(r => `${r.per}/${r.g}/${r.who}`))].map(async k => {
-    const [per, g, who] = k.split('/');
-    try { const d = await getDoc(doc(db, 'race', per, 'g', g, 'm', who)); names[k] = d.exists() ? d.data() : null; } catch (e) { names[k] = null; }
-  }));
-  $('#repBox').innerHTML = R.map(r => { const m = names[`${r.per}/${r.g}/${r.who}`]; return `<div class="pl" data-id="${r.id}">${m && m.img ? `<img src="${esc(m.img)}">` : '<span class="av"></span>'}<span class="n">${m ? esc(m.n) : '(محذوف)'}<small>جولة ${(+r.per) + 1} · مجموعة ${r.g} · ${ago(r.ts)}</small></span>${m ? `<button class="btn red" data-del="${r.per}/${r.g}/${r.who}">احذفه</button>` : ''}<button class="rf" data-ok="${r.id}">✓</button></div>`; }).join('');
-  $('#repBox').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-    if (!confirm('تحذف هذا اللاعب من مجموعة البطولة؟')) return;
-    const [per, g, who] = b.dataset.del.split('/');
-    try { await deleteDoc(doc(db, 'race', per, 'g', g, 'm', who)); b.remove(); } catch (e) { alert('ما انحذف: ' + (e.code || e.message)); }
-  });
-  $('#repBox').querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => {
-    try { await deleteDoc(doc(db, 'reports', b.dataset.ok)); b.closest('.pl').remove(); } catch (e) { alert('ما انحذف: ' + (e.code || e.message)); }
-  });
-}
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
