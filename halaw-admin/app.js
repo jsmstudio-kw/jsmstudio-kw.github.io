@@ -138,16 +138,20 @@ function nums(m) {
 
 // 💰 sales: the game counts every purchase per day and product
 function salesCard() {
-  const c = cardH('💰 آخر المبيعات', 'المسجلين واللي بدون تسجيل مع بعض');
+  const c = cardH('💰 آخر المبيعات', 'المسجلين واللي بدون تسجيل مع بعض · قبل ما تاخذ أبل وقوقل نسبتهم');
   const T = DAYS[0], cnt = (d) => (DD[d] && DD[d].buys) || 0;
   const mon = MON.reduce((s, d) => s + cnt(d), 0);
   const two = el('div', 'two'); two.style.marginBottom = '8px';
   for (const [v, t] of [[cnt(T), 'اليوم'], [mon, 'هالشهر']]) { const d = el('div'); const b = el('b', null, String(v)); b.style.color = 'var(--gold2)'; d.append(b, el('span', null, t)); two.append(d); }
   c.append(two);
-  const list = []; [...new Set([...DAYS, ...MON])].sort().reverse().forEach((d) => { const v = DD[d]; if (!v) return; Object.keys(v).filter((k) => k.startsWith('buy_')).forEach((k) => { for (let i = 0; i < v[k]; i++) list.push({ d, p: k.slice(4) }); }); });
+  // from version 1.1.6 each purchase comes with its price and time (field «sl»); older ones only as a count per product
+  const list = []; [...new Set([...DAYS, ...MON])].sort().reverse().forEach((d) => { const v = DD[d]; if (!v) return; const sl = (v.sl || []).slice().sort((x, y) => y.t - x.t); sl.forEach((x) => list.push({ d, p: x.p, t: x.t, price: x.price, cur: x.cur, plat: x.plat, s: x.s }));
+    Object.keys(v).filter((k) => k.startsWith('buy_')).forEach((k) => { const p = k.slice(4), have = sl.filter((x) => x.p === p).length; for (let i = have; i < v[k]; i++) list.push({ d, p }); }); });
+  const sumP = (ds) => { const t = {}; list.filter((x) => ds.includes(x.d) && x.price).forEach((x) => { t[x.cur] = (t[x.cur] || 0) + x.price; }); return Object.entries(t).map(([k, v]) => (Math.round(v * 100) / 100) + ' ' + k).join(' + '); };
+  { const sp = two.querySelectorAll('span'); const a1 = sumP([T]), a2 = sumP(MON); if (a1) sp[0].textContent = 'اليوم · ' + a1; if (a2) sp[1].textContent = 'هالشهر · ' + a2; }
   if (!list.length) { c.append(el('div', 'muted', 'ما فيه مبيعات للحين')); return c; }
   let n = 3; const box = el('div'); c.append(box);
-  const draw = () => { box.replaceChildren(); list.slice(0, n).forEach((x) => { const r = el('div', 'sale'); const l = el('div', null, PNAME[x.p] || x.p); l.append(el('small', null, x.d === T ? 'اليوم' : new Date(x.d + 'T12:00:00Z').toLocaleDateString('ar-KW-u-nu-latn', { day: 'numeric', month: 'short' }))); r.append(l); box.append(r); });
+  const draw = () => { box.replaceChildren(); list.slice(0, n).forEach((x) => { const r = el('div', 'sale'); const l = el('div', null, (PNAME[x.p] || x.p) + (x.plat ? (x.plat === 'ios' ? ' 🍎' : ' 🤖') : '')); l.append(el('small', null, (x.s == null ? '' : x.s ? '👤 مسجّل · ' : '👻 بدون تسجيل · ') + (x.t ? ago(x.t) : x.d === T ? 'اليوم' : new Date(x.d + 'T12:00:00Z').toLocaleDateString('ar-KW-u-nu-latn', { day: 'numeric', month: 'short' })))); r.append(l); if (x.price) r.append(el('b', null, (Math.round(x.price * 100) / 100) + ' ' + x.cur)); box.append(r); });
     if (list.length > n) { const mo = el('button', 'more', 'شوف كل المبيعات ‹'); mo.onclick = () => { n = 200; draw(); }; box.append(mo); } };
   draw(); return c;
 }
@@ -323,7 +327,7 @@ function demo() {
   P.forEach((p) => { if (p.img) p.img = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#FF8A1F"/><text x="20" y="27" font-size="20" text-anchor="middle">😎</text></svg>'); });
   DU = {}; DT = {}; DN = {}; DW = {}; DD = {};
   DAYS.forEach((d, i) => { DU[d] = {}; DT[d] = {}; DN[d] = {}; DW[d] = {}; P.forEach((p) => { if (Math.random() < (i === 0 ? .35 : .25)) { DU[d][p.id] = p.lvl; DT[d][p.id] = R(30, 3600); DN[d][p.id] = R(1, 6); DW[d][p.id] = R(0, 14); } });
-    const h = {}; for (let k = 0; k < 24; k++) h['h' + k] = Math.round(R(1, 8) * (k >= 19 && k <= 23 ? 3 : 1)); DD[d] = Object.assign({ sess: R(60, 140), play: R(20000, 60000), buys: i % 4 === 0 ? 1 : 0 }, h, i % 4 === 0 ? { ['buy_' + ['vip', 'coins2', 'starter'][i % 3]]: 1 } : {}); });
+    const h = {}; for (let k = 0; k < 24; k++) h['h' + k] = Math.round(R(1, 8) * (k >= 19 && k <= 23 ? 3 : 1)); DD[d] = Object.assign({ sess: R(60, 140), play: R(20000, 60000), buys: i % 4 === 0 ? 1 : 0 }, h, i % 4 === 0 ? { ['buy_' + ['vip', 'coins2', 'starter'][i % 3]]: 1, sl: [{ p: ['vip', 'coins2', 'starter'][i % 3], price: [1.5, 0.99, 2.5][i % 3], cur: 'KWD', t: now - i * 864e5 - 3600e3, plat: 'ios', s: i % 2 === 0 }] } : {}); });
   LV = { 19: { start: 40, wins: 20, rst: 30, stuck: 8, secs: 4000 }, 26: { start: 30, wins: 14, rst: 20, stuck: 3, secs: 5000 } };
   MSGS = [{ id: 'm1', by: P[2].id, n: 'نوره', text: 'اللعبة حلوة بس المرحلة 26 صعبة وايد', lvl: 26, plat: 'ios', t: now - 3600e3 }, { id: 'm2', by: P[60].id, n: '', text: 'ابي اكثر كوينز', lvl: 12, plat: 'android', t: now - 86400e3 }];
   REPS = [{ id: 'r1', who: P[5].id, by: 'x1', ts: now - 7200e3 }, { id: 'r2', who: P[5].id, by: 'x2', ts: now - 5200e3 }];
