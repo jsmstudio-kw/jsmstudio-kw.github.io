@@ -197,6 +197,46 @@
   .gal div{text-align:center;font-size:11px;font-weight:500;color:var(--muted)}
   .gal img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:5px;background:var(--card2);box-shadow:0 0 0 1px var(--line)}
 
+
+  /* v4 numbers */
+  .seg2{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+  .seg2 button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:11px 6px;border-radius:10px}
+  .seg2 button.on{background:var(--acc);color:#1A0F04}
+  .seg2 button small{display:block;font-weight:600;font-size:11.5px;opacity:.8}
+  .kps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .kp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .kp::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c)}
+  .kp .l{font-size:13px;color:var(--muted);font-weight:600}
+  .kp .v{font-size:30px;font-weight:700;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kp .s{font-size:12px;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .why{color:var(--muted);font-size:12.5px;margin:-8px 0 14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .two b{display:block;font-size:26px;color:var(--green);font-variant-numeric:tabular-nums}
+  .two span{font-size:12px;color:var(--muted)}
+  .verdict{margin-top:10px;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600}
+  .verdict.g{background:rgba(52,211,153,.1);color:var(--green)}
+  .verdict.y{background:rgba(251,191,36,.1);color:#FBBF24}
+  .verdict.r{background:rgba(248,113,113,.1);color:var(--red)}
+  .note{background:var(--card2);color:var(--muted);border-radius:10px;padding:9px 11px;font-size:12.5px;margin-bottom:12px}
+  .card .note{margin:10px 0 0}
+  .pl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .pl .w{flex:1;min-width:0}
+  .pl .w b{display:block;font-size:14px;direction:ltr;text-align:right}
+  .pl .w small{color:var(--muted);font-size:12px}
+  .pl .lv{text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-width:58px}
+  .pl .lv b{display:block;font-size:15px}
+  .pl .lv small{font-size:10.5px;color:var(--muted)}
+  .sale{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .sale small{color:var(--muted);display:block;font-size:11.5px}
+  .sale > b{color:var(--gold2);white-space:nowrap}
+  button.more{display:block;width:100%;background:transparent;border:0;margin-top:8px;color:var(--acc);font-weight:600;font-size:13px;padding:6px}
+  .fold{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .fold .why{margin:2px 0 0}
+  .fold .chev{color:var(--muted);font-size:20px}
+  .hrow .k{width:86px;direction:rtl}
+  @media (min-width:760px){.kps{grid-template-columns:repeat(4,1fr)}}
+
   /* desktop */
   @media (min-width:760px){
     .tiles{grid-template-columns:repeat(3,1fr)}
@@ -291,82 +331,193 @@ function render() {
   ({ nums, players: playersTab, chat: chatTab, reports: reportsTab, photos: photosTab, game: gameTab }[tab] || nums)(m);
 }
 
-// 📊 numbers
+// 📊 numbers — v4: 👤 signed-in and 👻 no sign-in shown apart
+let seg = localStorage.getItem('seg') || 'anon';
+let dailyData = null, dailyBusy = false;
+const kwDay = (d) => new Date(d.getTime() + 3 * 36e5).toISOString().slice(0, 10);
+const mmss = (s) => s >= 3600 ? Math.floor(s / 3600) + ' س ' + Math.round((s % 3600) / 60) + ' د' : s >= 60 ? Math.round(s / 60) + ' د' : Math.round(s) + ' ث';
+function loadDaily() {
+  if (dailyData || dailyBusy || !act) return; dailyBusy = true;
+  act.admin({ op: 'daily' }).then((r) => { dailyData = (r && r.players) || []; dailyBusy = false; if (tab === 'nums') render(); }).catch(() => { dailyBusy = false; dailyData = []; });
+}
+function kpi(c, ic, l, v, s) {
+  const t = el('div', 'kp'); t.style.setProperty('--c', c);
+  const vv = el('div', 'v', String(v)); if (String(v).length > 6) vv.style.fontSize = '22px';
+  t.append(el('div', 'l', ic + ' ' + l), vv); if (s) t.append(el('div', 's', s)); return t;
+}
+function cardH(title, why) { const c = el('div', 'card'); c.append(el('h3', null, title)); if (why) c.append(el('div', 'why', why)); return c; }
+function reachRows(c, rows) {
+  const mx = Math.max(1, ...rows.map((r) => r[1]));
+  rows.forEach(([k, v]) => { const r = el('div', 'hrow'); const t = el('div', 't'); const f = el('i'); f.style.width = (v ? Math.max(2, v / mx * 100) : 0) + '%'; t.append(f); r.append(el('div', 'k', k), t, el('div', 'v', String(v))); c.append(r); });
+}
+const bLabel = (a, b) => (b > 2100 ? 'فوق ' + (a - 1) : '\u2066' + (a || 1) + ' – ' + b + '\u2069');
+
 function nums(m) {
   const list = data.players2;
   const today = day(new Date());
   const isToday = (p) => p.updated && day(p.updated) === today;
   const week = Date.now() - 7 * 864e5;
-  const top = list.reduce((a, p) => (!a || p.best > a.best ? p : a), null);
-  const lastP = list.reduce((a, p) => (p.updated && (!a || p.updated > a.updated) ? p : a), null);
+  if (!adm) loadAdm();
+  loadDaily();
+  const P = adm?.pings && !adm.pings.err ? adm.pings : null;
 
-  const hero = el('div', 'hero');
-  const dl = adm?.dl || {}, hasI = dl.ios != null, hasA = dl.android != null;
-  const ios = Number(hasI ? dl.ios : stats?.ios || 0), and = Number(hasA ? dl.android : stats?.android || 0), tot = ios + and;
-  hero.append(el('div', 'l', '📲 حمّلوا اللعبة'), el('div', 'v', stats || hasI || hasA ? tot.toLocaleString('en') : '—'));
-  const sp = el('div', 'split'); const i1 = el('div', 'i'), a1 = el('div', 'a');
-  i1.style.width = (tot ? ios / tot * 100 : 0) + '%'; a1.style.width = (tot ? and / tot * 100 : 0) + '%';
-  sp.append(i1, a1); hero.append(sp);
-  const lg = el('div', 'legend');
-  const li = el('span'); li.append(Object.assign(el('b'), { style: 'background:var(--blue)' }), document.createTextNode('آيفون ' + ios));
-  const la = el('span'); la.append(Object.assign(el('b'), { style: 'background:var(--green)' }), document.createTextNode('أندرويد ' + and));
-  lg.append(li, la);
-  const dd = (x) => { const m = String(x || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + '/' + +m[2] : ''; };
-  if (hasI || hasA) lg.append(el('span', 'asof', '🍎 لين ' + (hasI ? dd(dl.iAsOf) : (stats?.asOf || '—')) + ' · 🤖 لين ' + (hasA ? dd(dl.aAsOf) : (stats?.asOf || '—'))));
-  else if (stats?.asOf) lg.append(el('span', 'asof', 'لين ' + stats.asOf));
-  hero.append(lg);
-  if (hasA && dl.aAct) hero.append(el('div', 'asof', '🤖 منزلة الحين على ' + dl.aAct + ' جهاز أندرويد'));
-  if ((dl.aErr && !hasA) || (dl.iErr && !hasI)) hero.append(el('div', 'asof', '⏳ الأرقام تتحدث بروحها كل يوم' + (dl.aErr && !hasA ? ' — قوقل للحين ما سمح' : '') + (dl.iErr ? ' — أبل للحين ما سمح' : '')));
+  // the big switch
+  const sg = el('div', 'seg2');
+  for (const [k, t, n] of [['reg', '👤 المسجلين', list.length], ['anon', '👻 بدون تسجيل', P ? (P.anon || 0) : '…']]) {
+    const b = el('button', seg === k ? 'on' : '', t); b.append(el('small', null, n + ' لاعب'));
+    b.onclick = () => { seg = k; localStorage.setItem('seg', k); render(); };
+    sg.append(b);
+  }
+  m.append(sg);
+  const tiles = el('div', 'kps');
 
-  const tiles = el('div', 'tiles');
-  const tile = (c, ic, l, v, s) => { const t = el('div', 'tile'); t.style.setProperty('--c', c); const vv = el('div', 'v', String(v)); if (String(v).length > 6) vv.style.fontSize = '19px'; t.append(el('div', 'ic', ic), vv, el('div', 'l', l)); if (s) t.append(el('div', 's', s)); return t; };
-  const nEm = Object.keys(emails).length;
-  const paid = list.filter((p) => p.av && p.av !== 'cat').length;
-  tiles.append(
-    tile('var(--blue)', '👤', 'سجّلوا دخول', list.length, nEm ? nEm + ' إيميل محفوظ' : ''),
-    tile('var(--green)', '🔥', 'لعبوا اليوم', list.filter(isToday).length, list.filter((p) => p.updated && p.updated.getTime() > week).length + ' هالأسبوع'),
-    tile('var(--gold)', '🏆', 'أعلى مرحلة', top ? top.best : '—', top ? top.name : ''),
-    tile('var(--violet)', '⏱️', 'آخر واحد لعب', lastP ? lastP.name : '—', lastP ? ago(lastP.updated) : ''),
-    tile('var(--pink)', '🖼️', 'حاطين صورة مدفوعة', paid, list.length ? Math.round(paid / list.length * 100) + '% من اللاعبين' : ''),
-    tile('var(--red)', '🚩', 'بلاغات تنطر', pending(), banned.length ? banned.length + ' محظور من الشات' : '')
-  );
-  m.append(allPlayersCard(list, isToday, tot), tiles);
-  m.append(playTimeCard()); m.append(dailyCard()); // 📅 2.3.6 // ⏰ 2.3.2 // 2.1.6: one number only — the downloads hero is hidden
+  if (seg === 'reg') {
+    const top = list.reduce((a, p) => (!a || p.best > a.best ? p : a), null);
+    const nEm = Object.keys(emails).length;
+    const paid = list.filter((p) => p.av && p.av !== 'cat').length;
+    tiles.append(
+      kpi('var(--acc)', '👤', 'كل المسجلين', list.length, nEm ? nEm + ' عندهم إيميل' : ''),
+      kpi('var(--green)', '🟢', 'لعبوا اليوم', list.filter(isToday).length, list.filter((p) => p.updated && p.updated.getTime() > week).length + ' هالأسبوع'),
+      kpi('var(--gold2)', '🏆', 'أعلى مرحلة', top ? top.best : '—', top ? top.name : ''),
+      kpi('var(--violet)', '🖼️', 'حاطين صورة', paid, 'صورة مدفوعة')
+    );
+    m.append(tiles);
 
-  // last 14 days: how many players played (last time) on each day
-  const c1 = el('div', 'card'); const h1 = el('h3', null, '📅 آخر لعب — آخر 14 يوم'); h1.append(el('small', null, 'كل لاعب بآخر يوم لعب فيه')); c1.append(h1);
-  const bars = el('div', 'bars'); const days = [];
-  for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); days.push([day(d), d]); }
-  const cnt = days.map(([k]) => list.filter((p) => p.updated && day(p.updated) === k).length);
-  const mx = Math.max(1, ...cnt);
-  days.forEach(([, d], i) => { const c = el('div', 'c'); const b = el('div', 'b'); b.style.height = (cnt[i] / mx * 100) + '%'; b.append(el('span', null, cnt[i] ? String(cnt[i]) : '')); c.append(b, el('div', 'x', d.getDate() + '/' + (d.getMonth() + 1))); bars.append(c); });
-  c1.append(bars); m.append(c1);
+    // 📈 per day
+    const g = cardH('📈 كم مسجل لعب كل يوم', 'آخر ١٤ يوم · الأخضر = اليوم');
+    if (!adm) g.append(el('div', 'muted', 'قاعد يحمّل…'));
+    else {
+      const map = {}; (adm.stats || []).forEach((x) => { if (x && x.day) map[x.day] = x; });
+      const todayLive = list.filter(isToday).length, now = new Date();
+      const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); days.push(day(d)); }
+      const vals = days.map((d) => (d === today ? Math.max(todayLive, map[d]?.active || 0) : (map[d] ? map[d].active || 0 : null)));
+      const mx = Math.max(1, ...vals.map((v) => v || 0));
+      const ch = el('div', 'bars'); ch.style.direction = 'ltr';
+      days.forEach((d, i) => {
+        const v = vals[i], isT = d === today; const col = el('div', 'c'); const bar = el('div', 'b');
+        bar.style.height = (v == null ? 2 : Math.max(3, v / mx * 100)) + '%';
+        if (v == null) bar.style.background = 'var(--card2)'; else if (isT) bar.style.background = 'var(--green)';
+        if (v != null) bar.append(el('span', null, String(v)));
+        const lb = el('div', 'x', isT ? 'اليوم' : String(+d.slice(8))); if (isT) { lb.style.color = 'var(--green)'; lb.style.fontWeight = '700'; }
+        col.append(bar, lb); ch.append(col);
+      });
+      g.append(ch);
+    }
+    m.append(g);
 
-  // where the players are (levels)
-  const c2 = el('div', 'card'); const h2 = el('h3', null, '🧗 وين وصلوا'); c2.append(h2);
-  const lv = list.map((p) => p.best).sort((a, b) => a - b);
-  const avg = lv.length ? Math.round(lv.reduce((a, b) => a + b, 0) / lv.length) : 0, med = lv.length ? lv[Math.floor(lv.length / 2)] : 0;
-  const mini = el('div', 'mini');
-  for (const [v, t] of [[avg, 'المتوسط'], [med, 'النص'], [lv.filter((x) => x >= 100).length, 'عدّوا 100']]) { const d = el('div'); d.append(el('b', null, String(v)), el('span', null, t)); mini.append(d); }
-  c2.append(mini);
-  const buckets = [[0, 10], [11, 50], [51, 100], [101, 200], [201, 400], [401, 700], [701, 1000], [1001, 9999]];
-  const bc = buckets.map(([a, b]) => lv.filter((x) => x >= a && x <= b).length), bm = Math.max(1, ...bc);
-  buckets.forEach(([a, b], i) => { const r = el('div', 'hrow'); const t = el('div', 't'); const f = el('i'); f.style.width = (bc[i] / bm * 100) + '%'; t.append(f); r.append(el('div', 'k', b > 2100 ? a + '+' : a + '–' + b), t, el('div', 'v', String(bc[i]))); c2.append(r); });
-  m.append(c2);
+    // 🧗 where they are
+    const c2 = cardH('🧗 وين وصلوا المسجلين', 'كم لاعب بكل مجموعة مراحل');
+    const lv = list.map((p) => p.best);
+    reachRows(c2, [[0, 10], [11, 50], [51, 100], [101, 200], [201, 400], [401, 700], [701, 1000], [1001, 9999]].map(([a, b]) => [bLabel(a, b), lv.filter((x) => x >= a && x <= b).length]));
+    m.append(c2);
 
-  // 2.1.3 💰 live sales + 📈 players per day (from the server: admin function)
-  m.append(liveCards());
+    // 🔁 who comes back
+    const rc = cardH('🔁 كم واحد يرجع يلعب', 'من المسجلين، كم واحد رجع للعبة');
+    const R = adm?.ret;
+    if (!R) rc.append(el('div', 'muted', 'قاعد يحمّل…'));
+    else {
+      const pc = (a, b) => (b ? Math.round(a / b * 100) : null);
+      const p1 = pc(R.r1, R.b1), p7 = pc(R.r7, R.b7);
+      const two = el('div', 'two');
+      for (const [v, t] of [[p1, 'رجعوا بعد يوم'], [p7, 'رجعوا بعد أسبوع']]) { const d = el('div'); d.append(el('b', null, v == null ? '—' : v + '%'), el('span', null, t)); two.append(d); }
+      rc.append(two);
+      if (p1 != null) {
+        const good = p1 >= 35, ok = p1 >= 20;
+        const n = el('div', 'verdict ' + (good ? 'g' : ok ? 'y' : 'r'), (good ? '✅ ممتاز' : ok ? '🟡 عادي' : '🔴 يبيله شغل') + ' — الألعاب الناجحة عادة يرجع لها ٣٠–٤٠٪ بعد يوم');
+        rc.append(n);
+      }
+    }
+    m.append(rc);
+  } else {
+    // 👻 no sign-in
+    const anonRows = (dailyData || []).filter((p) => !p.name);
+    const tk = kwDay(new Date());
+    const topAnon = anonRows.reduce((a, p) => (!a || (p.best || 0) > (a.best || 0) ? p : a), null);
+    const past10 = P ? P.buckets.filter((q) => q.a > 10).reduce((s, q) => s + q.n, 0) : null;
+    tiles.append(
+      kpi('var(--acc)', '👻', 'كل اللي بدون تسجيل', P ? (P.anon || 0).toLocaleString('en') : '…', P ? (P.newToday || 0) + ' جدد اليوم' : ''),
+      kpi('var(--green)', '🟢', 'لعبوا اليوم', P ? P.anonToday || 0 : '…', P ? (P.wk || 0) + ' هالأسبوع' : ''),
+      kpi('var(--gold2)', '🏆', 'أعلى مرحلة', topAnon ? topAnon.best : (dailyData ? '—' : '…'), topAnon ? 'لاعب ' + topAnon.id : ''),
+      kpi('var(--blue)', '🧗', 'عدّوا مرحلة ١٠', past10 == null ? '…' : past10, 'الباقي وقفوا بالبداية')
+    );
+    m.append(tiles);
 
-  // top 5
-  const c3 = el('div', 'card'); c3.append(el('h3', null, '🥇 أول 5'));
-  list.slice().sort((a, b) => b.best - a.best).slice(0, 5).forEach((p, i) => c3.append(playerRow(p, i + 1)));
-  m.append(c3);
+    const c2 = cardH('🧗 وين وصلوا اللي بدون تسجيل', 'كم لاعب بكل مجموعة مراحل');
+    if (!P) c2.append(el('div', 'muted', adm ? 'ما فيه أرقام للحين' : 'قاعد يحمّل…'));
+    else {
+      reachRows(c2, P.buckets.map((q) => [bLabel(q.a, q.b > 5000 ? 9999 : q.b), q.n]));
+      const first = P.buckets[0], tot = P.buckets.reduce((s, q) => s + q.n, 0);
+      if (first && tot && first.n / tot > 0.6) c2.append(el('div', 'note', '💡 أغلبهم يوقفون قبل مرحلة ١٠ — يعني يجربون شوي ويطلعون'));
+    }
+    m.append(c2);
 
+    const c3 = cardH('🎮 أكثر اللي لعبوا اليوم بدون تسجيل', 'كل لاعب له رمز بدال اسمه');
+    if (!dailyData) c3.append(el('div', 'muted', 'قاعد يحمّل…'));
+    else {
+      const rows = anonRows.map((p) => ({ p, sec: (p.d[tk] && p.d[tk].sec) || 0, lv: p.lv[tk] || 0 })).filter((r) => r.sec > 0 || r.lv > 0).sort((x, y) => y.sec - x.sec || y.lv - x.lv);
+      if (!rows.length) c3.append(el('div', 'muted', 'محد لعب منهم اليوم للحين'));
+      let shownN = 5;
+      const box = el('div'); c3.append(box);
+      const drawA = () => {
+        box.replaceChildren();
+        rows.slice(0, shownN).forEach((r) => {
+          const row = el('div', 'pl'); row.append(el('div', 'av', r.p.plat === 'i' ? '🍎' : '🤖'));
+          const w = el('div', 'w'); w.append(el('b', null, r.p.id), el('small', null, 'لعب ' + mmss(r.sec) + ' اليوم · ' + r.lv + ' مرحلة'));
+          const lvb = el('div', 'lv'); lvb.append(el('b', null, String(r.p.best || 0)), el('small', null, 'مرحلة'));
+          row.append(w, lvb); box.append(row);
+        });
+        if (rows.length > shownN) { const mo = el('button', 'more', 'شوف الكل (' + rows.length + ') ‹'); mo.onclick = () => { shownN = 300; drawA(); }; box.append(mo); }
+      };
+      drawA();
+    }
+    m.append(c3);
+    m.append(el('div', 'note', 'ℹ️ «كم واحد يرجع» ما ينحسب للي بدون تسجيل، لأن ما نعرف منو هم إذا مسحوا اللعبة ونزلوها من جديد.'));
+  }
+
+  // 💰 sales — both together
+  m.append(salesCard());
+
+  // ⏰ folded: peak time + play time
+  const fold = el('div', 'card fold'); const fh = el('div'); fh.append(el('h3', null, '⏰ وقت الذروة ومدة اللعب'), el('div', 'why', 'اضغط وتفتح'));
+  fold.append(fh, el('span', 'chev', '⌄'));
+  fold.onclick = () => { fold.replaceWith(playTimeCard()); };
+  m.append(fold);
+
+  const rf = el('button', 'big', '🔄 حدّث الأرقام'); rf.style.cssText = 'width:100%;margin:4px 0 12px'; rf.onclick = () => { adm = null; dailyData = null; render(); }; m.append(rf);
+
+  const dl = adm?.dl || {}; const dlTot = Number(dl.ios != null ? dl.ios : stats?.ios || 0) + Number(dl.android != null ? dl.android : stats?.android || 0);
+  if (dlTot) m.append(el('p', 'muted', '📲 نزّلوها من المتاجر: ' + dlTot.toLocaleString('en') + ' (رقم أبل وقوقل، يتأخر يومين)'));
   const links = el('div', 'links');
   for (const [t, u] of [['🍎 آب ستور', 'https://appstoreconnect.apple.com/apps/6834734894/analytics/overview'], ['🤖 قوقل بلاي', 'https://play.google.com/console'], ['🔥 Firebase', 'https://console.firebase.google.com/u/1/project/atwi-4ae55/firestore/databases/-default-/usage'], ['💰 AdMob', 'https://apps.admob.com']]) {
     const a = el('a', null, t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.append(a);
   }
   m.append(links);
+}
+
+function salesCard() {
+  const c = cardH('💰 آخر المبيعات', 'المسجلين واللي بدون تسجيل مع بعض · قبل ما تاخذ أبل وقوقل نسبتهم');
+  if (!adm) { c.append(el('div', 'muted', 'قاعد يحمّل…')); return c; }
+  const now = new Date(), mStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  const sales = (adm.sales || []).map((x) => ({ ...x, at: new Date(x.at) }));
+  const mon = sales.filter((x) => x.at >= mStart);
+  const sum = (arr) => { const t = {}; arr.forEach((x) => { t[x.cur || '?'] = (t[x.cur || '?'] || 0) + (x.price || 0); }); return Object.entries(t).map(([k, v]) => (Math.round(v * 100) / 100) + ' ' + k).join(' + ') || '0'; };
+  const two = el('div', 'two'); two.style.marginBottom = '8px';
+  const tdy = sales.filter((x) => day(x.at) === day(now));
+  for (const [v, t] of [[tdy.length, 'اليوم · ' + sum(tdy)], [mon.length, 'هالشهر · ' + sum(mon)]]) { const d = el('div'); const b = el('b', null, String(v)); b.style.color = 'var(--gold2)'; d.append(b, el('span', null, t)); two.append(d); }
+  c.append(two);
+  if (!sales.length) { c.append(el('div', 'muted', 'ما فيه مبيعات للحين')); return c; }
+  let n = 3; const box = el('div'); c.append(box);
+  const draw = () => {
+    box.replaceChildren();
+    sales.slice(0, n).forEach((x) => {
+      const r = el('div', 'sale'); const l = el('div', null, (PNAME[x.p] || (String(x.p).startsWith('atwi_av_') ? '🖼️ صورة' : x.p)) + (x.plat === 'ios' ? ' 🍎' : ' 🤖'));
+      l.append(el('small', null, (x.who ? '👤 ' + x.who : x.uid ? '👤 لاعب' : '👻 بدون تسجيل') + ' · ' + ago(x.at)));
+      r.append(l, el('b', null, (Math.round(x.price * 100) / 100) + ' ' + x.cur)); box.append(r);
+    });
+    if (sales.length > n) { const mo = el('button', 'more', 'شوف كل المبيعات ‹'); mo.onclick = () => { n = 50; draw(); }; box.append(mo); }
+  };
+  draw();
+  return c;
 }
 
 function playerRow(p, rank) {
@@ -469,46 +620,6 @@ function playTimeCard() {
   }).catch(() => { body.textContent = 'ما قدرت أجيب الأرقام'; });
   return c;
 }
-function allPlayersCard(list, isToday, dlTot) {
-  const c = el('div', 'card'); const h = el('h3', null, '👥 كل اللاعبين'); h.append(el('small', null, 'المسجلين واللي بدون تسجيل مع بعض')); c.append(h);
-  const P = adm?.pings && !adm.pings.err ? adm.pings : null;
-  const anon = P ? P.anon || 0 : 0, anonToday = P ? P.anonToday || 0 : 0;
-  const sig = list.length, sigToday = list.filter(isToday).length;
-  const tot = sig + anon;
-  const big = el('div'); big.style.cssText = 'font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 10px;font-variant-numeric:tabular-nums';
-  big.textContent = tot.toLocaleString('en'); c.append(el('div', 'muted', 'المجموع = ' + sig + ' مسجلين + ' + (P ? anon : 0) + ' بدون تسجيل'), big);
-  // real players only: devices that finished at least one level (the ones that only opened the game are left out)
-  act.admin({ op: 'funnel' }).then((f) => { if (!f || !f.n) return; const lv0 = (f.lv && f.lv['0']) || 0; const played = f.n - lv0; big.textContent = played.toLocaleString('en'); h.firstChild.textContent = '🎮 اللاعبين الحقيقيين '; const mu = c.querySelector('.muted'); if (mu) mu.textContent = 'اللي خلّصوا مرحلة وحدة على الأقل · ' + lv0.toLocaleString('en') + ' فتحوا اللعبة وما لعبوا (مو محسوبين)'; }).catch(() => {});
-  const sp = el('div', 'split'); const i1 = el('div', 'i'), a1 = el('div', 'a');
-  i1.style.width = (tot ? sig / tot * 100 : 0) + '%'; a1.style.width = (tot ? anon / tot * 100 : 0) + '%'; a1.style.background = 'var(--gold)';
-  sp.append(i1, a1); c.append(sp);
-  const lg = el('div', 'legend');
-  const l1 = el('span'); l1.append(Object.assign(el('b'), { style: 'background:var(--blue)' }), document.createTextNode('مسجلين ' + sig));
-  const l2 = el('span'); l2.append(Object.assign(el('b'), { style: 'background:var(--gold)' }), document.createTextNode('بدون تسجيل ' + (P ? anon : '—')));
-  lg.append(l1, l2); c.append(lg);
-  const box = (v, t) => { const b = el('div'); b.append(el('b', null, String(v)), el('span', null, t)); return b; };
-  const mini = el('div', 'mini'); mini.style.marginTop = '14px';
-  mini.append(box(sigToday + anonToday, 'لعبوا اليوم 🟢'), box(P ? P.newToday || 0 : '—', 'جدد اليوم'), box(P ? P.wk || 0 : '—', 'لعبوا هالأسبوع (2.1.6)'));
-  c.append(mini);
-  if (!adm) c.append(el('p', 'muted', 'قاعد نجيب الأرقام…'));
-  else if (!P) c.append(el('p', 'muted', 'اللي بدون تسجيل يبدون ينحسبون أول ما اللاعبين يحدّثون لنسخة 2.1.6.'));
-  else {
-    const mx = Math.max(1, ...P.buckets.map((q) => q.n));
-    const tb = el('div'); tb.style.cssText = 'margin-top:14px';
-    tb.append(el('div', 'muted', 'وين وصلوا اللي بدون تسجيل'));
-    P.buckets.forEach((q) => {
-      const row = el('div', 'hrow');
-      const k = el('div', 'k', q.b > 5000 ? (q.a + '+') : (q.a + '–' + q.b)); const t = el('div', 't'); const i = el('i'); i.style.width = (q.n / mx * 100) + '%'; t.append(i);
-      row.append(k, t, el('div', 'v', String(q.n))); tb.append(row);
-    });
-    c.append(tb);
-    c.append(el('p', 'muted', 'اللي بدون تسجيل ينحسبون من نسخة 2.1.6 وطالع — اللي عندهم نسخة أقدم ما يبينون لين يحدّثون.'));
-  }
-  if (dlTot) c.append(el('p', 'muted', '📲 نزّلوها من المتاجر: ' + dlTot.toLocaleString('en') + ' (رقم أبل وقوقل، يتأخر يومين)'));
-  if (!adm) loadAdm();
-  return c;
-}
-
 // ------------------------------------------------------------ 2.1.3 server data (sales / stats / codes)
 let adm = null, admBusy = false;
 function loadAdm() {
@@ -516,92 +627,10 @@ function loadAdm() {
   act.admin({}).then((d) => { adm = d || { sales: [], stats: [], codes: [] }; admBusy = false; render(); }).catch(() => { admBusy = false; adm = { sales: [], stats: [], codes: [], err: true }; render(); });
 }
 const PNAME = { atwi_helpers: '💡 باقة العتوي', atwi_fish: '🐟 باقة السمچ', atwi_noads: '🚫 بدون دعايات' };
-function liveCards() {
-  const wrap = el('div');
-  if (!adm) { loadAdm(); wrap.append(el('div', 'card center muted', '…قاعد نجيب المبيعات')); return wrap; }
-  // 💰 sales
-  const c = el('div', 'card'); const h = el('h3', null, '💰 المبيعات — مباشر'); h.append(el('small', null, 'من داخل اللعبة (2.1.3+)')); c.append(h);
-  const now = new Date(), today = day(now);
-  const mStart = new Date(now.getFullYear(), now.getMonth(), 1);
-  const sales = (adm.sales || []).map((x) => ({ ...x, at: new Date(x.at) }));
-  const tdy = sales.filter((x) => day(x.at) === today), mon = sales.filter((x) => x.at >= mStart);
-  const sum = (arr) => { const t = {}; arr.forEach((x) => { t[x.cur || '?'] = (t[x.cur || '?'] || 0) + (x.price || 0); }); return Object.entries(t).map(([k, v]) => v.toFixed(2) + ' ' + k).join(' + ') || '0'; };
-  const kv = (k, v) => { const r = el('div', 'sw'); r.append(el('span', null, k), el('b', null, v)); c.append(r); };
-  kv('اليوم', tdy.length + ' عملية شرا — ' + sum(tdy));
-  kv('هالشهر', mon.length + ' عملية شرا — ' + sum(mon));
-  const by = {}; mon.forEach((x) => { by[x.p] = (by[x.p] || 0) + 1; });
-  Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => kv('  ' + (PNAME[k] || (k.startsWith('atwi_av_') ? '🖼️ صورة' : k)), v + ' مرة'));
-  c.append(el('p', 'muted', 'المبلغ تقريبي قبل ما تاخذ أبل وقوقل نسبتهم (15%). الأرقام الرسمية من زر «💰 أرباحي» في 🎛️ اللعبة.'));
-  if (sales.length) {
-    const ls = el('div'); sales.slice(0, 20).forEach((x) => { const r = el('div', 'sw'); r.append(el('span', null, (PNAME[x.p] || x.p) + (x.plat === 'ios' ? ' 🍎' : ' 🤖') + ' — ' + (x.who ? '👤 ' + x.who + (x.best ? ' (مرحلة ' + x.best + ')' : '') : x.uid ? '👤 لاعب' : '👤 بدون تسجيل')), el('span', 'muted', (Math.round(x.price * 100) / 100) + ' ' + x.cur + ' · ' + ago(x.at))); ls.append(r); }); c.append(ls);
-  }
-  wrap.append(c);
-  // 📈 players per day
-  const g = el('div', 'card'); const gh = el('h3', null, '📈 اللاعبين كل يوم'); gh.append(el('small', null, 'آخر 14 يوم')); g.append(gh);
-  {
-    // saved days (written every night 11:55) + today live from the players list
-    const map = {}; (adm.stats || []).forEach((x) => { if (x && x.day) map[x.day] = x; });
-    const todayLive = data.players2.filter((p) => p.updated && day(p.updated) === today).length;
-    const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); days.push(day(d)); }
-    const vals = days.map((d) => (d === today ? Math.max(todayLive, map[d]?.active || 0) : (map[d] ? map[d].active || 0 : null)));
-    const mx = Math.max(1, ...vals.map((v) => v || 0));
-    const ch = el('div', 'bars'); ch.style.cssText = 'direction:ltr;height:150px';
-    days.forEach((d, i) => {
-      const v = vals[i], isT = d === today;
-      const col = el('div', 'c');
-      const bar = el('div', 'b');
-      bar.style.height = (v == null ? 2 : Math.max(3, v / mx * 105)) + 'px';
-      if (v == null) bar.style.background = 'var(--card2)';
-      else if (isT) bar.style.background = 'linear-gradient(180deg,#6EE7B7,var(--green))';
-      if (v != null) bar.append(el('span', null, String(v)));
-      const lb = el('div', 'x', isT ? 'اليوم' : String(+d.slice(8))); if (isT) { lb.style.color = 'var(--green)'; lb.style.fontWeight = '700'; }
-      col.append(bar, lb); ch.append(col);
-    });
-    g.append(ch);
-    const lastSaved = (adm.stats || [])[0];
-    const tot = Math.max(lastSaved?.total || 0, data.players2.length);
-    const mini = el('div', 'mini'); mini.style.marginTop = '14px';
-    const box = (v, t) => { const b = el('div'); b.append(el('b', null, String(v)), el('span', null, t)); return b; };
-    const known = vals.filter((v) => v != null && v > 0);
-    mini.append(box(todayLive, 'لعبوا اليوم 🟢'), box(known.length ? Math.round(known.reduce((a, b) => a + b, 0) / known.length) : 0, 'المعدل باليوم'), box(tot, 'كل المسجلين'));
-    g.append(mini);
-    g.append(el('p', 'muted', 'العمود الأخضر = اليوم (يتحدث مباشر). الأعمدة البرتقالية تنحفظ كل ليلة الساعة 11:55، والرمادي = يوم قبل ما نبدأ نسجل.'));
-  }
-  wrap.append(g);
-  // 🔁 who comes back (sign-in accounts only)
-  {
-    const R = adm.ret;
-    const rc = el('div', 'card'); const rh = el('h3', null, '🔁 كم لاعب يرجع؟'); rh.append(el('small', null, 'من اللي سجّلوا دخول')); rc.append(rh);
-    if (!R) rc.append(el('p', 'muted', 'قاعد نجيب الأرقام…'));
-    else {
-      const pc = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
-      const mini = el('div', 'mini');
-      const box = (v, t, col) => { const b = el('div'); const bb = el('b', null, String(v)); if (col) bb.style.color = col; b.append(bb, el('span', null, t)); return b; };
-      const col = (a, b, g, y) => { if (!b) return null; const p = a / b; return p >= g ? 'var(--green)' : p >= y ? 'var(--gold2)' : 'var(--red)'; };
-      mini.append(box(pc(R.r1, R.b1), 'رجعوا بعد يوم', col(R.r1, R.b1, 0.35, 0.2)), box(pc(R.r7, R.b7), 'رجعوا بعد ٧ أيام', col(R.r7, R.b7, 0.15, 0.08)), box(R.act7, 'لعبوا هالأسبوع'));
-      rc.append(mini);
-      const tb = el('div'); tb.style.cssText = 'margin-top:14px';
-      const days = Object.keys(R.coh || {}).sort().reverse().filter((d) => d !== today).slice(0, 10);
-      if (days.length) {
-        tb.append(el('div', 'muted', 'كل يوم: كم واحد جديد سجّل، وكم واحد منهم رجع بعدها'));
-        days.forEach((d) => {
-          const [n, r] = R.coh[d]; const row = el('div', 'hrow');
-          const k = el('div', 'k', d.slice(8) + '/' + d.slice(5, 7)); const t = el('div', 't'); const i = el('i'); i.style.width = (n ? r / n * 100 : 0) + '%'; t.append(i);
-          row.append(k, t, el('div', 'v', r + '/' + n)); tb.append(row);
-        });
-      }
-      rc.append(tb);
-      rc.append(el('p', 'muted', 'أخضر = ممتاز · أصفر = عادي · أحمر = يبيله شغل.\nألعاب الألغاز الناجحة عادة يرجع لها ٣٠–٤٠٪ بعد يوم، و١٠–٢٠٪ بعد أسبوع.\nاللي يلعبون بدون تسجيل دخول ما ينحسبون هني.'));
-    }
-    wrap.append(rc);
-  }
-  const rf = el('button', 'big', '🔄 حدّث'); rf.onclick = () => { adm = null; render(); }; rf.style.marginBottom = '12px'; wrap.append(rf);
-  return wrap;
-}
-
 // 👥 players
 function playersTab(m) {
   const all = board === 'new' ? data.players2.filter(isNew) : board === 'players2' ? data.players2.filter((p) => !isNew(p)) : data[board]; // 🆕
+  m.append(dailyCard()); // 📅 moved here from 📊 (v4)
   const h = el('h2', null, 'اللاعبين'); h.append(el('span', 'n', String(all.length))); m.append(h);
   const seg = el('div', 'seg');
   for (const [k, t] of [['new', '🆕 الجدد'], ['players2', 'الجديدة'], ['players', 'القديمة']]) {
