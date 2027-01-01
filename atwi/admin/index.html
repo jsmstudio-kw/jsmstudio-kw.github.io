@@ -235,6 +235,8 @@
   .fold .why{margin:2px 0 0}
   .fold .chev{color:var(--muted);font-size:20px}
   .hrow .k{width:86px;direction:rtl}
+  main h2{margin-top:22px}
+  main h2 + p.muted{text-align:right;margin:-6px 2px 12px}
   @media (min-width:760px){.kps{grid-template-columns:repeat(4,1fr)}}
 
   /* desktop */
@@ -784,55 +786,56 @@ function photosTab(m) {
 }
 
 // 🎛️ what is switched on in the game right now (from texts.json on the site)
+function foldCard(title, why, build) {
+  const c = el('div', 'card fold'); const h = el('div'); h.append(el('h3', null, title)); if (why) h.append(el('div', 'why', why));
+  c.append(h, el('span', 'chev', '⌄'));
+  c.onclick = () => { const x = el('div'); build(x); c.replaceWith(...x.childNodes); };
+  return c;
+}
 function gameTab(m) {
-  const c = el('div', 'card'); c.append(el('h3', null, '🎛️ حالة اللعبة الحين'));
   const cf = { ...(texts?.config || {}), ...(gcfg || {}) };
-  const sw = (t, v, def = true) => { const r = el('div', 'sw'); const on = v === undefined ? def : v; r.append(el('span', null, t), el('span', 's ' + (on ? 'on' : 'off'), on ? 'شغّال' : 'طافي')); c.append(r); };
-  const info = (t, v) => { const r = el('div', 'sw'); r.append(el('span', null, t), el('span', 's nt', v)); c.append(r); };
-  sw('💬 الشات', cf.chat); sw('⚔️ التحدي', cf.duel); sw('🔔 التذكير اليومي', cf.reminder); sw('🏆 الترتيب', cf.leaderboard); sw('🔐 تسجيل الدخول', cf.signIn); sw('📺 الدعايات', cf.ads);
-  sw('🛒 المتجر', cf.shop); sw('🎁 مرحلة اليوم', cf.daily); sw('📊 الترتيب بعد كل مرحلة', cf.winRank);
-  sw('🎁 زر كود الهدية', cf.giftCode, false); sw('🤝 زر ادعُ ربعك', cf.invite, false);
-  info('⬆️ نافذة التحديث', cf.update?.build ? 'للي أقدم من ' + cf.update.build : 'طافية');
-  info('💡 باقة العتوي', (cf.packHint ?? 4) + ' 💡'); info('🐟 باقة السمچ', (cf.packFish ?? 6) + ' 🐟'); info('🎁 هدية الأسبوع', (cf.weekGift ?? 1) ? (cf.weekGift ?? 1) + ' 💡' : 'طافية');
-  info('🐟 السمچ', String(cf.lives ?? 3));
-  info('🎉 الفعالية', texts?.event ? (texts.event.title || 'فيه فعالية') : 'ما في');
-  info('🎁 الهدية', texts?.gift ? 'فيه هدية' : 'ما في');
-  info('📢 الرسالة', texts?.notice ? 'فيه رسالة' : 'ما في');
-  m.append(c);
-  m.append(el('p', 'muted', texts ? 'الأشياء اللي فوق تقدر تغيّر بعضها من تحت، والباقي قول لـ Claude.' : 'ما قدرنا نقرا texts.json'));
-
-  // 💰 earnings — open each store's earnings page (real numbers live there)
-  const mo = el('div', 'card'); mo.append(el('h3', null, '💰 أرباحي'));
-  mo.append(el('p', 'muted', 'اضغط وتفتح لك صفحة الأرباح على طول. لازم تكون مسجل دخول بحساب jsmapps.'));
-  [['📺 الدعايات (AdMob)', 'https://apps.admob.com/v2/home'],
-   ['🤖 باقات أندرويد (Google Play)', 'https://play.google.com/console/u/1/developers/6613421921818910960/app/4974549300222718360/reporting/finance/revenue'],
-   ['🍎 باقات آيفون — المبيعات (App Store)', 'https://appstoreconnect.apple.com/trends'],
-   ['🍎 فلوس أبل اللي بتوصلك', 'https://appstoreconnect.apple.com/itc/payments_and_financial_reports'],
-   ['🏦 فلوس قوقل اللي بتوصلك', 'https://payments.google.com/']].forEach(([t, u]) => {
-    const a = el('a', 'big', t); a.href = u; a.target = '_blank'; a.rel = 'noopener';
-    a.style.cssText = 'display:block;text-align:center;text-decoration:none;margin-top:8px'; mo.append(a);
-  });
-  m.append(mo);
+  const sec = (t, why) => { const h = el('h2', null, t); m.append(h); if (why) m.append(el('p', 'muted', why)); };
 
   // ⚙️ settings you can change from here (saved in Firestore config/game — the game reads them when it opens)
-  const e = el('div', 'card'); e.append(el('h3', null, '⚙️ غيّر من هني'));
-  const val = { chat: cf.chat ?? true, duel: cf.duel ?? true, reminder: cf.reminder ?? true, giftCode: cf.giftCode ?? false, invite: cf.invite ?? false, packHint: cf.packHint ?? 4, packFish: cf.packFish ?? 6, weekGift: cf.weekGift ?? 1, adEvery: cf.adEvery ?? 5, reminderText: cf.reminderText || '' };
-  const tg = (t, k) => { const r = el('div', 'sw'); const b = el('button', 'tg' + (val[k] ? ' on' : '')); b.onclick = () => { val[k] = !val[k]; b.classList.toggle('on', val[k]); }; r.append(el('span', null, t), b); e.append(r); };
-  const nb = (t, k, max) => { const r = el('div', 'sw'); const i = el('input', 'n'); i.type = 'number'; i.min = 0; i.max = max; i.value = val[k]; i.oninput = () => { val[k] = Math.max(0, Math.min(max, parseInt(i.value || '0', 10))); }; r.append(el('span', null, t), i); e.append(r); };
-  tg('💬 الشات', 'chat'); tg('⚔️ التحدي', 'duel'); tg('🔔 التذكير اليومي الساعة 6', 'reminder');
-  tg('🎁 زر «عندك كود هدية؟» بالإعدادات', 'giftCode'); tg('🤝 زر «ادعُ ربعك» بالإعدادات', 'invite');
-  nb('💡 كم مساعدة بباقة العتوي', 'packHint', 100); nb('🐟 كم سمچة بباقة السمچ', 'packFish', 100); nb('🎁 هدية الأسبوع (💡) — 0 يطفيها', 'weekGift', 20); nb('📺 دعاية بين المراحل كل كم مرحلة — 0 يطفيها', 'adEvery', 50);
-  e.append(el('div', 'muted', 'نص التذكير اليومي (فاضي = الكلام العادي)'));
+  sec('⚙️ الإعدادات');
+  const e = el('div', 'card'); e.append(el('h3', null, '🔘 شغّل وطفّي'), el('div', 'why', 'يتغير عند اللاعبين أول ما يفتحون اللعبة'));
+  const val = { chat: cf.chat ?? true, duel: cf.duel ?? true, reminder: cf.reminder ?? true, giftCode: cf.giftCode ?? false, invite: cf.invite ?? false, packHint: cf.packHint ?? 4, packFish: cf.packFish ?? 6, weekGift: cf.weekGift ?? 1, adEvery: cf.adEvery ?? 2, reminderText: cf.reminderText || '' };
+  const tg = (t, k, box = e) => { const r = el('div', 'sw'); const b = el('button', 'tg' + (val[k] ? ' on' : '')); b.onclick = () => { val[k] = !val[k]; b.classList.toggle('on', val[k]); }; r.append(el('span', null, t), b); box.append(r); };
+  const nb = (t, k, max, box = e) => { const r = el('div', 'sw'); const i = el('input', 'n'); i.type = 'number'; i.min = 0; i.max = max; i.value = val[k]; i.oninput = () => { val[k] = Math.max(0, Math.min(max, parseInt(i.value || '0', 10))); }; r.append(el('span', null, t), i); box.append(r); };
+  tg('💬 الشات', 'chat'); tg('⚔️ التحدي بين اللاعبين', 'duel'); tg('🔔 التذكير اليومي الساعة 6', 'reminder');
+  e.append(el('div', 'muted', 'كلام التذكير اليومي (فاضي = الكلام العادي)'));
   const rt = el('input', 'q2'); rt.maxLength = 90; rt.placeholder = 'تحدي اليوم جاهز 🎁 تقدر تحلها؟'; rt.value = val.reminderText; rt.oninput = () => { val.reminderText = rt.value.trim(); }; e.append(rt);
-  const sv = el('button', 'big', '💾 احفظ'); sv.onclick = async () => { sv.disabled = true; const ok = await act.saveCfg({ ...val, at: new Date().toISOString() }); sv.disabled = false; toast(ok ? 'انحفظ ✅ — يطبّق على اللاعبين لما يفتحون اللعبة' : 'ما انحفظ'); };
+  e.append(el('h3', null, '🔢 الأرقام'));
+  nb('🐟 كم سمچة بباقة السمچ', 'packFish', 100); nb('🎁 هدية الأسبوع (💡) — 0 يطفيها', 'weekGift', 20); nb('📺 دعاية بين المراحل كل كم مرحلة — 0 يطفيها', 'adEvery', 50);
+  e.append(el('div', 'muted', '📺 الدعايات بين المراحل تبدأ بعد المرحلة ' + (cf.adFrom ?? 20) + ' · الأسعار تتغير من أبل وقوقل بس'));
+  const sv = el('button', 'big', '💾 احفظ'); sv.onclick = async () => { sv.disabled = true; const ok = await act.saveCfg({ ...val, at: new Date().toISOString() }); sv.disabled = false; toast(ok ? 'انحفظ ✅ — يتغير لما يفتحون اللعبة' : 'ما انحفظ'); };
   e.append(sv);
-  e.append(el('p', 'muted', 'الشات والتحدي والباقات تتغير عند اللاعبين أول ما يفتحون اللعبة. الأسعار نفسها تتغير من أبل وقوقل بس.'));
   m.append(e);
 
+  // fixed things (changed only with Claude)
+  const fx = el('div', 'card'); fx.append(el('h3', null, '🔒 أشياء ثابتة'), el('div', 'why', 'هذي ما تتغير من هني — قول لـ Claude'));
+  const info = (t, on, txt) => { const r = el('div', 'sw'); r.append(el('span', null, t), el('span', 's ' + (txt ? 'nt' : on ? 'on' : 'off'), txt || (on ? 'شغّال' : 'طافي'))); fx.append(r); };
+  const d1 = (v) => v === undefined ? true : v;
+  info('🔐 تسجيل الدخول', d1(cf.signIn)); info('🏆 الترتيب', d1(cf.leaderboard)); info('📊 الترتيب بعد كل مرحلة', d1(cf.winRank));
+  info('📺 الدعايات', d1(cf.ads)); info('🛒 المتجر', d1(cf.shop)); info('🎁 مرحلة اليوم', d1(cf.daily));
+  info('🐟 السمچ بكل مرحلة', true, String(cf.lives ?? 3));
+  info('⬆️ نافذة «حدّث عتوي»', true, cf.update?.build ? 'تطلع للي نسختهم أقدم من ' + cf.update.build : 'طافية');
+  m.append(fx);
+
+  // 🗂️ things we stopped using
+  m.append(foldCard('🗂️ أشياء طافية', 'أزرار وباقات شلناها من اللعبة — اضغط وتفتح', (x) => {
+    const c = el('div', 'card'); c.append(el('h3', null, '🗂️ أشياء طافية'), el('div', 'why', 'لو تبي ترجّع شي منها شغّله واحفظ'));
+    tg('🎁 زر «عندك كود هدية؟»', 'giftCode', c); tg('🤝 زر «ادعُ ربعك»', 'invite', c); nb('💡 كم مساعدة بباقة العتوي (الباقة مشالة)', 'packHint', 100, c);
+    const s2 = el('button', 'big', '💾 احفظ'); s2.onclick = async () => { s2.disabled = true; const ok = await act.saveCfg({ ...val, at: new Date().toISOString() }); s2.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
+    c.append(s2); x.append(c);
+    giftCodesCard(x);
+  }));
+
+  sec('📣 رسايل للاعبين', 'تنبيه يوصل للجوال، شريط فوق اللعبة، ورسالة بعد التحديث');
   // ✏️ 2.1.5: change any words in the game (config/game strList) — works on 2.1.5+
-  {
+  const wordsCard = (holder) => {
     const w = el('div', 'card'); w.append(el('h3', null, '✏️ غيّر كلام اللعبة'));
-    w.append(el('p', 'muted', 'اكتب الكلام مثل ما يطلع باللعبة بالضبط، وتحته الكلام الجديد. يتغير عند اللاعبين (2.1.5 وطالع) أول ما يفتحون اللعبة.'));
+    w.append(el('p', 'muted', 'اكتب الكلام مثل ما يطلع باللعبة بالضبط، وتحته الكلام الجديد. يتغير عند اللاعبين أول ما يفتحون اللعبة.'));
     let list = Array.isArray(cf.strList) ? cf.strList.map((p) => ({ a: p.a, b: p.b })) : [];
     const box = el('div'); w.append(box);
     const draw = () => {
@@ -854,8 +857,8 @@ function gameTab(m) {
     const sv2 = el('button', 'big', '💾 احفظ الكلام');
     sv2.onclick = async () => { sv2.disabled = true; const ok = await act.saveCfg({ strList: list }); sv2.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
     w.append(ia, ib, add, sv2);
-    m.append(w);
-  }
+    holder.append(w);
+  };
 
   // 📣 a notification to everyone now
   const p = el('div', 'card'); p.append(el('h3', null, '📣 أرسل تنبيه لكل اللاعبين'));
@@ -885,9 +888,74 @@ function gameTab(m) {
   });
   m.append(p);
 
+  // 📢 banner at the top of the game
+  const ba = cf.banner || {};
+  const bn = el('div', 'card'); bn.append(el('h3', null, '📢 شريط فوق اللعبة'));
+  bn.append(el('p', 'muted', 'يطلع للاعبين فوق الشاشة لين يسكرونه بـ ✕. الأيام اختيارية.'));
+  const bnt = el('textarea', 'q'); bnt.rows = 2; bnt.maxLength = 120; bnt.placeholder = 'مثلاً: تابعونا بالإنستقرام 😼'; bnt.value = ba.text || '';
+  const bnf = el('input', 'q2'); bnf.type = 'date'; bnf.value = ba.from || '';
+  const bnto = el('input', 'q2'); bnto.type = 'date'; bnto.value = ba.to || '';
+  const bns = el('button', 'big', '💾 احفظ الشريط');
+  bns.onclick = async () => { const t = bnt.value.trim(); if (!t) return toast('اكتب الكلام'); bns.disabled = true; const ok = await act.saveCfg({ banner: { text: t, from: bnf.value || '', to: bnto.value || '' } }); bns.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
+  const bnd = el('button', 'big', '🗑️ شيل الشريط'); bnd.style.marginTop = '8px';
+  bnd.onclick = async () => { const ok = await act.saveCfg({ banner: null }); toast(ok ? 'انشال' : 'ما انشال'); };
+  bn.append(bnt, el('div', 'muted', 'من يوم (اختياري):'), bnf, el('div', 'muted', 'لين يوم (اختياري):'), bnto, bns, bnd);
+  m.append(bn);
+
+  // 🆕 «شنو الجديد» — shows once after players update to this build
+  const nw = cf.news || {};
+  const nwc = el('div', 'card'); nwc.append(el('h3', null, '🆕 رسالة «شنو الجديد» بعد التحديث'));
+  nwc.append(el('p', 'muted', 'تطلع مرة وحدة للاعب اللي حدّث اللعبة لهالنسخة أو أجدد. لا تحط شي إذا التحديث تصليح بس.'));
+  const nwb = el('input', 'q2'); nwb.type = 'number'; nwb.placeholder = 'رقم النسخة (مثلاً 58)'; nwb.value = nw.build || '';
+  const nwt = el('input', 'q2'); nwt.maxLength = 40; nwt.placeholder = 'العنوان (مثلاً: شنو الجديد؟ 🎉)'; nwt.value = nw.title || '';
+  const nwx = el('textarea', 'q'); nwx.rows = 6; nwx.maxLength = 600; nwx.placeholder = 'الميزات الجديدة، كل وحدة بسطر'; nwx.value = nw.text || '';
+  const nws = el('button', 'big', '💾 احفظ الرسالة');
+  nws.onclick = async () => {
+    const bnum = parseInt(nwb.value, 10), t = nwx.value.trim();
+    if (!bnum || !t) return toast('حط رقم النسخة والكلام');
+    nws.disabled = true; const ok = await act.saveCfg({ news: { build: bnum, title: nwt.value.trim(), text: t } }); nws.disabled = false;
+    toast(ok ? 'انحفظت ✅' : 'ما انحفظت');
+  };
+  const nwd = el('button', 'big', '🗑️ شيل الرسالة'); nwd.style.marginTop = '8px';
+  nwd.onclick = async () => { if (!confirm('أشيلها؟')) return; const ok = await act.saveCfg({ news: null }); toast(ok ? 'انشالت' : 'ما انشالت'); };
+  nwc.append(nwb, nwt, nwx, nws, nwd);
+  m.append(nwc);
+
+  sec('🎉 حدث خاص');
+  // 🎉 boost: double rewards for a while
+  const bo = cf.boost || {};
+  const bc = el('div', 'card'); bc.append(el('h3', null, '🎉 حدث خاص — جوايز دبل'));
+  bc.append(el('p', 'muted', 'خلال هالأيام: جايزة التحدي اليومي، تحدي الوقت والأذكياء، هدية الأسبوع، والمساعدة من الدعاية تصير ×2 (أو ×3). ويطلع شريط فوق اللعبة.'));
+  const bx = el('select', 'q2'); bx.style.cssText = 'width:100%;padding:12px;border-radius:12px;font-size:16px;margin-bottom:8px'; [['2', '×2 دبل'], ['3', '×3']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (String(bo.x || 2) === v) o.selected = true; bx.append(o); });
+  const bf = el('input', 'q2'); bf.type = 'date'; bf.value = bo.from || '';
+  const bt = el('input', 'q2'); bt.type = 'date'; bt.value = bo.to || '';
+  const btt = el('input', 'q2'); btt.maxLength = 60; btt.placeholder = 'الكلام بالشريط (مثلاً: ويكند السمچ الدبل 🐟🐟)'; btt.value = bo.title || '';
+  const bs = el('button', 'big', '💾 شغّل الحدث');
+  bs.onclick = async () => { if (!bf.value || !bt.value) return toast('اختار من يوم لين يوم'); bs.disabled = true; const ok = await act.saveCfg({ boost: { x: +bx.value, from: bf.value, to: bt.value, title: btt.value.trim() } }); bs.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
+  const bd = el('button', 'big', '⛔ وقّف الحدث'); bd.style.marginTop = '8px';
+  bd.onclick = async () => { const ok = await act.saveCfg({ boost: null }); toast(ok ? 'وقف' : 'ما وقف'); };
+  bc.append(bx, el('div', 'muted', 'من يوم:'), bf, el('div', 'muted', 'لين يوم:'), bt, btt, bs, bd);
+  if (bo.x) bc.append(el('p', 'muted', 'الحين: ×' + bo.x + ' من ' + bo.from + ' لين ' + bo.to));
+  m.append(bc);
+
+
+  sec('🛠️ أدوات ثانية');
+  m.append(foldCard('✏️ غيّر كلام اللعبة', 'تغيّر أي كلمة باللعبة بدون تحديث — اضغط وتفتح', (x) => wordsCard(x)));
+
+  sec('💰 فلوسي', 'تفتح لك صفحة الأرباح على طول (لازم تكون مسجل بحساب jsmapps)');
+  const mo = el('div', 'links');
+  [['📺 الدعايات', 'https://apps.admob.com/v2/home'],
+   ['🤖 مبيعات أندرويد', 'https://play.google.com/console/u/1/developers/6613421921818910960/app/4974549300222718360/reporting/finance/revenue'],
+   ['🍎 مبيعات آيفون', 'https://appstoreconnect.apple.com/trends'],
+   ['🍎 فلوس أبل اللي بتوصلك', 'https://appstoreconnect.apple.com/itc/payments_and_financial_reports'],
+   ['🏦 فلوس قوقل اللي بتوصلك', 'https://payments.google.com/']].forEach(([t, u]) => { const a = el('a', null, t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; mo.append(a); });
+  m.append(mo);
+}
+
   // 🎁 gift codes (made by the server, the game checks them)
+function giftCodesCard(holder) {
   const gc = el('div', 'card'); gc.append(el('h3', null, '🎁 أكواد الهدايا'));
-  gc.append(el('p', 'muted', 'سوّ كود (مثلاً ATWI10) وانشره بالإنستقرام. اللاعب يكتبه من ⚙️ في اللعبة (2.1.3+) وياخذ الهدية مرة وحدة بس.'));
+  gc.append(el('p', 'muted', 'سوّ كود (مثلاً ATWI10) وانشره بالإنستقرام. اللاعب يكتبه من ⚙️ في اللعبة وياخذ الهدية مرة وحدة بس. (زر الكود لازم يكون شغّال)'));
   const gcc = el('input', 'q2'); gcc.placeholder = 'الكود بالإنجليزي (مثلاً ATWI10)'; gcc.maxLength = 20; gcc.style.textTransform = 'uppercase';
   const gnum = (ph) => { const i = el('input', 'q2'); i.type = 'number'; i.min = 0; i.placeholder = ph; return i; };
   const gch = gnum('كم 💡'), gcf = gnum('كم 🐟'), gcm = gnum('كم واحد يقدر يستخدمه (0 = بدون حد)');
@@ -908,57 +976,9 @@ function gameTab(m) {
     if (x.on) { const d = el('button', 'del', '⛔'); d.title = 'وقّفه'; d.onclick = async () => { if (!confirm('توقف الكود ' + x.code + '؟')) return; try { await act.admin({ op: 'codeOff', code: x.code }); } catch {} adm = null; render(); }; r.append(d); }
     gc.append(r);
   });
-  m.append(gc);
-
-  // 🎉 boost: double rewards for a while
-  const bo = cf.boost || {};
-  const bc = el('div', 'card'); bc.append(el('h3', null, '🎉 حدث خاص — جوايز دبل'));
-  bc.append(el('p', 'muted', 'خلال هالأيام: جايزة التحدي اليومي، تحدي الوقت والأذكياء، هدية الأسبوع، والمساعدة من الدعاية تصير ×2 (أو ×3). ويطلع شريط فوق اللعبة (2.1.3+).'));
-  const bx = el('select', 'q2'); bx.style.cssText = 'width:100%;padding:12px;border-radius:12px;font-size:16px;margin-bottom:8px'; [['2', '×2 دبل'], ['3', '×3']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (String(bo.x || 2) === v) o.selected = true; bx.append(o); });
-  const bf = el('input', 'q2'); bf.type = 'date'; bf.value = bo.from || '';
-  const bt = el('input', 'q2'); bt.type = 'date'; bt.value = bo.to || '';
-  const btt = el('input', 'q2'); btt.maxLength = 60; btt.placeholder = 'الكلام بالشريط (مثلاً: ويكند السمچ الدبل 🐟🐟)'; btt.value = bo.title || '';
-  const bs = el('button', 'big', '💾 شغّل الحدث');
-  bs.onclick = async () => { if (!bf.value || !bt.value) return toast('اختار من يوم لين يوم'); bs.disabled = true; const ok = await act.saveCfg({ boost: { x: +bx.value, from: bf.value, to: bt.value, title: btt.value.trim() } }); bs.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
-  const bd = el('button', 'big', '⛔ وقّف الحدث'); bd.style.marginTop = '8px';
-  bd.onclick = async () => { const ok = await act.saveCfg({ boost: null }); toast(ok ? 'وقف' : 'ما وقف'); };
-  bc.append(bx, el('div', 'muted', 'من يوم:'), bf, el('div', 'muted', 'لين يوم:'), bt, btt, bs, bd);
-  if (bo.x) bc.append(el('p', 'muted', 'الحين: ×' + bo.x + ' من ' + bo.from + ' لين ' + bo.to));
-  m.append(bc);
-
-  // 📢 banner at the top of the game
-  const ba = cf.banner || {};
-  const bn = el('div', 'card'); bn.append(el('h3', null, '📢 شريط فوق اللعبة'));
-  bn.append(el('p', 'muted', 'يطلع للاعبين فوق الشاشة لين يسكرونه بـ ✕ (2.1.3+). الأيام اختيارية.'));
-  const bnt = el('textarea', 'q'); bnt.rows = 2; bnt.maxLength = 120; bnt.placeholder = 'مثلاً: تابعونا بالإنستقرام 😼'; bnt.value = ba.text || '';
-  const bnf = el('input', 'q2'); bnf.type = 'date'; bnf.value = ba.from || '';
-  const bnto = el('input', 'q2'); bnto.type = 'date'; bnto.value = ba.to || '';
-  const bns = el('button', 'big', '💾 احفظ الشريط');
-  bns.onclick = async () => { const t = bnt.value.trim(); if (!t) return toast('اكتب الكلام'); bns.disabled = true; const ok = await act.saveCfg({ banner: { text: t, from: bnf.value || '', to: bnto.value || '' } }); bns.disabled = false; toast(ok ? 'انحفظ ✅' : 'ما انحفظ'); };
-  const bnd = el('button', 'big', '🗑️ شيل الشريط'); bnd.style.marginTop = '8px';
-  bnd.onclick = async () => { const ok = await act.saveCfg({ banner: null }); toast(ok ? 'انشال' : 'ما انشال'); };
-  bn.append(bnt, el('div', 'muted', 'من يوم (اختياري):'), bnf, el('div', 'muted', 'لين يوم (اختياري):'), bnto, bns, bnd);
-  m.append(bn);
-
-  // 🆕 «شنو الجديد» — shows once after players update to this build (2.1.2+)
-  const nw = cf.news || {};
-  const nwc = el('div', 'card'); nwc.append(el('h3', null, '🆕 رسالة «شنو الجديد» بعد التحديث'));
-  nwc.append(el('p', 'muted', 'تطلع مرة وحدة للاعب اللي حدّث اللعبة لهالنسخة أو أجدد. لا تحط شي إذا التحديث تصليح بس.'));
-  const nwb = el('input', 'q2'); nwb.type = 'number'; nwb.placeholder = 'رقم النسخة (مثلاً 58)'; nwb.value = nw.build || '';
-  const nwt = el('input', 'q2'); nwt.maxLength = 40; nwt.placeholder = 'العنوان (مثلاً: شنو الجديد؟ 🎉)'; nwt.value = nw.title || '';
-  const nwx = el('textarea', 'q'); nwx.rows = 6; nwx.maxLength = 600; nwx.placeholder = 'الميزات الجديدة، كل وحدة بسطر'; nwx.value = nw.text || '';
-  const nws = el('button', 'big', '💾 احفظ الرسالة');
-  nws.onclick = async () => {
-    const bnum = parseInt(nwb.value, 10), t = nwx.value.trim();
-    if (!bnum || !t) return toast('حط رقم النسخة والكلام');
-    nws.disabled = true; const ok = await act.saveCfg({ news: { build: bnum, title: nwt.value.trim(), text: t } }); nws.disabled = false;
-    toast(ok ? 'انحفظت ✅' : 'ما انحفظت');
-  };
-  const nwd = el('button', 'big', '🗑️ شيل الرسالة'); nwd.style.marginTop = '8px';
-  nwd.onclick = async () => { if (!confirm('أشيلها؟')) return; const ok = await act.saveCfg({ news: null }); toast(ok ? 'انشالت' : 'ما انشالت'); };
-  nwc.append(nwb, nwt, nwx, nws, nwd);
-  m.append(nwc);
+  holder.append(gc);
 }
+
 
 // ------------------------------------------------------------ data
 if (DEMO) {
