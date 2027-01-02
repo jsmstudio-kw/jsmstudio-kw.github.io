@@ -7,7 +7,7 @@
   "config": {"adFrom": 20, "reviewAt": [30, 100, 250, 600], 
     "packHint": 10,
     "update": {
-      "build": 65,
+      "build": 93,
       "force": true
     }
   },
